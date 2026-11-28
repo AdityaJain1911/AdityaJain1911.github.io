@@ -558,6 +558,16 @@ body[data-tod="night"] .daylight{opacity:1;background:rgba(20,25,80,.6)}
   .deskcal{margin-left:20px}
 }
 
+/* ---------- references: letters on the desk ---------- */
+.refs{display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:34px;margin-top:30px}
+.ref-letter{margin:0;padding:32px 28px 22px;box-shadow:var(--lift);transform:rotate(var(--r));
+  background:var(--paper) repeating-linear-gradient(transparent 0 29px, var(--line) 29px 30px)}
+.ref-letter blockquote{margin:0 0 20px;font:400 1.35rem/1.35 var(--serif);color:var(--ink)}
+.ref-letter figcaption{display:flex;gap:12px;align-items:center;padding-top:14px;border-top:1px solid var(--rule);font-size:.9rem;color:var(--ink-2)}
+.ref-letter img{flex:none;width:48px;height:48px;border-radius:50%;object-fit:cover}
+.ref-letter b{display:block;color:var(--ink)}
+.ref-letter small{display:block;color:var(--muted)}
+
 /* ---------- case file overlay ---------- */
 #dossier{position:fixed;inset:0;z-index:56;overflow-y:auto;padding:0 16px 80px;background:rgba(12,20,16,.84);backdrop-filter:blur(6px)}
 #dossier[hidden]{display:none}
@@ -1040,6 +1050,15 @@ body[data-tod="night"] .daylight{opacity:1;background:rgba(20,25,80,.6)}
   </div>
 </section>
 
+<!-- REFERENCES: what people who worked with Aditya say (hidden until there are real quotes) -->
+<section id="references" class="on-desk" hidden>
+  <div class="wrap">
+    <span class="dymo blue">Appendix D · References</span>
+    <h2 class="title">What people who've worked with Aditya say.</h2>
+    <div class="refs" id="refs"></div>
+  </div>
+</section>
+
 <!-- 05 RECOMMENDATION -->
 <section id="recommendation">
   <div class="wrap">
@@ -1446,6 +1465,7 @@ function setReader(key){
   $('#nextSteps').innerHTML = r.next.map((k,i) =>
     `<a class="btn ${i===0?'solid':''}" href="${NEXT[k][1]}" ${k!=='email'?'target="_blank" rel="noopener"':''}><span class="n">0${i+1}</span>${NEXT[k][0]}</a>`).join('');
   refreshPriority();
+  addBooking();
 }
 function closeIntake(){
   $('#intake').classList.add('gone');
@@ -2156,7 +2176,7 @@ const phone = (() => {
   el.addEventListener('click', () => {
     clearTimeout(timer); el.classList.remove('ringing'); sfx('click');
     $('#callTime').textContent = fmt(elapsed());
-    $('#callLinks').innerHTML = (tossDone >= 5 ? `<a class="btn priority" href="${PRIORITY_MAIL()}">★ Priority email</a>` : '') +
+    $('#callLinks').innerHTML = (BOOKING_URL ? `<a class="btn solid" href="${BOOKING_URL}" target="_blank" rel="noopener">📅 Book 15 minutes</a>` : '') + (tossDone >= 5 ? `<a class="btn priority" href="${PRIORITY_MAIL()}">★ Priority email</a>` : '') +
       `<a class="btn solid" href="${NEXT.email[1]}">Email Aditya</a>` +
       `<a class="btn" href="${NEXT.linkedin[1]}" target="_blank" rel="noopener">LinkedIn</a>` +
       `<a class="btn" href="${NEXT.cv[1]}" target="_blank" rel="noopener">CV</a>`;
@@ -2714,6 +2734,25 @@ const inLakh = n => n >= 1e7 ? (n / 1e7).toFixed(2) + ' crore' : n >= 1e5 ? (n /
   $('#gReset').onclick = reset;
   reset();
 })();
+
+/* ---------- references and a booking link: fill these in and the page shows them ---------- */
+// each entry: {quote, name, title, relation, photo} · real words only, used with the person's permission; photo is optional (a path in files/)
+const REFERENCES = [];
+// a 15-minute booking page (a Google Calendar appointment schedule or Calendly); empty keeps the button off
+const BOOKING_URL = '';
+
+if(REFERENCES.length){
+  $('#references').hidden = false;
+  $('#refs').innerHTML = REFERENCES.map((r, i) => `
+    <figure class="ref-letter" style="--r:${[-1.2, .8, -.5][i % 3]}deg">
+      <blockquote>“${r.quote}”</blockquote>
+      <figcaption>${r.photo ? `<img src="${r.photo}" alt="${r.name}" loading="lazy">` : ''}<span><b>${r.name}</b>${r.title}<small>${r.relation}</small></span></figcaption>
+    </figure>`).join('');
+}
+function addBooking(){
+  $('#bookBtn')?.remove();
+  if(BOOKING_URL) $('#nextSteps').insertAdjacentHTML('afterbegin', `<a class="btn solid" id="bookBtn" href="${BOOKING_URL}" target="_blank" rel="noopener"><span class="n">📅</span>Book a 15-min call</a>`);
+}
 
 /* ---------- start ---------- */
 selectBranch('think', false);
