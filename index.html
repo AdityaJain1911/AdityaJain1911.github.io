@@ -954,7 +954,7 @@ body[data-tod="night"] .daylight{opacity:1;background:rgba(20,25,80,.6)}
         <div class="root">
           <span class="mece" title="Mutually exclusive, collectively exhaustive">MECE ✓</span>
           <strong>Should you hire Aditya?</strong>
-          <span class="mono" style="opacity:.6">17 pieces of evidence</span>
+          <span class="mono" style="opacity:.6">15 pieces of evidence</span>
         </div>
         <div class="branches" id="branches" role="tablist" aria-label="Framework branches"></div>
         <div class="leaves" id="leaves" role="tabpanel" aria-live="polite"></div>
@@ -967,8 +967,8 @@ body[data-tod="night"] .daylight{opacity:1;background:rgba(20,25,80,.6)}
 <section id="analysis" class="on-desk">
   <div class="wrap">
     <span class="dymo red">03 · The analysis</span>
-    <h2 class="title reveal">Nine exhibits.</h2>
-    <p class="sub reveal">Each project started with a question. The headline on every card is that question, the way a consulting slide leads with its point. Each card has a quick sketch of the idea; the full case is one click away.</p>
+    <h2 class="title reveal">Five exhibits.</h2>
+    <p class="sub reveal">I cut my work down to the five that best show how I think. Each started with a question, and the headline on every card is that question, the way a consulting slide leads with its point. Each card has a quick sketch; the full case is one click away.</p>
     <div class="filters" id="exFilters"></div>
     <div class="exhibits" id="exhibits"></div>
   </div>
@@ -1060,7 +1060,7 @@ body[data-tod="night"] .daylight{opacity:1;background:rgba(20,25,80,.6)}
         <div class="reveal">
           <span class="num">1.</span>
           <h3>Structures ambiguity</h3>
-          <p>Nine cases in 2026 taken from a blank page to a market map, business model, strategy or a live product.</p>
+          <p>Five cases in 2026, from diagnosing a hostel chain's monsoon slump to shipping a live product.</p>
         </div>
         <div class="reveal">
           <span class="num">2.</span>
@@ -1079,7 +1079,7 @@ body[data-tod="night"] .daylight{opacity:1;background:rgba(20,25,80,.6)}
         <tbody>
           <tr><td>Asks a lot of questions.</td><td>That's the method: better questions first, then action. Every exhibit above started this way.</td></tr>
           <tr><td>Early in career.</td><td>Has already shipped a product, won a startup competition, and built a sales network from cold outreach.</td></tr>
-          <tr><td>Will challenge conventional thinking.</td><td>Only when the evidence supports it. See Exhibit 07 for proof.</td></tr>
+          <tr><td>Will challenge conventional thinking.</td><td>Only when the evidence supports it. See Exhibit 04 for proof.</td></tr>
         </tbody>
       </table>
 
@@ -1188,25 +1188,23 @@ const BRANCHES = {
 
 const LEAVES = {
   think: [
-    ['Sizes a market and stress-tests a business model', 'Exhibit 03 · Creator CFO', '#ex-3'],
-    ['Lets data overrule intuition', 'Exhibit 07 · Startup Success', '#ex-7'],
-    ['Maps how a whole sector is changing', 'Exhibit 08 · Service Marketplaces', '#ex-8'],
-    ['Finds growth without cutting price', 'Exhibit 06 · goSTOPS', '#ex-6']
+    ['Finds growth without cutting price', 'Exhibit 03 · goSTOPS', '#ex-3'],
+    ['Lets data overrule intuition', 'Exhibit 04 · Startup Success', '#ex-4'],
+    ['Sizes a market and stress-tests a business model', 'Exhibit 05 · Creator CFO', '#ex-5']
   ],
   build: [
-    ['Ships working software', 'Exhibit 01 · RentTrackr', '#ex-1'],
-    ['Goes from problem to winning pitch in 24 hours', 'Case log · Startup Weekend', '#log-aurum'],
-    ['Designs both sides of a marketplace', 'Exhibit 04 · FlatBuddy', '#ex-4'],
-    ['Plans a D2C venture down to operations', 'Exhibit 05 · Flash Bites', '#ex-5'],
-    ['Founded and shipped a live product', 'Exhibit 09 · CaseForge', '#ex-9']
+    ['Founded and shipped a live product', 'Exhibit 01 · CaseForge', '#ex-1'],
+    ['Builds working prototypes, not just decks', 'Exhibit 02 · Connecting Threads', '#ex-2'],
+    ['Goes from problem to winning pitch in 24 hours', 'Case log · Startup Weekend', '#log-aurum']
   ],
   lead: [
+    ['Leads a six-person product team', 'Exhibit 02 · Connecting Threads', '#ex-2'],
     ['Opens doors in a cold market', 'Case log · Fusion Floors', '#log-fusion'],
     ['Runs events at scale, within budget', 'Case log · Ataraxia', '#log-ataraxia'],
-    ['Builds a brand story people remember', 'Exhibit 02 · Eva', '#ex-2'],
     ['Coordinates leaders and volunteers on real cases', 'Case log · Agrasar Foundation', '#log-agrasar']
   ],
   people: [
+    ['Designs products around how people feel', 'Exhibit 02 · Connecting Threads', '#ex-2'],
     ['Trained in how people think', 'Case log · BA Psychology & English', '#log-ba'],
     ['Listens at scale', 'Case log · Lumax, 600+ survey', '#log-lumax'],
     ['Presents research to researchers', 'Case log · Conference on Community Health', '#log-ba'],
@@ -1215,26 +1213,14 @@ const LEAVES = {
 };
 
 const EXHIBITS = [
-  {slug:'renttrackr-manager', br:'build', cat:'Product', title:'RentTrackr Manager',
-   q:'Can rent, tenants and payments for Indian landlords live in one simple app?',
-   d:'A responsive rent and property management app for landlords and tenants, with dual logins and payment tracking. Designed and shipped as a self-directed build.',
-   stat:['2','user roles, one app'], tags:['React','TypeScript','Tailwind CSS','Supabase']},
-  {slug:'eva-luggage-campaign', br:'lead', cat:'Branding & Creative', title:'Eva Luggage Campaign',
-   q:'How do you launch premium luggage to people starting a new chapter?',
-   d:'A launch campaign concept for Eva, a premium luggage brand aimed at young professionals beginning new chapters.',
-   stat:['“Built for New Beginnings”','the line'], tags:['Creative direction','Brand positioning','AI image generation','Storytelling','Canva']},
-  {slug:'creator-cfo', br:'think', cat:'Business Model', title:'Creator CFO',
-   q:'Can Indian creators turn fragmented income into predictable margins?',
-   d:'A business-model evaluation for a financial intelligence OS built for Indian creators.',
-   stat:['5','lenses, from sizing to GTM'], tags:['Market sizing','Business model design','Unit economics','Go-to-market','Competitive positioning']},
-  {slug:'flatbuddy', br:'build', cat:'Marketplace', title:'FlatBuddy',
-   q:'What if renters were matched with compatible people, not just empty rooms?',
-   d:'A two-sided marketplace concept matching students and young professionals with verified, compatible roommates.',
-   stat:['2-sided','renters ↔ roommates'], tags:['Marketplace design','Customer research','GTM strategy','Monetization modeling']},
-  {slug:'flash-bites', br:'build', cat:'D2C Venture', title:'Flash Bites',
-   q:'Can a high-protein Indian meal be fast without preservatives?',
-   d:'A D2C food venture concept for flash-frozen, high-protein, preservative-free Indian meals for busy professionals and students.',
-   stat:['0','preservatives'], tags:['D2C strategy','Unit economics','Go-to-market','Operations planning']},
+  {slug:'caseforge', br:'build', cat:'Founder · Live product', title:'CaseForge',
+   q:'Why does only consulting get proper case-interview practice?',
+   d:'A timed case-interview simulator for product, HR, sales and marketing roles: a real case, a real clock and a clear score on what to fix. Live at caseforge.in.',
+   stat:['4 + 5','timed phases, scored dimensions'], tags:['Founder','Product strategy','AI scoring','Next.js','Supabase','Cloudflare']},
+  {slug:'connecting-threads', br:'people', cat:'Product · PM capstone', title:'Connecting Threads',
+   q:'What if the cure for loneliness is six people who get it, every week?',
+   d:'A free, offline-first product: small circles of people who share a life moment, meeting in person every week for 8 weeks. I led the product and built the prototype.',
+   stat:['8','weeks, the same six people'], tags:['Product lead','Persona & JTBD','Behavioural psychology','Prototype','Claude Code']},
   {slug:'gostops-jas-demand-engine', br:'think', cat:'Growth Strategy', title:'goSTOPS Demand Engine',
    q:'How does goSTOPS lift monsoon RevPAB without discounting?',
    d:'A product-led, experience-led and community-led strategy to grow off-season revenue for a hostel chain.',
@@ -1243,25 +1229,21 @@ const EXHIBITS = [
    q:'Followers, traffic or recurring income: which actually predicts revenue?',
    d:'An analytics study testing which commonly cited startup metrics really move with revenue.',
    stat:['1,000','startups analysed'], tags:['Data analysis','Correlation analysis','Data visualisation','Storytelling']},
-  {slug:'indian-service-marketplace', br:'think', cat:'Sector Analysis', title:'The Indian Service Marketplace',
-   q:'As local services move online, what decides who wins?',
-   d:'A sector study of how local services move from an informal market to organised, on-demand platforms.',
-   stat:['99%','of the market still informal'], tags:['Sector analysis','Market mapping','Unit economics','Competitive strategy']},
-  {slug:'caseforge', br:'build', cat:'Founder · Live product', title:'CaseForge',
-   q:'Why does only consulting get proper case-interview practice?',
-   d:'A timed case-interview simulator for product, HR, sales and marketing roles: a real case, a real clock and a clear score on what to fix. Live at caseforge.in.',
-   stat:['4 + 5','timed phases, scored dimensions'], tags:['Founder','Product strategy','AI scoring','Next.js','Supabase','Cloudflare']}
+  {slug:'creator-cfo', br:'think', cat:'Business Model', title:'Creator CFO',
+   q:'Can Indian creators turn fragmented income into predictable margins?',
+   d:'A business-model evaluation for a financial intelligence OS built for Indian creators.',
+   stat:['5','lenses, from sizing to GTM'], tags:['Market sizing','Business model design','Unit economics','Go-to-market','Competitive positioning']}
 ];
 
 const LOG = [
   {id:'pgp', d:"Jun '26 – now", t:'PGP, Human Resources & Organisation Strategy', o:"Masters' Union, Gurugram", type:'Education', fig:'Pankaj Bansal Scholar',
    n:'Coursework across strategy, marketing, analytics and organisation design, alongside live business projects.'},
   {id:'caseforge', d:'2026 – now', t:'Founder, CaseForge', o:'caseforge.in', type:'Experience', fig:'Live product',
-   n:'Building a timed case-interview simulator for product, HR, sales and marketing roles. See Exhibit 09.'},
+   n:'Building a timed case-interview simulator for product, HR, sales and marketing roles. See Exhibit 01.'},
   {id:'aurum', d:'2026', t:'Winner, Startup Weekend', o:"Masters' Union", type:'Achievement', fig:'Beat 10 teams in 24 hours',
    n:'Built AURUM, from problem framing to business model to final pitch.'},
-  {id:'rent', d:'2026', t:'RentTrackr Manager', o:'Self-directed build', type:'Experience', fig:'Shipped',
-   n:'Rent and property management for landlords and tenants: dual logins, properties, tenants and payments. See Exhibit 01.'},
+  {id:'threads', d:"Oct '26", t:'Product lead, Connecting Threads', o:"PM capstone, Masters' Union", type:'Leadership', fig:'8-screen live prototype',
+   n:'Led the product for a six-person team and designed and built the prototype. See Exhibit 02.'},
   {id:'fusion', d:"May '25 – Jun '26", t:'Business Operations & Sales', o:'Fusion Floors, Gurugram', type:'Experience', fig:'30+ brokers · 20–25 visits a week',
    n:'Ran procurement, contractors and site coordination for a residential builder-floor project, and built the broker network through direct outreach.'},
   {id:'lumax', d:"May – Jun '24", t:'Market Research Intern', o:'Lumax, Gurugram', type:'Experience', fig:'600+ employees surveyed',
@@ -1594,35 +1576,19 @@ function scatter(x0, seed){
     Array.from({length:14}, () => `<circle class="dot" cx="${(x0 + 8 + rnd() * 68).toFixed(1)}" cy="${(48 + rnd() * 76).toFixed(1)}" r="2.4"/>`).join('');
 }
 const SKETCH = {
-  'renttrackr-manager': () => sk('Sketch: landlord and tenant apps trading records and rent',
-    `<rect x="40" y="20" width="72" height="130" rx="10"/><line x1="64" y1="31" x2="88" y2="31"/><rect class="f" x="52" y="46" width="48" height="12" rx="2"/>
-     <line x1="52" y1="74" x2="100" y2="74"/><line x1="52" y1="88" x2="92" y2="88"/><line x1="52" y1="102" x2="96" y2="102"/>
-     <rect x="208" y="20" width="72" height="130" rx="10"/><line x1="232" y1="31" x2="256" y2="31"/><circle class="f" cx="244" cy="68" r="15"/><path d="M237 68l5 5 9-10"/>
-     <line x1="220" y1="100" x2="268" y2="100"/><line x1="220" y1="114" x2="258" y2="114"/>
-     <path d="M122 66 C150 50 172 50 198 66"/><path d="M189 60l9 6-10 4"/>
-     <path class="r" d="M198 104 C172 120 150 120 122 104"/><path class="r" d="M131 110l-9-6 10-4"/>`,
-    lbl(46, 172, 'landlord') + lbl(222, 172, 'tenant') + lbl(136, 44, 'records') + lbl(140, 138, '₹ rent', 'r')),
-  'eva-luggage-campaign': () => sk('Sketch: a suitcase with a luggage tag reading Built for New Beginnings',
-    `<rect class="f" x="34" y="62" width="124" height="88" rx="10"/><path d="M76 62v-16h40v16"/><line x1="66" y1="62" x2="66" y2="150"/><line x1="126" y1="62" x2="126" y2="150"/>
-     <circle cx="52" cy="158" r="6"/><circle cx="140" cy="158" r="6"/>
-     <path d="M116 48 C140 26 168 34 190 64"/><path d="M186 72 L208 44 H312 V100 H208 Z"/><circle cx="200" cy="72" r="4"/>`,
-    lbl(28, 34, 'for new chapters') + lbl(216, 66, 'Built for New') + lbl(216, 90, 'Beginnings', 'r')),
+  'connecting-threads': () => sk('Sketch: a circle of six people around a table, joined by a thread, meeting for eight weeks',
+    `<path class="r" d="M110 38 L160 67 L160 125 L110 154 L60 125 L60 67 Z"/><circle class="f" cx="110" cy="96" r="30"/>
+     <circle class="f" cx="110" cy="38" r="10"/><circle class="f" cx="160" cy="67" r="10"/><circle class="f" cx="160" cy="125" r="10"/>
+     <circle class="f" cx="110" cy="154" r="10"/><circle class="f" cx="60" cy="125" r="10"/><circle class="f" cx="60" cy="67" r="10"/>
+     <rect x="200" y="46" width="18" height="18" rx="2"/><rect x="222" y="46" width="18" height="18" rx="2"/><rect x="244" y="46" width="18" height="18" rx="2"/><rect x="266" y="46" width="18" height="18" rx="2"/>
+     <rect x="200" y="70" width="18" height="18" rx="2"/><rect x="222" y="70" width="18" height="18" rx="2"/><rect x="244" y="70" width="18" height="18" rx="2"/><rect x="266" y="70" width="18" height="18" rx="2"/>
+     <path d="M204 55 l4 4 l7 -8"/><path d="M226 55 l4 4 l7 -8"/><path d="M248 55 l4 4 l7 -8"/><path d="M270 55 l4 4 l7 -8"/>
+     <path d="M204 79 l4 4 l7 -8"/><path d="M226 79 l4 4 l7 -8"/><path d="M248 79 l4 4 l7 -8"/><path d="M270 79 l4 4 l7 -8"/>`,
+    lbl(198, 36, '8 weeks') + lbl(96, 101, 'chai') + lbl(198, 124, '“me too”', 'r') + lbl(184, 154, 'same six, every week')),
   'creator-cfo': () => sk('Sketch: scattered income streams merging into one predictable margin',
     `<path d="M20 40 C80 40 96 72 150 84"/><path d="M20 76 C74 76 100 84 150 88"/><path d="M20 112 C80 112 100 98 150 92"/><path d="M20 148 C90 148 104 112 150 96"/>
      <rect class="f" x="150" y="68" width="42" height="44" rx="6"/><path class="r" d="M192 90 H298"/><path class="r" d="M289 83l9 7-9 7"/>`,
     lbl(20, 28, 'fragmented income') + lbl(160, 96, 'OS') + lbl(206, 78, 'predictable', 'r') + lbl(214, 114, 'margins', 'r')),
-  'flatbuddy': () => sk('Sketch: renters and roommates matched around a shared flat',
-    `<path class="f" d="M130 104 L160 78 L190 104 V146 H130 Z"/><rect x="152" y="120" width="16" height="26"/>
-     <circle cx="50" cy="62" r="10"/><path d="M34 94 C34 76 66 76 66 94"/><circle cx="50" cy="120" r="10"/><path d="M34 152 C34 134 66 134 66 152"/>
-     <circle cx="270" cy="62" r="10"/><path d="M254 94 C254 76 286 76 286 94"/><circle cx="270" cy="120" r="10"/><path d="M254 152 C254 134 286 134 286 152"/>
-     <path class="r" d="M70 70 C120 36 200 36 250 70"/><path class="r" d="M70 128 C104 112 118 112 128 118"/><path class="r" d="M250 128 C216 112 202 112 192 118"/>`,
-    lbl(22, 30, 'renters') + lbl(232, 30, 'roommates') + lbl(136, 40, '✓ match', 'r') + lbl(130, 172, 'verified')),
-  'flash-bites': () => sk('Sketch: a high-protein meal bowl and a snowflake, with preservatives crossed out',
-    `<path class="f" d="M50 98 H200 C200 140 168 160 125 160 C82 160 50 140 50 98 Z"/>
-     <path d="M80 94 C86 76 104 76 110 94"/><path d="M114 94 C120 72 140 72 146 94"/><path d="M150 94 C154 82 168 82 172 94"/>
-     <line x1="258" y1="34" x2="258" y2="90"/><line x1="234" y1="48" x2="282" y2="76"/><line x1="234" y1="76" x2="282" y2="48"/>
-     <path d="M250 38l8 8 8-8"/><path d="M250 86l8-8 8 8"/><line class="r" x1="208" y1="146" x2="310" y2="138"/>`,
-    lbl(56, 40, 'high-protein') + lbl(224, 114, 'flash-frozen') + lbl(214, 148, 'preservatives', 'x')),
   'gostops-jas-demand-engine': () => sk('Sketch: a hostel in the monsoon with three demand levers and discounts crossed out',
     `<path class="f" d="M36 58 C24 58 22 40 36 37 C38 22 60 18 68 30 C76 16 100 20 100 37 C114 38 114 58 100 58 Z"/>
      <line x1="46" y1="68" x2="42" y2="80"/><line x1="62" y1="68" x2="58" y2="80"/><line x1="78" y1="68" x2="74" y2="80"/><line x1="94" y1="68" x2="90" y2="80"/>
@@ -1632,12 +1598,6 @@ const SKETCH = {
   'startup-success-myth-vs-reality': () => sk('Sketch: three scatter plots asking which metric predicts revenue',
     scatter(20, 7) + scatter(120, 13) + scatter(220, 29),
     lbl(22, 152, 'followers') + lbl(126, 152, 'traffic') + lbl(222, 152, 'recurring') + lbl(112, 28, 'which one?', 'r')),
-  'indian-service-marketplace': () => sk('Sketch: a mostly informal market with a thin organised slice, moving to on-demand apps',
-    `<circle class="h" cx="100" cy="94" r="62"/><path class="r" d="M100 94 L100 32"/><path class="r" d="M100 94 L104 32"/>
-     <path class="r" d="M172 94 H226"/><path class="r" d="M218 87l8 7-8 7"/>
-     <rect x="236" y="44" width="54" height="96" rx="9"/><line x1="254" y1="54" x2="272" y2="54"/>
-     <rect class="f" x="246" y="66" width="34" height="14" rx="2"/><rect class="f" x="246" y="86" width="34" height="14" rx="2"/><rect class="f" x="246" y="106" width="34" height="14" rx="2"/>`,
-    lbl(58, 100, '99% informal') + lbl(108, 24, 'organised', 'r') + lbl(228, 166, 'who wins?', 'r')),
   'caseforge': () => sk('Sketch: a stopwatch over four timed case phases, ending in a score',
     `<circle class="f" cx="54" cy="64" r="30"/><path d="M54 64 L54 44"/><path d="M54 64 L68 72"/><path d="M46 28 h16"/><path d="M54 28 v6"/>
      <rect x="100" y="42" width="44" height="28" rx="4"/><rect x="152" y="42" width="44" height="28" rx="4"/>
@@ -2469,35 +2429,19 @@ $('#crumple').onclick = () => {
 
 /* ---------- case files: each project's full write-up, opened right here on the desk ---------- */
 const PROJECTS = {
-  'renttrackr-manager': {
+  'connecting-threads': {
     year:'2026',
-    lead:`A responsive rent and property management app for Indian landlords and tenants, with dual logins and payment tracking.`,
-    overview:`RentTrackr Manager is a web app that gives property managers and their tenants a shared, honest view of rent. Managers add properties and tenants, record payments and see what is outstanding; tenants sign in to see their own dues and history.`,
-    problem:`Rent in India is still largely tracked in notebooks, chat threads and spreadsheets. Managers lose track of who has paid, tenants have no record they can point to, and every month begins with the same round of reminder messages.`,
-    approach:`I started from the two people in the loop and gave each their own view of the same data, rather than bolting a tenant portal onto a manager tool. From there I kept the surface deliberately small: properties, tenants, payments. Anything that did not help answer 'who owes what, and since when' stayed out of v1.`,
-    work:[`Mapped the manager and tenant journeys and the moments where they disagree.`,
-          `Modelled properties, tenants and payments as a relational schema with row-level access per role.`,
-          `Built dual authentication so the same app renders two different dashboards.`,
-          `Designed a responsive layout, since most landlords check this on a phone.`,
-          `Iterated on the payment-recording flow until it took a handful of taps.`],
-    outcome:`A working, publicly accessible app covering the full loop: onboard a property, add tenants, record and review payments, on desktop and mobile.`,
-    learned:`Role-based data access is a design problem before it is a database problem — deciding what each role should never see made both the schema and the interface simpler.`,
-    file:{kind:'link', href:'https://renttrackr1.lovable.app', label:'Open the live app', note:'RentTrackr is live and publicly accessible. It opens in a new tab.'}
-  },
-  'eva-luggage-campaign': {
-    year:'2026',
-    lead:`A launch campaign concept for Eva, a premium luggage brand — built around the tagline 'Built for New Beginnings' and aimed at young professionals starting new chapters.`,
-    overview:`Eva is a premium luggage brand concept positioned around life's transitions — new jobs, new cities, new beginnings. The campaign visual pairs the product with the Masters' Union and DLF Cyberpark skyline, anchoring the brand in the ambition of young professionals on the move. The tagline 'Built for New Beginnings' and the sign-off 'Your Journey. Our Strength.' frame luggage not as a utility but as a companion to ambition.`,
-    problem:`Luggage advertising is dominated by either feature checklists (wheels, shells, warranties) or generic travel wanderlust. Neither speaks to the most emotionally charged travel moment in a young professional's life: leaving home for a first job, a first city, a first apartment. That moment is exactly when someone buys their first serious suitcase.`,
-    approach:`I positioned Eva around new beginnings rather than destinations. The creative direction places the product inside an aspirational but familiar scene — arriving at a corporate campus at golden hour — so the buyer sees themselves in the frame. Warm tones, minimal typography and a thin-line logo keep the brand feeling premium and calm rather than loud.`,
-    work:[`Defined the brand idea: luggage as a symbol of new beginnings, not of travel itself.`,
-          `Wrote the verbal identity — the tagline 'Built for New Beginnings' and the closing line 'Your Journey. Our Strength.'`,
-          `Directed the hero visual: two young professionals arriving at a modern corporate campus at golden hour, Eva cases in hand.`,
-          `Designed the layout system: top-left wordmark and tagline, bottom sign-off with a geometric seal, generous negative space.`,
-          `Iterated on AI-generated renders until the scene, lighting and product read as a cohesive premium campaign.`],
-    outcome:`A launch-ready campaign poster that establishes Eva's positioning, tone of voice and visual language in a single frame — premium, warm and built around the customer's next chapter.`,
-    learned:`Strong campaigns sell a moment, not a product. Anchoring the brand to a life transition gave every downstream decision — tagline, casting, lighting, typography — a single filter to be judged against.`,
-    file:{kind:'image', href:'files/Eva_Campaign_Poster.jpg', label:'the campaign poster'}
+    lead:`A free, offline-first answer to loneliness: small circles of people who've lived the same life moment, meeting in person every week for 8 weeks. Product Management capstone at Masters' Union.`,
+    overview:`Connecting Threads matches you into a circle of 5 to 6 people in your city who are going through, or went through, the same life moment (losing a parent, moving to a new city alone, a breakup, caring for someone who is sick) and helps that circle meet offline every week for 8 weeks. The app is only the organiser; the connection happens in person.`,
+    problem:`Loneliness is not always about having no one around. Very often it is carrying something heavy with no one who truly understands it. The WHO estimates about 1 in 6 people worldwide are affected by loneliness. Friend-finding apps work like dating, one-off events never repeat, online forums stay anonymous, and therapy is expensive and one-to-one. Nothing combines shared experience, meeting offline, the same people every week, safety, and being free.`,
+    approach:`I led the product and leaned on my psychology background: every feature maps to a research finding, from hearing "me too" from someone who lived it (universality) to seeing the same faces every week (the mere exposure effect) and sharing a little more each time (gradual self-disclosure). Then I designed and built the prototype, so the team could demo the whole journey instead of describing it.`,
+    work:[`Led a six-person team as product lead, and wrote the insight, persona, jobs-to-be-done and user-journey slides.`,
+          `Built the psychology table that ties each feature to research: universality, the liking gap, mere exposure and gradual self-disclosure.`,
+          `Designed and built the 8-screen prototype with Claude Code: choose your thread, an anonymous "what I wish people understood" note, your circle, this week's prompt, and the week-8 mutual "stay connected" reveal.`,
+          `Designed "I'm not ready to talk yet": a quiet listener mode, so people can belong before they speak.`,
+          `Kept safety in the product itself: peer support, not therapy, with trained volunteer hosts and a "Get help now" screen.`],
+    outcome:`A live, clickable prototype and a capstone deck covering the insight, persona, journey, psychology, a North Star metric (felt connection, week 0 vs week 8), v1 scope, a Gurugram-first launch plan, and a CSR-funded cost of about ₹22,000 per circle (a team estimate).`,
+    file:{kind:'link', href:'https://adityajain1911.github.io/connecting-threads/', label:'Open the live prototype', note:'A clickable demo of the prototype. Press D (or tap Demo) to jump between screens and weeks. It opens in a new tab.'}
   },
   'creator-cfo': {
     year:'2026',
@@ -2513,36 +2457,6 @@ const PROJECTS = {
     outcome:`A 10-slide business model evaluation that frames the opportunity, defines the ICP, proposes pricing tiers from ₹499 to ₹5,999/month, and recommends a lean pilot before any full technology build.`,
     learned:`For B2B/B2C hybrid ideas, the buyer and the user are rarely the same person. Designing the value proposition around the creator-owner's P&L anxiety — not just the operator's workflow — changes both pricing power and sales motion.`,
     file:{kind:'pdf', href:'files/Creator_CFO_Deck.pdf', label:'deck'}
-  },
-  'flatbuddy': {
-    year:'2026',
-    lead:`A two-sided marketplace concept that matches students and young professionals with verified, compatible roommates instead of empty rooms.`,
-    overview:`FlatBuddy is a mobile-first marketplace for roommate matching. It replaces informal WhatsApp groups and broker-led searches with verified profiles, lifestyle matching, in-app chat and digital rent-sharing agreements.`,
-    problem:`Finding a compatible, trustworthy roommate is still broken: scattered channels, no identity verification, weeks of dead-end messaging, and brokers charging steep one-time fees for matches that often fail.`,
-    approach:`I designed FlatBuddy as a two-sided marketplace with distinct supply and demand motions. The supply side starts with PGs, co-living operators and existing tenants looking to fill a spot; the demand side starts with campus orientation tie-ups, employer relocation partnerships and performance marketing.`,
-    work:[`Defined the core trust and matching problem from both the room-seeker and room-listers' perspectives.`,
-          `Designed the value loop: verified profiles and lifestyle data produce better matches, better matches reduce turnover, and lower turnover increases marketplace liquidity.`,
-          `Mapped a four-lever monetization model: premium subscriptions, success/booking fees, verification add-ons, and partner referral revenue.`,
-          `Outlined supply-side and demand-side acquisition tactics, including campus ambassadors, HR partnerships and referral loops.`,
-          `Structured the user journey from profile creation to match, visit, agreement and move-in.`],
-    outcome:`A 10-slide product deck that articulates the marketplace thesis, target segments, monetization model and a clear path from search to move-in.`,
-    learned:`Two-sided marketplaces only work when both sides show up at the same time. The most important early decision is which side has the highest urgency and lowest acquisition cost — in FlatBuddy's case, people with a room to fill.`,
-    file:{kind:'pdf', href:'files/FlatBuddy_Deck.pdf', label:'deck'}
-  },
-  'flash-bites': {
-    year:'2026',
-    lead:`A D2C food venture concept for flash-frozen, high-protein, preservative-free Indian meals aimed at busy professionals and students.`,
-    overview:`Flash Bites is a D2C food concept that delivers chef-designed, dietician-approved, flash-frozen meals. It targets time-starved professionals, students and travelers who want quick, affordable, preservative-free Indian food without daily cooking or expensive subscriptions.`,
-    problem:`Existing healthy-meal alternatives force a trade-off: they require refrigeration, are full of preservatives, high in sodium, expensive, or cause decision fatigue. No option combines nutrition, convenience, Indian flavors, long shelf life and budget-friendly pricing.`,
-    approach:`I built the case around five levers — quality, price, personalization, convenience and brand story — and a 12-month path from kitchen build to seed-ready. The model uses a co-packer, D2C website/app, Q-commerce partnerships and corporate/campus bulk packs.`,
-    work:[`Defined the ideal customer and the daily overwhelm that makes meal-prep a pain point worth solving.`,
-          `Mapped a four-phase rollout: foundation, soft launch, scale acquisition, and retention/expansion.`,
-          `Designed an integrated acquisition-to-retention funnel with campus ambassadors, trial packs, smart subscriptions, adaptive recommendations and referral credit.`,
-          `Built unit economics around ₹149–249 per meal, subscription discounts, and a 55–60% gross-margin target.`,
-          `Created a competitive comparison showing how Flash Bites combines convenience, nutrition, personalization, Indian flavors and shelf stability in one product ecosystem.`],
-    outcome:`A complete D2C venture deck covering problem, customer, market opportunity, business model, competitive advantage, go-to-market and unit economics.`,
-    learned:`In crowded D2C categories, the winning pitch is not just the product — it is the combination of margin, repeat purchase rate and channel mix. If the unit economics do not hold, the brand story does not matter.`,
-    file:{kind:'pdf', href:'files/Flash_Bites_Deck.pdf', label:'deck'}
   },
   'gostops-jas-demand-engine': {
     year:'2026',
@@ -2574,21 +2488,6 @@ const PROJECTS = {
     outcome:`A 10-slide data story with a single clear conclusion: predictable, recurring income compounds while attention does not, and category gives a tailwind rather than a guarantee.`,
     learned:`Correlation work only lands when it is narrated. Leading with the assumption the room already holds made the data feel like a discovery instead of a chart dump.`,
     file:{kind:'pdf', href:'files/Startup_Success_Myth_vs_Reality.pdf', label:'presentation'}
-  },
-  'indian-service-marketplace': {
-    year:'2026',
-    lead:`A sector study of how local services move from a 99% informal market to organised, on-demand platforms — and what actually decides who wins.`,
-    overview:`A deck mapping India's home and local services market: how supply, platform and demand fit together, the waves the sector has moved through, and why the next phase is decided by density, quality and unit economics rather than raw demand.`,
-    problem:`Around 99% of the market is still informal. Customers face fragmentation, inconsistent quality and a persistent trust deficit; service professionals face unstable income, no formal career path and no safety net. Both sides lose to the same missing layer.`,
-    approach:`I structured the sector as a three-part system — fragmented supply, a platform that supplies trust, matching, payments and quality control, and urban demand for reliability — then traced its evolution through three waves: informal word-of-mouth, scheduled platform bookings, and instant 10–60 minute fulfilment.`,
-    work:[`Sized and characterised the informal-to-organised shift in Indian local services.`,
-          `Built a supply–platform–demand map showing where value and trust are actually created.`,
-          `Traced the three waves of market evolution and what changed in customer expectation at each step.`,
-          `Examined how density and repeat frequency, not just demand, drive marketplace economics.`,
-          `Drew out the implications for worker formalisation, quality standards and defensibility.`],
-    outcome:`A structured point of view on where the sector is heading and which capabilities — density, quality control and unit economics — separate durable platforms from the rest.`,
-    learned:`In marketplaces, the hard problem is almost always supply. Organising and retaining professionals is what makes the demand side work, not the other way round.`,
-    file:{kind:'pdf', href:'files/Indian_Service_Marketplace_Deck.pdf', label:'deck'}
   },
   'caseforge': {
     year:'2026',
