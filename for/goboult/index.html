@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- a private pitch shared by direct link: keep it out of search engines -->
+<meta name="robots" content="noindex, nofollow">
+<title>Aditya Jain · Talent Acquisition Edition (a concept for GoBoult)</title>
+<meta name="description" content="An independent concept by Aditya Jain for GoBoult's talent acquisition team. Not affiliated with GoBoult.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* colours and shapes read from goboult.co.in (28 Nov 2026); Inter stands in for SF Pro Display */
+:root{
+  --cyan:#11ACC8; --cyan-2:#4BC8DF; --lime:#D1F63F; --ink:#1D1D1D; --bg:#FFFFFF;
+  --muted:#8C8C8C; --soft:#EEEEEE; --line:#E4E4E4; --black:#000;
+  --sans:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* black announcement strip, used here for the disclaimer */
+.strip{background:var(--black);color:#fff;text-align:center;font-size:.8rem;letter-spacing:.02em;padding:9px 16px}
+.strip b{color:var(--lime);font-weight:600}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border:0;border-radius:0;background:var(--black);color:var(--lime);
+  font:600 .95rem var(--sans);text-decoration:none;cursor:pointer;transition:transform .15s, box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.btn.alt{background:var(--cyan);color:var(--ink)}
+.btn.big{padding:16px 28px;font-size:1rem;flex:1}
+
+.nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.mark{font-weight:800;font-size:1.55rem;letter-spacing:-.03em;text-decoration:none}
+.mark span{color:var(--cyan)}
+.mark small{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--black);color:var(--lime);font-size:.62rem;font-weight:700;letter-spacing:.04em;vertical-align:middle}
+.nav nav{display:flex;gap:22px;margin:0 auto;font-size:.88rem}
+.nav nav a{text-decoration:none}
+.nav nav a:hover{color:var(--cyan)}
+
+/* category tiles */
+.tiles{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;padding:22px 0 26px;border-bottom:1px solid var(--line)}
+.tile{display:flex;flex-direction:column;align-items:center;gap:8px;width:118px;text-decoration:none;font-weight:600;font-size:.88rem;text-align:center}
+.tile i{display:grid;place-items:center;width:96px;height:96px;font-size:2.3rem;font-style:normal;border-radius:14px;transition:transform .2s}
+.tile:hover i{transform:translateY(-3px)}
+
+/* product detail */
+.pdp{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;padding:40px 0 56px;align-items:start}
+.shot{position:relative;aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 35%, var(--cyan-2), var(--cyan) 70%)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, transparent 55%, rgba(17,172,200,.55));pointer-events:none}
+.shot .tag,.shot .ed{z-index:1}
+.shot .tag{position:absolute;left:18px;top:18px;padding:6px 12px;background:var(--black);color:var(--lime);font-size:.75rem;font-weight:700;letter-spacing:.06em}
+.shot .ed{position:absolute;right:18px;bottom:18px;padding:8px 14px;background:rgba(255,255,255,.92);font-size:.78rem;font-weight:600}
+.badges{display:flex;gap:8px;margin-bottom:12px}
+.badges span{padding:4px 10px;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:var(--soft)}
+.badges .new{background:var(--lime);color:var(--black)}
+h1{font-size:clamp(2.2rem,4vw,3.1rem);line-height:1.05;letter-spacing:-.03em;margin:0 0 10px}
+.tagline{font-size:1.02rem;color:#3a3a3a;margin:0 0 14px}
+.sub{color:var(--muted);font-size:.9rem;margin:0 0 22px}
+.price{display:flex;align-items:baseline;gap:12px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:20px}
+.price .lbl,.variant .lbl{font-size:.78rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.price b{font-size:1.45rem;letter-spacing:-.02em}
+.variant{margin-bottom:22px}
+.chips{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+.chip{padding:10px 16px;border:1.5px solid var(--line);border-radius:99px;background:#fff;font:600 .88rem var(--sans);cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.cta{display:flex;gap:12px;margin-bottom:22px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 18px;padding:0;list-style:none}
+.trust li{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px;background:#F7F7F7;text-align:center;font-size:.78rem;font-weight:600}
+.trust li span{font-size:1.4rem}
+.proof{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:.9rem}
+.proof b{padding:3px 8px;background:var(--lime);font-weight:800}
+.cv{font-weight:600;font-size:.9rem;color:var(--cyan)}
+
+section.block{padding:56px 0;border-top:1px solid var(--line)}
+section.block h2{font-size:clamp(1.7rem,3vw,2.3rem);letter-spacing:-.03em;margin:0 0 8px}
+section.block .lede{color:#555;margin:0 0 28px;max-width:720px}
+
+/* specifications */
+.specs{width:100%;border-collapse:collapse}
+.specs th,.specs td{text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid var(--line)}
+.specs th{width:250px;background:#F7F7F7;font-weight:600;font-size:.9rem}
+.specs td small{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
+
+/* USPs */
+.usps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.usp{padding:22px 20px;background:#F7F7F7;border-top:4px solid var(--cyan)}
+.usp q{display:block;font-size:.78rem;font-weight:600;color:var(--muted);margin-bottom:10px}
+.usp h3{margin:0 0 8px;font-size:1.05rem;letter-spacing:-.01em}
+.usp p{margin:0;font-size:.9rem;color:#444}
+
+/* sound check */
+.sound{background:var(--black);color:#fff}
+.sound .lede{color:#bbb}
+.sound h2 span{color:var(--lime)}
+.eq{display:flex;gap:4px;align-items:flex-end;height:26px;margin-bottom:16px}
+.eq i{width:5px;background:var(--lime);animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}.eq i:nth-child(4){animation-delay:.45s}.eq i:nth-child(5){animation-delay:.6s}
+@keyframes eq{0%,100%{height:6px}50%{height:26px}}
+.sc{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.sc .panel{padding:24px;border:1px solid #333}
+.sc h3{margin:0 0 14px;font-size:1rem;color:var(--cyan-2);text-transform:uppercase;letter-spacing:.08em}
+.sc ul,.sc ol{margin:0;padding-left:20px}
+.sc li{margin-bottom:10px;color:#ddd}
+.sc li b{color:#fff}
+.measure{margin-top:22px;padding:18px 22px;background:#151515;border-left:4px solid var(--lime);color:#ccc;font-size:.92rem}
+.note{margin-top:16px;color:#999;font-size:.82rem}
+
+/* collection */
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);transition:box-shadow .2s, transform .2s}
+.card:hover{box-shadow:0 10px 24px rgba(0,0,0,.08);transform:translateY(-2px)}
+.card .pic{display:grid;place-items:center;aspect-ratio:1/1;font-size:3rem}
+.card .info{padding:14px 14px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .kind{font-size:.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.card b{font-size:.98rem;letter-spacing:-.01em}
+.card .val{font-weight:800;font-size:1.05rem}
+.card .val small{display:block;font-weight:500;font-size:.78rem;color:var(--muted)}
+.card .btn{margin-top:auto;padding:10px 14px;font-size:.85rem}
+
+/* faq */
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-weight:600;font-size:1.02rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-weight:400;font-size:1.4rem;line-height:1;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:10px 0 0;color:#444;max-width:760px}
+
+footer{background:var(--black);color:#bbb;padding:40px 0;font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{color:#fff}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+footer a{color:var(--lime);text-decoration:none}
+
+@media (max-width:980px){
+  .nav nav{display:none}
+  .nav .wrap{justify-content:space-between}
+  .pdp{grid-template-columns:1fr;gap:28px}
+  .usps{grid-template-columns:1fr 1fr}
+  .sc{grid-template-columns:1fr}
+  .cards{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:600px){
+  .wrap{padding:0 16px}
+  .tile{width:84px;font-size:.78rem}
+  .tile i{width:72px;height:72px;font-size:1.8rem}
+  .cta{flex-direction:column}
+  .usps{grid-template-columns:1fr}
+  .specs th{width:auto;display:block;border-bottom:0;padding-bottom:4px}
+  .specs td{display:block;padding-top:4px}
+  .specs tr{display:block;border-bottom:1px solid var(--line)}
+  .mark small{display:none}
+}
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<div class="strip">An independent concept by <b>Aditya Jain</b> for GoBoult's talent acquisition team · not affiliated with GoBoult</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="mark" href="#top">Aditya<span>.</span><small>TA EDITION</small></a>
+    <nav aria-label="Sections">
+      <a href="#specs">Specifications</a><a href="#why">Why it fits</a><a href="#soundcheck">Sound check</a><a href="#collection">Projects</a><a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn" href="https://calendar.app.google/HAD9A9zRqpmHirF78" target="_blank" rel="noopener">Book 15 min</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="tiles" aria-label="Skill areas">
+    <a class="tile" href="#spec-survey"><i style="background:#E3F6FA">🗣️</i>People &amp; HR</a>
+    <a class="tile" href="#spec-pipeline"><i style="background:#F4FBDC">🧲</i>Pipelines</a>
+    <a class="tile" href="#spec-builder"><i style="background:#EEF0FF">🚀</i>Built &amp; Shipped</a>
+    <a class="tile" href="#spec-driver"><i style="background:#FFF3E6">🧠</i>Psychology</a>
+    <a class="tile" href="#spec-events"><i style="background:#FBEAF2">🎮</i>Leadership</a>
+  </nav>
+
+  <main class="pdp" id="top">
+    <div class="shot">
+      <span class="tag">NEW ARRIVAL</span>
+      <img src="../../aditya-headshot.jpg" alt="Aditya Jain">
+      <span class="ed">Talent Acquisition Edition</span>
+    </div>
+
+    <div>
+      <div class="badges"><span class="new">New</span><span>Class of 2027</span><span>Made in Gurugram</span></div>
+      <h1>Aditya Jain</h1>
+      <p class="tagline">Talent Acquisition Edition with a 600+ Employee Survey, 30+ Broker Network built from scratch, ~100 Exit Interviews decoded, Psychology Training and Founder Mode</p>
+      <p class="sub">PGP, HR &amp; Organisation Strategy · Masters' Union · Pankaj Bansal Scholar</p>
+
+      <div class="price"><span class="lbl">Price</span><b>One 15-minute conversation</b></div>
+
+      <div class="variant">
+        <span class="lbl">Variant</span>
+        <div class="chips" role="group" aria-label="Choose a CV">
+          <button class="chip" aria-pressed="true" data-cv="../../files/Aditya_Jain_CV_HR_Org_Strategy.pdf">HR &amp; Org Strategy</button>
+          <button class="chip" aria-pressed="false" data-cv="../../files/Aditya_Jain_CV_Founders_Office.pdf">Founder's Office</button>
+        </div>
+      </div>
+
+      <div class="cta">
+        <a class="btn big" id="shortlist" href="mailto:aditya.jain2027@mastersunion.org?subject=Shortlisting%20you%20for%20Talent%20Acquisition%20at%20GoBoult">Add to shortlist</a>
+        <a class="btn alt big" href="https://calendar.app.google/HAD9A9zRqpmHirF78" target="_blank" rel="noopener">Book now</a>
+      </div>
+
+      <ul class="trust">
+        <li><span>📍</span>Based in Gurugram</li>
+        <li><span>🏅</span>Pankaj Bansal Scholar</li>
+        <li><span>🏆</span>Startup Weekend winner</li>
+      </ul>
+
+      <p class="proof"><b>600+</b> employees heard in one survey · HR moved to half-yearly reviews</p>
+      <a class="cv" id="cvLink" href="../../files/Aditya_Jain_CV_HR_Org_Strategy.pdf" target="_blank" rel="noopener">Download the full spec sheet (CV) ↓</a>
+    </div>
+  </main>
+</div>
+
+<section class="block" id="specs">
+  <div class="wrap">
+    <h2>Specifications</h2>
+    <p class="lede">Every number here is real and comes from my CV and projects.</p>
+    <table class="specs">
+      <tr id="spec-survey"><th>Total playback</th><td>A 600+ employee performance-management survey at a ~70% response rate; HR moved from annual to half-yearly reviews<small>Lumax · HR Intern · 2024</small></td></tr>
+      <tr><th>Noise cancellation</th><td>~100 exit interviews sorted into recurring attrition drivers, reported to HR<small>Lumax · 2024</small></td></tr>
+      <tr id="spec-pipeline"><th>Pipeline range</th><td>30+ real-estate brokers recruited from scratch through direct outreach, driving 20–25 buyer visits a week<small>Fusion Floors · Business Operations &amp; Sales · 2025–26</small></td></tr>
+      <tr><th>Multi-device pairing</th><td>Vendors, contractors, a 15-member labour team, brokers and buyers, coordinated daily<small>Fusion Floors</small></td></tr>
+      <tr><th>Fast charging</th><td>Zero to a winning pitch in 24 hours, ahead of 10 teams<small>Startup Weekend · Masters' Union</small></td></tr>
+      <tr id="spec-driver"><th>Driver</th><td>BA in Psychology &amp; English; sleep and smartphone-addiction research with 150+ participants, presented at an international conference<small>CHRIST University · ICCH</small></td></tr>
+      <tr id="spec-builder"><th>Founder mode</th><td>Founded CaseForge, a live case-interview simulator; led and built the 8-screen Connecting Threads prototype<small>caseforge.in · PM capstone</small></td></tr>
+      <tr id="spec-events"><th>Event mode</th><td>3 inter-college tournaments, 300+ players, 6 volunteers, within budget<small>Ataraxia E-Sports Club · FIFA Game Head</small></td></tr>
+      <tr><th>Compatibility</th><td>Talent Acquisition · HR &amp; Organisation Strategy · Founder's Office</td></tr>
+      <tr><th>Charging port</th><td>One email, or a 15-minute call</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="block" id="why">
+  <div class="wrap">
+    <h2>Built for a talent acquisition team</h2>
+    <p class="lede">Lines from GoBoult's talent acquisition role description, and the proof I'd bring to each.</p>
+    <div class="usps">
+      <div class="usp"><q>Build strong talent pipelines</q><h3>Sourcing from zero</h3><p>Built a 30+ broker network through cold, direct outreach. Same muscle, different market.</p></div>
+      <div class="usp"><q>Own recruitment metrics and data-driven hiring</q><h3>Data into decisions</h3><p>Turned 600+ survey responses into a policy change, and tested what really predicts revenue across 1,000 startups.</p></div>
+      <div class="usp"><q>Drive a seamless and engaging candidate experience</q><h3>People-first by training</h3><p>Psychology graduate; designed Connecting Threads around how people feel before they're ready to speak.</p></div>
+      <div class="usp"><q>Partner with business leaders and hiring managers</q><h3>Many stakeholders, daily</h3><p>Kept vendors, contractors, labour teams and brokers moving on one site, and led a six-person product team.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block sound" id="soundcheck">
+  <div class="wrap">
+    <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <h2>Sound check: <span>your careers page</span>, as a candidate hears it</h2>
+    <p class="lede">I went through goboult.co.in/pages/careers as an applicant would (28 Nov 2026). An outside view, so I'm surely missing context, but here's what stood out and what I'd try first.</p>
+    <div class="sc">
+      <div class="panel">
+        <h3>What I noticed</h3>
+        <ul>
+          <li><b>No open roles on the page itself.</b> A candidate has to click away to find out what's hiring.</li>
+          <li><b>Three ways in:</b> Google Forms, the TalentRecruit "Apply Now!" page, and the info@ email.</li>
+          <li><b>No process or timeline,</b> so applicants can't tell what happens after they hit apply.</li>
+          <li><b>Four "Meet the Goboulters" stories</b> carry the employer brand for teams across D2C, ecom, product, design and HR.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>What I'd try first</h3>
+        <ol>
+          <li><b>One front door:</b> live roles pulled from the ATS onto the careers page, each with a single Apply button.</li>
+          <li><b>Publish the process:</b> the steps and a typical timeline, plus an auto-reply that says what happens next.</li>
+          <li><b>Listen at scale:</b> a 5-question candidate pulse after each stage, the same approach as my Lumax survey that moved HR to half-yearly reviews.</li>
+          <li><b>More Goboulters:</b> one story for each team you hire into most.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="measure"><b style="color:#fff">How I'd know it's working:</b> share of candidates who start an application and finish it · time to first response · offer acceptance rate · candidate pulse score.</div>
+    <p class="note">I'd love to hear what the team already has in motion.</p>
+  </div>
+</section>
+
+<section class="block" id="collection">
+  <div class="wrap">
+    <h2>More from the Aditya collection</h2>
+    <p class="lede">The full case files live on my portfolio.</p>
+    <div class="cards">
+      <article class="card"><div class="pic" style="background:#E3F6FA">🗣️</div><div class="info"><span class="kind">HR · Lumax</span><b>PMS survey</b><span class="val">600+<small>employees · HR moved to half-yearly reviews</small></span><a class="btn" href="../../files/Aditya_Jain_CV_HR_Org_Strategy.pdf" target="_blank" rel="noopener">View</a></div></article>
+      <article class="card"><div class="pic" style="background:#EEF0FF">🚀</div><div class="info"><span class="kind">Founder · Live product</span><b>CaseForge</b><span class="val">4 + 5<small>timed phases · scored dimensions</small></span><a class="btn" href="../../#case/caseforge">View</a></div></article>
+      <article class="card"><div class="pic" style="background:#FBEAF2">🧵</div><div class="info"><span class="kind">Product · PM capstone</span><b>Connecting Threads</b><span class="val">8 weeks<small>the same six people, every week</small></span><a class="btn" href="../../#case/connecting-threads">View</a></div></article>
+      <article class="card"><div class="pic" style="background:#F4FBDC">📊</div><div class="info"><span class="kind">Data &amp; analytics</span><b>Startup Success</b><span class="val">1,000<small>startups analysed</small></span><a class="btn" href="../../#case/startup-success-myth-vs-reality">View</a></div></article>
+      <article class="card"><div class="pic" style="background:#FFF3E6">🌧️</div><div class="info"><span class="kind">Growth strategy</span><b>goSTOPS</b><span class="val">3 levers<small>zero discounts</small></span><a class="btn" href="../../#case/gostops-jas-demand-engine">View</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="block faq" id="faq">
+  <div class="wrap">
+    <h2>FAQ</h2>
+    <details><summary>How much experience do you have?</summary><p>I'm in the PGP in HR &amp; Organisation Strategy at Masters' Union (class of 2027). Before it, I spent a year running operations and sales on a residential project at Fusion Floors (May '25 – Jun '26), plus HR, NGO and research internships.</p></details>
+    <details><summary>Why talent acquisition?</summary><p>My work keeps coming back to two things: finding people and understanding them. A 30+ broker network built from cold outreach, a 600+ employee survey, ~100 exit interviews, and a degree in psychology.</p></details>
+    <details><summary>What's the catch?</summary><p>I ask a lot of questions. Every project on my portfolio started that way.</p></details>
+    <details><summary>Where can I see everything?</summary><p>The full case file is at <a href="https://adityajain1911.github.io/?quick">adityajain1911.github.io</a>: projects, case log, and both CVs.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>An independent concept by Aditya Jain, not affiliated with GoBoult.</b><br>Made for GoBoult's talent acquisition team.</div>
+    <nav aria-label="Contact">
+      <a href="mailto:aditya.jain2027@mastersunion.org">Email</a>
+      <a href="https://www.linkedin.com/in/aditya-jain-6394b4210" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://calendar.app.google/HAD9A9zRqpmHirF78" target="_blank" rel="noopener">Book 15 min</a>
+      <a href="https://adityajain1911.github.io/?quick">Full portfolio</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+// the variant chips choose which CV the spec-sheet link downloads
+document.querySelectorAll('.chip').forEach(chip => chip.addEventListener('click', () => {
+  document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === chip));
+  document.getElementById('cvLink').href = chip.dataset.cv;
+}));
+</script>
+</body>
+</html>
