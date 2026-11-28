@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aditya Jain · Case File</title>
-<meta name="description" content="Should you hire Aditya Jain? A portfolio laid out as a consulting case on a desk: the prompt, the framework, the exhibits, and the recommendation.">
+<meta name="description" content="Should you hire Aditya Jain? A portfolio for HR & Organisation Strategy and Founder's Office roles, laid out as a consulting case on a desk: the prompt, the framework, the exhibits, and the recommendation.">
 <meta name="theme-color" content="#23382F">
 <!-- link previews (LinkedIn, WhatsApp, X) -->
 <meta property="og:type" content="website">
@@ -689,6 +689,7 @@ body[data-tod="night"] .daylight{opacity:1;background:rgba(20,25,80,.6)}
 .gate{position:absolute;inset:0;z-index:6;display:grid;place-items:center;padding:16px;background:rgba(10,16,13,.5);backdrop-filter:blur(2px);transition:opacity .5s}
 .gate.gone{opacity:0;pointer-events:none}
 .gate .folder{width:min(470px,100%)}
+.gate .quick{display:block;margin-top:16px;color:#4A3808;font-weight:500}
 
 /* ---------- responsive ---------- */
 @media (max-width:1100px){
@@ -839,6 +840,7 @@ body[data-tod="night"] .daylight{opacity:1;background:rgba(20,25,80,.6)}
         <button class="btn solid" data-sound="1">▶ Open with sound</button>
         <button class="btn" data-sound="0">Open silently</button>
       </div>
+      <button class="link-btn quick" data-quick>⚡ Short on time? Skip straight to the work</button>
     </div>
   </div>
 </div>
@@ -881,13 +883,14 @@ body[data-tod="night"] .daylight{opacity:1;background:rgba(20,25,80,.6)}
             <dt>CLIENT</dt><dd>You.</dd>
             <dt>SITUATION</dt><dd>You need someone who can take an ambiguous problem, structure it, and turn it into something real: a model, a strategy, a product.</dd>
             <dt>CANDIDATE</dt><dd>Aditya Jain. PGP in Human Resources &amp; Organisation Strategy at Masters' Union, Pankaj Bansal Scholar, BA in Psychology &amp; English.</dd>
+            <dt>ROLE</dt><dd>HR &amp; Organisation Strategy, or Founder's Office / Chief of Staff.</dd>
             <dt>QUESTION</dt><dd><span class="hl in">Is this the right person, and what's the evidence?</span> Take your time. The clock is running.</dd>
           </dl>
         </div>
         <div class="clarify">
           <details>
             <summary><span class="q mono">Clarifying Q1</span>What is Aditya looking for?</summary>
-            <p>Full-time roles in strategy, founder opportunities, and collaborations with people who like hard questions.</p>
+            <p>Full-time roles in HR &amp; organisation strategy, or in a founder's office / chief of staff team, plus collaborations with people who like hard questions.</p>
           </details>
           <details>
             <summary><span class="q mono">Clarifying Q2</span>Where does the work sit?</summary>
@@ -1089,7 +1092,7 @@ body[data-tod="night"] .daylight{opacity:1;background:rgba(20,25,80,.6)}
         <div class="reveal">
           <span class="num">3.</span>
           <h3>Understands people</h3>
-          <p>Trained in psychology, surveyed 600+ employees at Lumax, and now specialising in HR &amp; Organisation Strategy.</p>
+          <p>Trained in psychology, ran a 600+ employee survey at Lumax that moved HR to half-yearly reviews, and now specialising in HR &amp; Organisation Strategy.</p>
         </div>
       </div>
 
@@ -1225,7 +1228,7 @@ const LEAVES = {
   people: [
     ['Designs products around how people feel', 'Exhibit 02 · Connecting Threads', '#ex-2'],
     ['Trained in how people think', 'Case log · BA Psychology & English', '#log-ba'],
-    ['Listens at scale', 'Case log · Lumax, 600+ survey', '#log-lumax'],
+    ['Turns 600+ survey responses into a policy change', 'Case log · Lumax', '#log-lumax'],
     ['Presents research to researchers', 'Case log · Conference on Community Health', '#log-ba'],
     ['Now specialising in people and organisations', 'Case log · Masters\' Union PGP', '#log-pgp']
   ]
@@ -1260,44 +1263,45 @@ const LOG = [
   {id:'caseforge', d:'2026 – now', t:'Founder, CaseForge', o:'caseforge.in', type:'Experience', fig:'Live product',
    n:'Building a timed case-interview simulator for product, HR, sales and marketing roles. See Exhibit 01.'},
   {id:'aurum', d:'2026', t:'Winner, Startup Weekend', o:"Masters' Union", type:'Achievement', fig:'Beat 10 teams in 24 hours',
-   n:'Built AURUM, from problem framing to business model to final pitch.'},
+   n:'Built AURUM, an affordable luxury jewellery brand, from problem framing to business model to final pitch.'},
   {id:'threads', d:"Oct '26", t:'Product lead, Connecting Threads', o:"PM capstone, Masters' Union", type:'Leadership', fig:'8-screen live prototype',
    n:'Led the product for a six-person team and designed and built the prototype. See Exhibit 02.'},
   {id:'fusion', d:"May '25 – Jun '26", t:'Business Operations & Sales', o:'Fusion Floors, Gurugram', type:'Experience', fig:'30+ brokers · 20–25 visits a week',
-   n:'Ran procurement, contractors and site coordination for a residential builder-floor project, and built the broker network through direct outreach.'},
-  {id:'lumax', d:"May – Jun '24", t:'Market Research Intern', o:'Lumax, Gurugram', type:'Experience', fig:'600+ employees surveyed',
-   n:'Designed the survey evaluating the performance management system, analysed exit interviews for workforce trends, and presented to HR.'},
-  {id:'agrasar', d:"May '23 – Jun '24", t:'Project Manager Intern', o:'Agrasar Foundation, Gurugram', type:'Experience', fig:'~10 beneficiaries a day',
+   n:'Built a 30+ broker network from scratch through direct outreach for builder floors priced at ₹3.8–4.1 Cr, and ran procurement across 5–6 vendors and daily site coordination.'},
+  {id:'lumax', d:"May – Jun '24", t:'HR Intern', o:'Lumax, Gurugram', type:'Experience', fig:'600+ surveyed · HR moved to half-yearly reviews',
+   n:'Designed and ran a performance-management survey for 600+ employees at a ~70% response rate. Employees wanted regular updates over annual reviews, and HR moved to half-yearly reviews. Also analysed ~100 exit interviews for attrition drivers.'},
+  {id:'agrasar', d:"May – Jun '23", t:'Project Manager Intern', o:'Agrasar Foundation, Gurugram', type:'Experience', fig:'~10 beneficiaries a day',
    n:'Tracked beneficiary records and service requests, supported access to documentation, banking and welfare schemes, and coordinated case resolution.'},
   {id:'ataraxia', d:"May '24 – Mar '25", t:'FIFA Game Head', o:'Ataraxia E-Sports Club, Bengaluru', type:'Leadership', fig:'300+ players · 3 tournaments',
    n:'Led three inter-college tournaments, supervising 6 volunteers across registrations, fixtures, logistics and equipment, within budget.'},
   {id:'nptel', d:"Jul '24", t:'Project Management Certification', o:'NPTEL–SWAYAM', type:'Certification', fig:'8 weeks',
    n:'Project planning, execution and stakeholder management.'},
-  {id:'ba', d:"Aug '22 – May '25", t:'BA, Psychology & English', o:'CHRIST University, Bengaluru', type:'Education', fig:'Research presented at ICCH',
-   n:'Presented behavioural research at the International Conference on Community Health.'},
+  {id:'ba', d:"Aug '22 – May '25", t:'BA, Psychology & English', o:'CHRIST University, Bengaluru', type:'Education', fig:'Research at ICCH · 150+ participants',
+   n:'Presented sleep and smartphone-addiction research (150+ participants) at the International Conference on Community Health.'},
   {id:'school', d:'2020 – 22', t:'ISC XII (84.8%) · ICSE X (76.83%)', o:'Shikshantar Senior Secondary, Gurugram', type:'Education', fig:'2nd, ASSISC zonal football',
    n:'Represented the school in football, also placing 2nd in an inter-school tournament.'}
 ];
 
 const TOOLKIT = {
   'Business & Strategy':['Market sizing','Business model design','Competitive analysis','Competitive strategy','Unit economics'],
-  'Marketing & Growth':['Brand strategy','Brand positioning','Customer segmentation','Consumer insights','Marketing strategy'],
+  'People & HR':['Performance management','Employee engagement','Talent acquisition','Organisational development','HR operations'],
   'Product & Ops':['Product thinking','User research','Journey mapping','MVP scoping','Process design'],
   'Tools':['Excel / Sheets','PowerPoint','Canva','Figma','Notion'],
   'Soft skills':['Strategic thinking','Problem solving','Storytelling','Clear communication','Presentation']
 };
 
 const READERS = {
-  hiring:  {label:'Hiring manager',     sub:'You have a role to fill.',         branch:'think',  note:'start with how Aditya <b>thinks</b>', next:['cv','email','linkedin']},
-  founder: {label:'Founder or builder', sub:'You\'re building something.',      branch:'build',  note:'start with what Aditya has <b>shipped</b>', next:['email','linkedin','cv']},
-  people:  {label:'People / HR leader', sub:'You care about people and teams.', branch:'people', note:'start where Aditya is <b>specialising</b>', next:['email','cv','linkedin']},
-  curious: {label:'Curious visitor',    sub:'No agenda. Just looking.',         branch:'build',  note:'no agenda? good. start <b>anywhere</b>', next:['linkedin','email','cv']}
+  hiring:  {label:'Hiring manager',     sub:'You have a role to fill.',         branch:'think',  note:'start with how Aditya <b>thinks</b>', next:['cvHR','cvFO','email','linkedin']},
+  founder: {label:'Founder or builder', sub:'You\'re building something.',      branch:'build',  note:'start with what Aditya has <b>shipped</b>', next:['email','cvFO','linkedin']},
+  people:  {label:'People / HR leader', sub:'You care about people and teams.', branch:'people', note:'start where Aditya is <b>specialising</b>', next:['email','cvHR','linkedin']},
+  curious: {label:'Curious visitor',    sub:'No agenda. Just looking.',         branch:'build',  note:'no agenda? good. start <b>anywhere</b>', next:['linkedin','email','cvFO']}
 };
 
 const NEXT = {
   email:   ['Email Aditya', 'mailto:aditya.jain2027@mastersunion.org'],
   linkedin:['Connect on LinkedIn', 'https://www.linkedin.com/in/aditya-jain-6394b4210'],
-  cv:      ['Download the one-page CV', 'files/Aditya_Jain_CV.pdf']
+  cvHR:    ['CV · HR & Org Strategy', 'files/Aditya_Jain_CV_HR_Org_Strategy.pdf'],
+  cvFO:    ['CV · Founder\'s Office', 'files/Aditya_Jain_CV_Founders_Office.pdf']
 };
 
 const $ = s => document.querySelector(s);
@@ -1757,6 +1761,7 @@ function runIntro(withGate){
       gate.classList.remove('gone');
       gate.querySelector('button').focus();
       gate.onclick = e => {
+        if(e.target.closest('[data-quick]')){ gate.onclick = null; quickLook(); return; }
         const b = e.target.closest('[data-sound]'); if(!b) return;
         gate.onclick = null;
         setSound(b.dataset.sound === '1');
@@ -2115,9 +2120,9 @@ const football = (() => {
     'Pankaj Bansal Scholar for Young Leaders at Masters\' Union.',
     'Built a 30+ broker network through direct outreach.',
     'Ran three inter-college FIFA tournaments for 300+ players.',
-    'Presented behavioural research at an international conference.',
+    'Presented sleep and smartphone-addiction research (150+ participants) at an international conference.',
     'Won a 24-hour startup weekend, beating 10 teams.',
-    'Surveyed 600+ employees to evaluate a performance system.',
+    'Ran a 600+ employee survey that moved HR to half-yearly reviews.',
     'Placed 2nd at zonals in school football.'
   ].sort(() => Math.random() - .5);
   let sips = 0, total = 0, timer = 0;
@@ -2179,7 +2184,8 @@ const phone = (() => {
     $('#callLinks').innerHTML = (BOOKING_URL ? `<a class="btn solid" href="${BOOKING_URL}" target="_blank" rel="noopener">📅 Book 15 minutes</a>` : '') + (tossDone >= 5 ? `<a class="btn priority" href="${PRIORITY_MAIL()}">★ Priority email</a>` : '') +
       `<a class="btn solid" href="${NEXT.email[1]}">Email Aditya</a>` +
       `<a class="btn" href="${NEXT.linkedin[1]}" target="_blank" rel="noopener">LinkedIn</a>` +
-      `<a class="btn" href="${NEXT.cv[1]}" target="_blank" rel="noopener">CV</a>`;
+      `<a class="btn" href="${NEXT.cvHR[1]}" target="_blank" rel="noopener">CV · HR &amp; OS</a>` +
+      `<a class="btn" href="${NEXT.cvFO[1]}" target="_blank" rel="noopener">CV · Founder's Office</a>`;
     modal.hidden = false; $('#callClose').focus();
     award('operator');
   });
@@ -2759,6 +2765,13 @@ selectBranch('think', false);
 // the "who's across the table?" folder always waits for an answer
 const begin = () => runIntro(true).then(() => $('#who button').focus());
 // a tab opened in the background shouldn't play the intro to nobody: wait until it's on screen
+// quick look: no intro, no questions, straight to the five exhibits (the gate button, or ?quick in the link)
+function quickLook(){
+  const intro = $('#intro');
+  intro.hidden = true; introRunning = false; introDone = true;
+  setReader('hiring'); closeIntake();
+  requestAnimationFrame(() => $('#analysis').scrollIntoView());
+}
 const deepCase = location.hash.match(/^#case\/(.+)$/);
 if(deepCase && PROJECTS[deepCase[1]]){
   // a shared link to one project skips the intro and opens that case file straight away
@@ -2766,6 +2779,7 @@ if(deepCase && PROJECTS[deepCase[1]]){
   setReader('curious'); closeIntake();
   dossier.open(deepCase[1], 'none');
 }
+else if(/[?&]quick\b/.test(location.search)) quickLook();
 else if(document.hidden) document.addEventListener('visibilitychange', function wait(){
   if(document.hidden) return;
   document.removeEventListener('visibilitychange', wait); begin();
