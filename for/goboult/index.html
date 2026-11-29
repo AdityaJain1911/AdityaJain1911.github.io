@@ -89,7 +89,35 @@ section.block .lede{color:#555;margin:0 0 28px;max-width:720px}
 .specs td small{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
 
 /* USPs */
-.usps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.usps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+
+/* success metrics, matched */
+.metrics{width:100%;border-collapse:collapse}
+.metrics th,.metrics td{text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid var(--line);font-size:.92rem}
+.metrics thead th{background:var(--black);color:var(--lime);font-size:.74rem;text-transform:uppercase;letter-spacing:.07em}
+.metrics tbody th{width:210px;font-weight:700}
+.metrics tbody th span{display:inline-block;min-width:24px;margin-right:6px;color:var(--cyan)}
+.metrics td.pf{color:#555}
+.metrics td.pf b{color:var(--ink)}
+
+/* in the box: first 90 days */
+.box{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.box .phase{padding:24px 22px;border:1.5px solid var(--ink);position:relative}
+.box .phase .d{display:inline-block;padding:4px 10px;background:var(--lime);font-weight:800;font-size:.78rem;letter-spacing:.04em;margin-bottom:12px}
+.box .phase h3{margin:0 0 10px;font-size:1.15rem;letter-spacing:-.01em}
+.box .phase ul{margin:0;padding-left:18px}
+.box .phase li{margin-bottom:8px;font-size:.92rem;color:#333}
+.box-note{margin-top:16px;color:var(--muted);font-size:.86rem}
+
+/* the honest spec */
+.honest{background:#E9F8FB}
+.hn{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.hn .panel{background:#fff;padding:24px;border-top:4px solid var(--cyan)}
+.hn h3{margin:0 0 12px;font-size:1rem;text-transform:uppercase;letter-spacing:.07em}
+.hn ul{margin:0;padding-left:18px}
+.hn li{margin-bottom:9px;font-size:.93rem;color:#333}
+.hn-quote{margin:26px 0 0;padding:18px 22px;background:var(--black);color:#fff;font-size:1rem}
+.hn-quote b{color:var(--lime)}
 .usp{padding:22px 20px;background:#F7F7F7;border-top:4px solid var(--cyan)}
 .usp q{display:block;font-size:.78rem;font-weight:600;color:var(--muted);margin-bottom:10px}
 .usp h3{margin:0 0 8px;font-size:1.05rem;letter-spacing:-.01em}
@@ -143,7 +171,7 @@ footer a{color:var(--lime);text-decoration:none}
   .nav .wrap{justify-content:space-between}
   .pdp{grid-template-columns:1fr;gap:28px}
   .usps{grid-template-columns:1fr 1fr}
-  .sc{grid-template-columns:1fr}
+  .sc,.hn,.box{grid-template-columns:1fr}
   .cards{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:600px){
@@ -155,6 +183,11 @@ footer a{color:var(--lime);text-decoration:none}
   .specs th{width:auto;display:block;border-bottom:0;padding-bottom:4px}
   .specs td{display:block;padding-top:4px}
   .specs tr{display:block;border-bottom:1px solid var(--line)}
+  .metrics thead{display:none}
+  .metrics tbody th,.metrics td{display:block;width:auto;border-bottom:0;padding:4px 0}
+  .metrics tbody th{padding-top:14px}
+  .metrics td.pf{padding-bottom:14px}
+  .metrics tr{display:block;border-bottom:1px solid var(--line)}
   .mark small{display:none}
 }
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} html{scroll-behavior:auto} }
@@ -168,7 +201,7 @@ footer a{color:var(--lime);text-decoration:none}
   <div class="wrap">
     <a class="mark" href="#top">Aditya<span>.</span><small>TA EDITION</small></a>
     <nav aria-label="Sections">
-      <a href="#specs">Specifications</a><a href="#why">Why it fits</a><a href="#soundcheck">Sound check</a><a href="#collection">Projects</a><a href="#faq">FAQ</a>
+      <a href="#metrics">Your metrics</a><a href="#box">First 90 days</a><a href="#honest">The honest spec</a><a href="#soundcheck">Sound check</a><a href="#collection">Projects</a>
     </nav>
     <a class="btn" href="https://calendar.app.google/HAD9A9zRqpmHirF78" target="_blank" rel="noopener">Book 15 min</a>
   </div>
@@ -193,7 +226,7 @@ footer a{color:var(--lime);text-decoration:none}
     <div>
       <div class="badges"><span class="new">New</span><span>Class of 2027</span><span>Made in Gurugram</span></div>
       <h1>Aditya Jain</h1>
-      <p class="tagline">Talent Acquisition Edition with a 600+ Employee Survey, 30+ Broker Network built from scratch, ~100 Exit Interviews decoded, Psychology Training and Founder Mode</p>
+      <p class="tagline">Talent Acquisition Edition with a 600+ Employee Survey, a 30+ Partner Pipeline built from scratch, ~100 Exit Interviews decoded, Psychology Training and a 90-Day Plan in the box</p>
       <p class="sub">PGP, HR &amp; Organisation Strategy · Masters' Union · Pankaj Bansal Scholar</p>
 
       <div class="price"><span class="lbl">Price</span><b>One 15-minute conversation</b></div>
@@ -245,13 +278,75 @@ footer a{color:var(--lime);text-decoration:none}
 <section class="block" id="why">
   <div class="wrap">
     <h2>Built for a talent acquisition team</h2>
-    <p class="lede">Lines from GoBoult's talent acquisition role description, and the proof I'd bring to each.</p>
+    <p class="lede">Six lines from the Talent Acquisition Manager job description, and the proof I'd bring to each.</p>
     <div class="usps">
-      <div class="usp"><q>Build strong talent pipelines</q><h3>Sourcing from zero</h3><p>Built a 30+ broker network through cold, direct outreach. Same muscle, different market.</p></div>
-      <div class="usp"><q>Own recruitment metrics and data-driven hiring</q><h3>Data into decisions</h3><p>Turned 600+ survey responses into a policy change, and tested what really predicts revenue across 1,000 startups.</p></div>
-      <div class="usp"><q>Drive a seamless and engaging candidate experience</q><h3>People-first by training</h3><p>Psychology graduate; designed Connecting Threads around how people feel before they're ready to speak.</p></div>
-      <div class="usp"><q>Partner with business leaders and hiring managers</q><h3>Many stakeholders, daily</h3><p>Kept vendors, contractors, labour teams and brokers moving on one site, and led a six-person product team.</p></div>
+      <div class="usp"><q>Build strong talent pipelines through multiple channels</q><h3>Sourcing from zero</h3><p>Built a 30+ broker network through cold, direct outreach, driving 20–25 buyer visits a week. Same muscle, different market.</p></div>
+      <div class="usp"><q>Own recruitment metrics … data-driven hiring</q><h3>Data into decisions</h3><p>Turned 600+ survey responses into a policy change, and tested what really predicts revenue across 1,000 startups.</p></div>
+      <div class="usp"><q>Drive a seamless and engaging candidate experience</q><h3>People-first by training</h3><p>Psychology graduate; designed Connecting Threads around how people feel before they're ready to speak up.</p></div>
+      <div class="usp"><q>Partner with business leaders and hiring managers</q><h3>Many stakeholders, daily</h3><p>Kept vendors, contractors, a 15-member labour team and brokers moving on one site, and led a six-person product team.</p></div>
+      <div class="usp"><q>Manage relationships with recruitment agencies … external talent partners</q><h3>Partners, managed</h3><p>Ran procurement across 5–6 vendors and kept 30+ independent brokers selling one project.</p></div>
+      <div class="usp"><q>Build and maintain a strong employer brand</q><h3>Brand, by building</h3><p>This page is the sample: I made it for you in your own look. Plus CaseForge, a live product I built and launched myself.</p></div>
     </div>
+  </div>
+</section>
+
+<section class="block" id="metrics">
+  <div class="wrap">
+    <h2>Your 8 success metrics, matched</h2>
+    <p class="lede">The job description lists eight key success metrics for this role. For each one: what I'd do about it, and the closest thing I've already done.</p>
+    <table class="metrics">
+      <thead><tr><th>Success metric</th><th>What I'd do</th><th>Closest proof so far</th></tr></thead>
+      <tbody>
+        <tr><th><span>01</span>Hiring turnaround time</th><td>Track how long each candidate sits at every stage, every week, and chase the slowest stage first.</td><td class="pf">Ran daily coordination across vendors, contractors and a labour team, where a stalled step cost money. <b>Fusion Floors</b></td></tr>
+        <tr><th><span>02</span>Quality of hire</th><td>Agree with each hiring manager, at intake, on what "good" looks like at 90 days, then score every hire against it.</td><td class="pf">Designed a performance-management survey, so I know how reviews work from the inside. <b>Lumax · 600+ employees</b></td></tr>
+        <tr><th><span>03</span>Offer-to-joining conversion</th><td>Keep in touch every week between offer and day one: a call, team intros, a clear joining plan.</td><td class="pf">Kept 30+ independent brokers engaged and selling one project, week after week. <b>Fusion Floors</b></td></tr>
+        <tr><th><span>04</span>Hiring manager satisfaction</th><td>A 20-minute intake for every role, a weekly update, and two questions to the manager when the role closes.</td><td class="pf">Led a six-person team through an 8-week product capstone. <b>Connecting Threads</b></td></tr>
+        <tr><th><span>05</span>Candidate experience</th><td>A 5-question pulse after each stage, and a reply to every applicant, even when it's a no.</td><td class="pf">Ran a survey that got a ~70% response rate, and HR moved to half-yearly reviews. <b>Lumax</b></td></tr>
+        <tr><th><span>06</span>Cost per hire</th><td>Compare cost per hire by source each month, and shift budget towards referrals and direct sourcing where they work.</td><td class="pf">Ran procurement across 5–6 vendors on a residential project. <b>Fusion Floors</b></td></tr>
+        <tr><th><span>07</span>Effectiveness of sourcing channels</th><td>Tag every candidate with a source, and review which channels turn into offers and joiners, not just CVs.</td><td class="pf">Built a broker channel from cold outreach that drove 20–25 buyer visits a week. <b>Fusion Floors</b></td></tr>
+        <tr><th><span>08</span>Retention of new hires</th><td>Check in at 30, 60 and 90 days, and feed the reasons people leave back into how we screen.</td><td class="pf">Analysed ~100 exit interviews for recurring attrition drivers. <b>Lumax</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="block" id="box">
+  <div class="wrap">
+    <h2>What's in the box: my first 90 days</h2>
+    <p class="lede">A starting plan. I'd rework it after the first month, once I've seen the real picture.</p>
+    <div class="box">
+      <div class="phase"><span class="d">DAYS 1–30</span><h3>Listen and learn</h3><ul><li>Meet every hiring manager and learn what each team needs this year</li><li>Shadow the TA team and learn the ATS, portals and agencies already in use</li><li>Map the current funnel: sources, stages and where candidates drop off</li><li>Learn the products and the categories GoBoult sells</li></ul></div>
+      <div class="phase"><span class="d">DAYS 31–60</span><h3>Fix the basics</h3><ul><li>One intake template for every new role</li><li>A source tag on every candidate</li><li>A weekly one-page dashboard: time-to-hire, offer-to-join, source mix</li><li>Candidate pulse live; a simple scorecard for each agency</li></ul></div>
+      <div class="phase"><span class="d">DAYS 61–90</span><h3>Scale what works</h3><ul><li>A referral push for the roles hired most often</li><li>Talent pools for repeat roles, so hiring starts warm</li><li>A first quality-of-hire review with managers</li><li>Careers-page quick wins (see the sound check below)</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="block honest" id="honest">
+  <div class="wrap">
+    <h2>The honest spec: experience</h2>
+    <p class="lede">The job description asks for 5–8 years in talent acquisition. I have one year of full-time work and HR, NGO and research internships. I'd rather say that up front.</p>
+    <div class="hn">
+      <div class="panel">
+        <h3>What I'd bring instead</h3>
+        <ul>
+          <li>Sourcing from zero: a 30+ broker pipeline built through cold outreach</li>
+          <li>HR from the inside: a 600+ employee survey and ~100 exit interviews at Lumax</li>
+          <li>A psychology degree, so I'm trained to understand why people say yes, stay or leave</li>
+          <li>A builder's habit: I make the tool when one is missing (CaseForge, this page)</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>How I'd close the gap, fast</h3>
+        <ul>
+          <li>Learn from GoBoult's senior recruiters and agency partners from week one</li>
+          <li>Ask my manager for feedback every two weeks and act on it</li>
+          <li>Measure myself on the eight metrics above from day one</li>
+          <li>Based in Gurugram, so I'm on site and close to the teams I hire for</li>
+        </ul>
+      </div>
+    </div>
+    <p class="hn-quote">Your careers FAQ asks whether to apply for a role you don't have the experience for, and answers <b>"it never hurts to apply."</b> So I applied, and brought a plan.</p>
   </div>
 </section>
 
@@ -259,15 +354,15 @@ footer a{color:var(--lime);text-decoration:none}
   <div class="wrap">
     <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <h2>Sound check: <span>your careers page</span>, as a candidate hears it</h2>
-    <p class="lede">I went through goboult.co.in/pages/careers as an applicant would (28 Nov 2026). An outside view, so I'm surely missing context, but here's what stood out and what I'd try first.</p>
+    <p class="lede">I went through goboult.co.in/pages/careers as an applicant would (checked 29 Nov 2026). An outside view, so I'm surely missing context, but here's what stood out and what I'd try first.</p>
     <div class="sc">
       <div class="panel">
         <h3>What I noticed</h3>
         <ul>
           <li><b>No open roles on the page itself.</b> A candidate has to click away to find out what's hiring.</li>
           <li><b>Three ways in:</b> Google Forms, the TalentRecruit "Apply Now!" page, and the info@ email.</li>
-          <li><b>No process or timeline,</b> so applicants can't tell what happens after they hit apply.</li>
-          <li><b>Four "Meet the Goboulters" stories</b> carry the employer brand for teams across D2C, ecom, product, design and HR.</li>
+          <li><b>The FAQ explains who reviews applications, but gives no steps or timeline,</b> so applicants can't tell how long to wait.</li>
+          <li><b>Four "Meet the Goboulters" stories</b> carry the employer brand, but their cards still show template text on the back ("This is a Testimonial Back side.").</li>
         </ul>
       </div>
       <div class="panel">
@@ -276,7 +371,7 @@ footer a{color:var(--lime);text-decoration:none}
           <li><b>One front door:</b> live roles pulled from the ATS onto the careers page, each with a single Apply button.</li>
           <li><b>Publish the process:</b> the steps and a typical timeline, plus an auto-reply that says what happens next.</li>
           <li><b>Listen at scale:</b> a 5-question candidate pulse after each stage, the same approach as my Lumax survey that moved HR to half-yearly reviews.</li>
-          <li><b>More Goboulters:</b> one story for each team you hire into most.</li>
+          <li><b>Finish the Goboulters:</b> real quotes on the card backs, then one story for each team you hire into most.</li>
         </ol>
       </div>
     </div>
@@ -302,7 +397,7 @@ footer a{color:var(--lime);text-decoration:none}
 <section class="block faq" id="faq">
   <div class="wrap">
     <h2>FAQ</h2>
-    <details><summary>How much experience do you have?</summary><p>I'm in the PGP in HR &amp; Organisation Strategy at Masters' Union (class of 2027). Before it, I spent a year running operations and sales on a residential project at Fusion Floors (May '25 – Jun '26), plus HR, NGO and research internships.</p></details>
+    <details><summary>How much experience do you have?</summary><p>I'm in the PGP in HR &amp; Organisation Strategy at Masters' Union (class of 2027). Before it, I spent a year running operations and sales on a residential project at Fusion Floors (May '25 – Jun '26), plus HR, NGO and research internships. The <a href="#honest">honest spec</a> above covers how I'd close the gap.</p></details>
     <details><summary>Why talent acquisition?</summary><p>My work keeps coming back to two things: finding people and understanding them. A 30+ broker network built from cold outreach, a 600+ employee survey, ~100 exit interviews, and a degree in psychology.</p></details>
     <details><summary>What's the catch?</summary><p>I ask a lot of questions. Every project on my portfolio started that way.</p></details>
     <details><summary>Where can I see everything?</summary><p>The full case file is at <a href="https://adityajain1911.github.io/?quick">adityajain1911.github.io</a>: projects, case log, and both CVs.</p></details>
