@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- a private pitch shared by direct link: keep it out of search engines -->
+<meta name="robots" content="noindex, nofollow">
+<title>Should Google hire Aditya Jain? (an independent concept)</title>
+<meta name="description" content="An independent concept by Aditya Jain for Google: search, lose the internet, run through his problems, find his work. Not affiliated with Google.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#4285F4; --red:#EA4335; --yellow:#FBBC05; --green:#34A853;
+  --link:#1A0DAB; --ink:#202124; --muted:#5F6368; --line:#DADCE0; --soft:#F1F3F4; --crumb:#4D5156;
+  --grey:#535353; --sans:Arial, Helvetica, sans-serif; --word:'Poppins', Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#fff;color:var(--ink);font:14px/1.58 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+.view{min-height:100vh}
+.note{font-size:.75rem;color:var(--muted);text-align:center;padding:8px 12px;background:#F8F9FA;border-bottom:1px solid var(--line)}
+.skip{font-size:.86rem;color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:#fff;white-space:nowrap}
+.skip:hover{background:var(--soft)}
+.word{font:600 1em/1 var(--word);letter-spacing:-.02em}
+.word b:nth-child(1){color:var(--blue)} .word b:nth-child(2){color:var(--red)} .word b:nth-child(3){color:var(--yellow)}
+.word b:nth-child(4){color:var(--blue)} .word b:nth-child(5){color:var(--green)} .word b:nth-child(6){color:var(--red)} .word b:nth-child(7){color:var(--yellow)}
+.word b{font-weight:600}
+
+/* ---------- home ---------- */
+#home{display:flex;flex-direction:column}
+.htop{display:flex;justify-content:flex-end;align-items:center;gap:14px;padding:14px 20px}
+.htop a.t{font-size:.86rem;color:var(--ink);text-decoration:none}
+.htop a.t:hover{text-decoration:underline}
+.avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 15%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.hmain{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 16px 12vh}
+.hmain .word{font-size:clamp(3.4rem,11vw,5.6rem);margin-bottom:28px}
+.box{display:flex;align-items:center;gap:12px;width:min(584px,100%);height:48px;padding:0 16px;border:1px solid var(--line);border-radius:24px;background:#fff;transition:box-shadow .2s}
+.box:hover,.box:focus-within{box-shadow:0 1px 6px rgba(32,33,36,.28);border-color:transparent}
+.box svg{flex:none}
+.box input{flex:1;min-width:0;border:0;outline:0;font:16px var(--sans);color:var(--ink);background:transparent}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.btns button{padding:0 16px;height:36px;border-radius:4px;border:1px solid #F8F9FA;background:#F8F9FA;color:#3C4043;font:14px var(--sans);cursor:pointer}
+.btns button:hover{border-color:var(--line);box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.fluent{margin-top:28px;font-size:.84rem;color:var(--muted);text-align:center}
+.fluent a{margin:0 4px}
+.loading{position:fixed;top:0;left:0;height:3px;background:var(--blue);width:0;z-index:50}
+.loading.go{animation:load .7s ease-in forwards}
+@keyframes load{to{width:100%}}
+.hfoot{background:#F2F2F2;color:#70757A;font-size:.86rem}
+.hfoot .r1{padding:12px 24px;border-bottom:1px solid var(--line)}
+.hfoot .r2{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;padding:12px 24px}
+.hfoot .r2 nav{display:flex;gap:20px;flex-wrap:wrap}
+.hfoot a{color:#70757A;text-decoration:none}
+.hfoot a:hover{text-decoration:underline}
+
+/* ---------- offline + game ---------- */
+#play{background:#fff;color:var(--grey)}
+.otop{display:flex;justify-content:flex-end;padding:14px 20px}
+.offline{max-width:680px;margin:0 auto;padding:1vh 20px 40px}
+.offline h1{font:500 1.6rem/1.25 var(--sans);color:#202124;margin:18px 0 8px}
+.offline .wink{margin:0 0 14px;color:#202124;font-size:1rem}
+.offline .try{margin:0;color:var(--grey)}
+.offline ul{margin:4px 0 0;padding-left:22px;color:var(--grey)}
+.offline code{display:block;margin:16px 0 0;font:12px/1 monospace;color:#646464;letter-spacing:.02em;text-transform:uppercase}
+.orow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:20px}
+.reload{padding:0 18px;height:34px;border:0;border-radius:4px;background:#1A73E8;color:#fff;font:500 14px var(--sans);cursor:pointer}
+.tip{padding:10px 14px;border-radius:8px;background:#FEF7E0;color:#5F4B00;font-size:.88rem;border:1px solid #FBE3A1}
+kbd{padding:1px 6px;border:1px solid #CCC;border-bottom-width:2px;border-radius:4px;font:12px monospace;background:#F8F8F8;color:#333}
+
+.game{position:relative;margin:0 0 8px;border-radius:10px;user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:pointer}
+.game canvas{display:block;width:100%;height:230px}
+.ov .tip{padding:6px 12px;font-size:.84rem;color:#5F4B00}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;background:rgba(255,255,255,.96);border-radius:10px;padding:16px;color:#202124}
+.ov b{font-size:1.05rem}
+.ov p{margin:0;max-width:460px;font-size:.92rem;color:var(--muted)}
+.ov .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.ov button,.ov a{padding:0 16px;height:34px;display:inline-flex;align-items:center;border-radius:4px;border:1px solid var(--line);background:#fff;color:#1A73E8;font:500 14px var(--sans);cursor:pointer;text-decoration:none}
+.ov .primary{background:#1A73E8;color:#fff;border-color:#1A73E8}
+.toast{position:absolute;left:50%;top:10px;transform:translateX(-50%);padding:6px 12px;border-radius:99px;background:#202124;color:#fff;font-size:.8rem;white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+
+.unlocks h2{font:500 1rem var(--sans);color:#202124;margin:18px 0 10px}
+.unlocks h2 span{color:var(--muted);font-weight:400}
+.ugrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.uc{padding:12px;border-radius:10px;border:1px dashed #CFCFCF;font-size:.82rem;color:#9AA0A6;min-height:92px}
+.uc.on{border:1px solid var(--line);color:var(--ink);background:#fff;box-shadow:0 1px 3px rgba(60,64,67,.12);animation:pop .35s ease}
+.uc s{display:block;color:var(--muted);font-size:.76rem;margin-bottom:4px}
+.uc b{display:block;font-size:.88rem;margin-bottom:2px}
+.uc a{font-size:.78rem}
+@keyframes pop{from{transform:scale(.92);opacity:.3}to{transform:none;opacity:1}}
+
+/* ---------- results ---------- */
+.rhead{display:flex;align-items:center;gap:28px;padding:20px 28px 0}
+.rhead .word{font-size:1.9rem;text-decoration:none}
+.rhead .box{width:min(690px,100%);height:44px;box-shadow:0 1px 6px rgba(32,33,36,.18);border-color:transparent}
+.rhead .skip{margin-left:auto}
+.tabs{display:flex;gap:4px;padding:6px 0 0 150px;border-bottom:1px solid #EBEBEB;overflow-x:auto}
+.tabs button{padding:10px 12px;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font:14px var(--sans);cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:#1A73E8;border-bottom-color:#1A73E8}
+.rbody{display:grid;grid-template-columns:minmax(0,652px) 370px;gap:72px;padding:0 28px 40px 178px}
+.stats{color:#70757A;font-size:.86rem;margin:12px 0 18px}
+.answer{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:26px}
+.answer .q{font-size:.84rem;color:var(--muted);margin-bottom:6px}
+.answer h2{font:400 1.45rem/1.3 var(--sans);margin:0 0 10px;color:#202124}
+.answer p{margin:0 0 10px}
+.answer .src{font-size:.82rem;color:var(--muted)}
+.res{margin-bottom:28px;max-width:600px}
+.crumb{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.fav{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#F1F3F4;font-size:.9rem;flex:none}
+.crumb div{line-height:1.3}
+.crumb .site{font-size:.88rem;color:#202124}
+.crumb .url{font-size:.76rem;color:var(--crumb)}
+.res h3{margin:0 0 3px;font:400 1.25rem/1.3 var(--sans)}
+.res h3 a{text-decoration:none}
+.res h3 a:hover{text-decoration:underline}
+.res p{margin:0;color:var(--crumb)}
+.res p .d{color:#70757A}
+.res .unl{display:inline-block;margin-left:6px;padding:0 6px;border-radius:4px;background:#E6F4EA;color:#137333;font-size:.72rem;font-weight:bold;vertical-align:2px}
+.paa{margin:6px 0 30px;max-width:600px}
+.paa h3{font:400 1.25rem var(--sans);margin:0 0 8px}
+.paa details{border-bottom:1px solid var(--line)}
+.paa summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;padding:14px 0;font-size:1rem}
+.paa summary::-webkit-details-marker{display:none}
+.paa summary::after{content:"⌄";color:var(--muted);transition:transform .2s}
+.paa details[open] summary::after{transform:rotate(180deg)}
+.paa details p{margin:0 0 14px;color:var(--crumb)}
+.pager{display:flex;justify-content:center;align-items:baseline;gap:2px;margin:10px 0 0;max-width:600px}
+.pager .word{font-size:1.7rem}
+.pager small{margin-left:10px;color:var(--muted)}
+
+.kp{border:1px solid var(--line);border-radius:12px;overflow:hidden;align-self:start;margin-top:12px;position:sticky;top:16px}
+.kp img{width:100%;height:220px;object-fit:cover;object-position:50% 18%;display:block}
+.kp .in{padding:16px 18px}
+.kp h2{font:400 1.75rem/1.2 var(--sans);margin:0}
+.kp .sub{color:var(--muted);margin:2px 0 12px}
+.kp .acts{display:flex;gap:8px;flex-wrap:wrap;padding:4px 0 14px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.kp .acts a{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:99px;border:1px solid var(--line);text-decoration:none;color:#1A73E8;font-size:.86rem}
+.kp .acts a.main{background:#1A73E8;color:#fff;border-color:#1A73E8}
+.kp p{margin:0 0 10px;font-size:.88rem;color:var(--ink)}
+.kp dl{margin:0;font-size:.88rem}
+.kp dt{display:inline;font-weight:bold}
+.kp dd{display:inline;margin:0}
+.kp dl div{margin-bottom:6px}
+.rfoot{background:#F2F2F2;color:#70757A;font-size:.84rem;padding:14px 28px 14px 178px}
+
+@media (max-width:1100px){
+  .rbody{grid-template-columns:1fr;gap:0;padding:0 20px 30px}
+  .kp{position:static;order:-1;margin-bottom:18px;display:grid;grid-template-columns:180px 1fr}
+  .kp img{height:100%;min-height:200px}
+  .tabs{padding-left:16px}
+  .rfoot{padding:14px 20px}
+}
+@media (max-width:640px){
+  .rhead{flex-wrap:wrap;gap:12px;padding:14px 16px 0}
+  .rhead .box{order:3;width:100%}
+  .ugrid{grid-template-columns:1fr 1fr}
+  .game canvas{height:220px}
+  .kp{grid-template-columns:1fr}
+  .kp img{height:220px;min-height:0;object-position:50% 22%}
+  .offline h1{font-size:1.35rem}
+  .hfoot .r2{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+</style>
+</head>
+<body>
+<div class="loading" id="loading"></div>
+
+<!-- ============ HOME ============ -->
+<section class="view" id="home">
+  <div class="note">An independent concept by Aditya Jain · not affiliated with Google</div>
+  <div class="htop">
+    <a class="t" href="#results">Results</a>
+    <a class="t" href="https://calendar.app.google/HAD9A9zRqpmHirF78" target="_blank" rel="noopener">Book 15 min</a>
+    <a class="skip" href="#results">Skip to the results →</a>
+    <img class="avatar" src="../../aditya-headshot.jpg" alt="Aditya Jain">
+  </div>
+  <main class="hmain">
+    <div class="word" aria-label="Aditya"><b>A</b><b>d</b><b>i</b><b>t</b><b>y</b><b>a</b></div>
+    <form class="box" id="searchForm" role="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#9AA0A6" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+      <input id="q" aria-label="Search" autocomplete="off" value="">
+    </form>
+    <div class="btns">
+      <button type="button" id="searchBtn">Aditya Search</button>
+      <button type="button" id="curious">I'm Feeling Curious</button>
+    </div>
+    <p class="fluent">Aditya offered in: <a href="#results">People Operations</a><a href="#results">Program Management</a><a href="#results">HR</a></p>
+  </main>
+  <footer class="hfoot">
+    <div class="r1">Gurugram, India</div>
+    <div class="r2">
+      <nav><a href="#results">About</a><a href="mailto:aditya.jain2027@mastersunion.org">Email</a><a href="https://www.linkedin.com/in/aditya-jain-6394b4210" target="_blank" rel="noopener">LinkedIn</a></nav>
+      <nav><a href="https://adityajain1911.github.io/?quick">Full portfolio</a><span>Not affiliated with Google</span></nav>
+    </div>
+  </footer>
+</section>
+
+<!-- ============ OFFLINE + GAME ============ -->
+<section class="view" id="play" hidden>
+  <div class="note">An independent concept by Aditya Jain · not affiliated with Google · the internet is fine, this is the joke</div>
+  <div class="otop"><a class="skip" href="#results">Skip to the results →</a></div>
+  <div class="offline">
+    <div class="game" id="game" aria-label="Runner game: press Space or tap to jump">
+      <canvas id="cv"></canvas>
+      <div class="toast" id="toast"></div>
+      <div class="ov" id="ov">
+        <b>Press <kbd>Space</kbd> or tap to run</b>
+        <p>Each problem you jump unlocks how Aditya solved it.</p>
+      </div>
+    </div>
+
+    <h1>No internet</h1>
+    <p class="wink">Lucky for you, Aditya's still online.</p>
+    <p class="try">Try:</p>
+    <ul>
+      <li>Jumping the problems in Aditya's way: <kbd>Space</kbd>, <kbd>↑</kbd> or tap the game</li>
+      <li>Clearing all 9 to unlock how he solved each one</li>
+      <li>Or skipping straight to the results</li>
+    </ul>
+    <code>ERR_INTERVIEW_NOT_BOOKED</code>
+    <div class="orow">
+      <button class="reload" id="reload" type="button">Reload</button>
+      <span class="tip" id="tip" hidden>Reloading won't fix this one. Play the game and find out about Aditya.</span>
+    </div>
+
+    <div class="unlocks">
+      <h2>Unlocked so far <span id="count">0 of 9</span></h2>
+      <div class="ugrid" id="ugrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section class="view" id="results" hidden>
+  <div class="note">An independent concept by Aditya Jain · not affiliated with Google</div>
+  <header class="rhead">
+    <a class="word" href="#" aria-label="Aditya home"><b>A</b><b>d</b><b>i</b><b>t</b><b>y</b><b>a</b></a>
+    <div class="box"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#9AA0A6" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg><input aria-label="Search" value="Should Google hire Aditya Jain?" readonly></div>
+    <a class="skip" href="#play">▶ Play the game</a>
+  </header>
+  <nav class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-f="all">All</button>
+    <button role="tab" aria-selected="false" data-f="project">Projects</button>
+    <button role="tab" aria-selected="false" data-f="exp">Experience</button>
+    <button role="tab" aria-selected="false" data-f="contact">Contact</button>
+  </nav>
+  <div class="rbody">
+    <main>
+      <div class="stats" id="stats">About 9 results</div>
+
+      <div class="answer" data-k="all">
+        <div class="q">Should Google hire Aditya Jain?</div>
+        <h2>Yes, for People Operations or Program Management.</h2>
+        <p>He turned a 600+ employee survey into a policy change, built a 30+ partner pipeline from cold outreach, and launched a live product on his own. He's a psychology graduate in the PGP in HR &amp; Organisation Strategy at Masters' Union, based in Gurugram.</p>
+        <div class="src">From the case file · <a href="https://adityajain1911.github.io/?quick">adityajain1911.github.io</a></div>
+      </div>
+
+      <div id="resList"></div>
+
+      <div class="paa" data-k="all">
+        <h3>People also ask</h3>
+        <details><summary>Why People Operations and Program Management?</summary><p>His work keeps coming back to two things: understanding people (a 600+ employee survey, ~100 exit interviews, a psychology degree) and running things end to end (a year of site operations, a project-management internship and certification, a live product).</p></details>
+        <details><summary>How much experience does Aditya have?</summary><p>About one year full-time in Business Operations &amp; Sales at Fusion Floors (May '25 – Jun '26), plus HR, NGO and research internships. He's in the PGP at Masters' Union, class of 2027.</p></details>
+        <details><summary>What's the catch?</summary><p>No big-tech experience yet, and he asks a lot of questions. Every project in these results started with one.</p></details>
+        <details><summary>How do I contact Aditya?</summary><p>Email <a href="mailto:aditya.jain2027@mastersunion.org">aditya.jain2027@mastersunion.org</a>, connect on <a href="https://www.linkedin.com/in/aditya-jain-6394b4210" target="_blank" rel="noopener">LinkedIn</a>, or <a href="https://calendar.app.google/HAD9A9zRqpmHirF78" target="_blank" rel="noopener">book 15 minutes</a>.</p></details>
+      </div>
+
+      <div class="pager" data-k="all"><span class="word"><b>A</b><b>d</b><b>i</b><b>i</b><b>t</b><b>y</b><b>a</b></span><small>That's every result. <a href="https://adityajain1911.github.io/?quick">See the full portfolio →</a></small></div>
+    </main>
+
+    <aside class="kp" id="kp">
+      <img src="../../aditya-headshot.jpg" alt="Aditya Jain">
+      <div class="in">
+        <h2>Aditya Jain</h2>
+        <div class="sub">PGP candidate · People Operations &amp; Program Management</div>
+        <div class="acts">
+          <a class="main" href="https://calendar.app.google/HAD9A9zRqpmHirF78" target="_blank" rel="noopener">📅 Book 15 min</a>
+          <a href="mailto:aditya.jain2027@mastersunion.org">✉ Email</a>
+          <a href="https://www.linkedin.com/in/aditya-jain-6394b4210" target="_blank" rel="noopener">in LinkedIn</a>
+        </div>
+        <p>Psychology graduate building a career in people and programs. Founder of CaseForge, a live case-interview simulator.</p>
+        <dl>
+          <div><dt>Education: </dt><dd>PGP, HR &amp; Organisation Strategy, Masters' Union (2026–27); BA, Psychology &amp; English, CHRIST University</dd></div>
+          <div><dt>Scholarship: </dt><dd>Pankaj Bansal Scholarship for Young Leaders</dd></div>
+          <div><dt>Based in: </dt><dd>Gurugram, India</dd></div>
+          <div><dt>CVs: </dt><dd><a href="../../files/Aditya_Jain_CV_HR_Org_Strategy.pdf" target="_blank" rel="noopener">People &amp; HR</a> · <a href="../../files/Aditya_Jain_CV_Founders_Office.pdf" target="_blank" rel="noopener">Programs &amp; Founder's Office</a></dd></div>
+        </dl>
+      </div>
+    </aside>
+  </div>
+  <footer class="rfoot">An independent concept by Aditya Jain, not affiliated with Google. Every number on this page is real and comes from his CV and projects.</footer>
+</section>
+
+<script>
+/* ---------- content: every fact here comes from the main portfolio ---------- */
+const HR_CV = '../../files/Aditya_Jain_CV_HR_Org_Strategy.pdf';
+const PROBLEMS = [
+  {id:'reviews', p:'Annual reviews only', t:'Lumax: a 600+ employee survey', d:'~70% responded; HR moved from annual to half-yearly reviews.', href:HR_CV, l:'See the CV'},
+  {id:'brokers', p:'0 brokers', t:'Fusion Floors: 30+ brokers', d:'Built from cold outreach, driving 20–25 buyer visits a week.', href:HR_CV, l:'See the CV'},
+  {id:'caseforge', p:'No case practice', t:'CaseForge: a live product', d:'A timed case simulator: 4 phases, 5 scored dimensions.', href:'../../#case/caseforge', l:'Open the case'},
+  {id:'exits', p:'~100 exit forms', t:'Lumax: attrition drivers', d:'~100 exit interviews sorted into recurring reasons people leave.', href:HR_CV, l:'See the CV'},
+  {id:'threads', p:'Lonely in a new city', t:'Connecting Threads', d:'Circles of 6, weekly for 8 weeks. Led a 6-person team; built the prototype.', href:'../../#case/connecting-threads', l:'Open the case'},
+  {id:'weekend', p:'24-hour deadline', t:'Startup Weekend: won', d:'Pitched AURUM, a jewellery brand, ahead of 10 teams in 24 hours.', href:'https://adityajain1911.github.io/?quick', l:'See the portfolio'},
+  {id:'gostops', p:'Monsoon slump', t:'goSTOPS Demand Engine', d:'Occupancy fell to 25–30%. 3 demand levers, zero discounts.', href:'../../#case/gostops-jas-demand-engine', l:'Open the case'},
+  {id:'metrics', p:'Vanity metrics', t:'Startup Success', d:'1,000 startups: recurring income tracks revenue, attention doesn’t.', href:'../../#case/startup-success-myth-vs-reality', l:'Open the case'},
+  {id:'cfo', p:'Messy creator income', t:'Creator CFO', d:'5 lenses from sizing to go-to-market; ₹499–₹5,999 tiers; pilot first.', href:'../../#case/creator-cfo', l:'Open the case'}
+];
+const RESULTS = [
+  {k:'project', u:'caseforge', site:'CaseForge', url:'caseforge.in', fav:'🚀', href:'../../#case/caseforge', h:'CaseForge: a timed case-interview simulator, founded and built by Aditya', d:'2026', s:'A real case, a real clock and a clear score on what to fix, for product, HR, sales and marketing roles. <b>4 timed phases, 5 scored dimensions.</b> Live at caseforge.in.'},
+  {k:'project', u:'threads', site:'Case file', url:'adityajain1911.github.io › case › connecting-threads', fav:'🧵', href:'../../#case/connecting-threads', h:'Connecting Threads: six people who get it, every week', d:"Oct 2026", s:'A free, offline-first product for loneliness: <b>circles of 6 meeting weekly for 8 weeks.</b> Aditya led a 6-person team and built the 8-screen prototype.'},
+  {k:'project', u:'gostops', site:'Case file', url:'adityajain1911.github.io › case › gostops', fav:'🌧️', href:'../../#case/gostops-jas-demand-engine', h:'goSTOPS Demand Engine: growing monsoon demand without discounts', d:'2026', s:'Monsoon occupancy drops to <b>25–30%</b>. A product-, experience- and community-led plan with <b>3 levers and zero discounts</b>, and a pilot with decision gates.'},
+  {k:'project', u:'metrics', site:'Case file', url:'adityajain1911.github.io › case › startup-success', fav:'📊', href:'../../#case/startup-success-myth-vs-reality', h:'Startup Success: which metrics actually predict revenue?', d:'2026', s:'Followers, traffic or recurring income, tested across <b>1,000 startups.</b> Predictable, recurring income compounds; attention does not.'},
+  {k:'project', u:'cfo', site:'Case file', url:'adityajain1911.github.io › case › creator-cfo', fav:'💼', href:'../../#case/creator-cfo', h:'Creator CFO: turning fragmented creator income into predictable margins', d:'2026', s:'A business-model evaluation through <b>5 lenses</b>, from market sizing to go-to-market, with pricing tiers from ₹499 to ₹5,999 a month and a lean pilot first.'},
+  {k:'exp', u:'reviews', site:'Lumax', url:'HR Intern · Gurugram', fav:'🗣️', href:HR_CV, h:'HR Intern at Lumax: a 600+ employee survey that changed the review cycle', d:"May – Jun 2024", s:'Designed and ran a performance-management survey at a <b>~70% response rate</b>; HR moved to half-yearly reviews. Also analysed <b>~100 exit interviews</b> for attrition drivers.'},
+  {k:'exp', u:'brokers', site:'Fusion Floors', url:'Business Operations & Sales · Gurugram', fav:'🏗️', href:HR_CV, h:'Business Operations & Sales at Fusion Floors', d:"May 2025 – Jun 2026", s:'Built a <b>30+ broker network</b> from cold outreach (20–25 buyer visits a week), ran a <b>15-member labour team</b> and procurement across <b>5–6 vendors</b>.'},
+  {k:'exp', u:'weekend', site:"Masters' Union", url:'Startup Weekend', fav:'🏆', href:'https://adityajain1911.github.io/?quick', h:"Won Startup Weekend at Masters' Union", d:'2026', s:'Pitched AURUM, an affordable luxury jewellery brand, ahead of <b>10 teams in 24 hours.</b>'},
+  {k:'exp', u:null, site:'Agrasar Foundation', url:'Project Manager Intern · Gurugram', fav:'🤝', href:HR_CV, h:'Project Manager Intern at Agrasar Foundation', d:"May – Jun 2023", s:'Tracked service requests for <b>~10 beneficiaries a day</b> and coordinated interns and government-sector volunteers to close cases.'}
+];
+
+/* ---------- views ---------- */
+const views = {home:$('#home'), play:$('#play'), results:$('#results')};
+function $(s){return document.querySelector(s)}
+let unlocked = new Set();
+
+function show(){
+  const v = (location.hash||'').replace('#','');
+  const name = v==='play' ? 'play' : v==='results' ? 'results' : 'home';
+  Object.entries(views).forEach(([k,el])=>el.hidden = k!==name);
+  if(name==='play'){ sizeCanvas(); draw(); }
+  else game.pause();
+  if(name==='results') renderResults();
+  if(name==='home') typeQuery();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', show);
+
+/* ---------- home ---------- */
+const QUERY = 'Should Google hire Aditya Jain?';
+let typed = false;
+function typeQuery(){
+  const q = $('#q'); if(typed){ return; } typed = true;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ q.value = QUERY; return; }
+  let i = 0; const t = setInterval(()=>{ q.value = QUERY.slice(0, ++i); if(i>=QUERY.length) clearInterval(t); }, 45);
+}
+function search(){
+  const bar = $('#loading'); bar.classList.remove('go'); void bar.offsetWidth; bar.classList.add('go');
+  setTimeout(()=>{ bar.classList.remove('go'); location.hash = 'play'; }, 700);
+}
+$('#searchForm').addEventListener('submit', e=>{ e.preventDefault(); search(); });
+$('#searchBtn').addEventListener('click', search);
+$('#curious').addEventListener('click', ()=>{ location.hash = 'results'; });
+
+/* ---------- reload joke: the button, and a real reload of the game screen ---------- */
+function showTip(){ $('#tip').hidden = false; }
+$('#reload').addEventListener('click', ()=>{ showTip(); game.start(); });
+try{
+  if(location.hash==='#play' && sessionStorage.getItem('aj-played')) showTip();
+  sessionStorage.setItem('aj-seen','1');
+}catch(e){}
+
+/* ---------- unlock cards ---------- */
+function renderCards(){
+  $('#ugrid').innerHTML = PROBLEMS.map(p => unlocked.has(p.id)
+    ? `<div class="uc on"><s>${p.p}</s><b>${p.t}</b>${p.d} <a href="${p.href}"${p.href.endsWith('.pdf')?' target="_blank" rel="noopener"':''}>${p.l} →</a></div>`
+    : `<div class="uc">🔒 Jump a problem to unlock</div>`).join('');
+  $('#count').textContent = `${unlocked.size} of ${PROBLEMS.length}`;
+}
+function unlock(p){
+  if(unlocked.has(p.id)) return;
+  unlocked.add(p.id); renderCards();
+  const t = $('#toast'); t.textContent = `Unlocked: ${p.t}`; t.classList.add('on');
+  clearTimeout(unlock.tm); unlock.tm = setTimeout(()=>t.classList.remove('on'), 1600);
+}
+
+/* ---------- results ---------- */
+function renderResults(){
+  $('#resList').innerHTML = RESULTS.map(r=>`
+    <div class="res" data-k="${r.k}">
+      <div class="crumb"><span class="fav">${r.fav}</span><div><div class="site">${r.site}</div><div class="url">${r.url}</div></div></div>
+      <h3><a href="${r.href}"${r.href.endsWith('.pdf')?' target="_blank" rel="noopener"':''}>${r.h}</a></h3>
+      <p><span class="d">${r.d} — </span>${r.s}${r.u && unlocked.has(r.u) ? '<span class="unl">UNLOCKED IN GAME</span>' : ''}</p>
+    </div>`).join('');
+  $('#stats').textContent = unlocked.size
+    ? `About 9 results (you unlocked ${unlocked.size} of them in the game)`
+    : 'About 9 results';
+  filter(document.querySelector('.tabs [aria-selected="true"]').dataset.f);
+}
+function filter(f){
+  document.querySelectorAll('#results [data-k]').forEach(el=>{
+    const k = el.dataset.k;
+    el.hidden = !(f==='all' || k===f || (k==='contact' && f!=='project' && f!=='exp'));
+  });
+  if(f==='contact') $('#kp').scrollIntoView({block:'start'});
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click', ()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected', x===b));
+  filter(b.dataset.f);
+}));
+
+/* ---------- the runner (original: Aditya with glasses and a case file) ---------- */
+const cv = $('#cv'), ctx = cv.getContext('2d');
+let W = 640, H = 210, GROUND = 178;
+function sizeCanvas(){
+  const r = cv.getBoundingClientRect(); if(!r.width) return;
+  const dpr = Math.min(window.devicePixelRatio||1, 2);
+  W = r.width; H = r.height; GROUND = H - 32;
+  cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+window.addEventListener('resize', ()=>{ if(!views.play.hidden){ sizeCanvas(); draw(); } });
+
+const SPRITE_TOP = [
+  '...HHHHH...','..HHHHHHH..','..HSSSSSH..','..GGGSGGG..','..SSSSSSS..','...SSMSS...','....SSS....',
+  '..JJJJJJJ..','.JJJWJWJJJ.','.JJJJWJJJJ.','SJJJJWJJJFF','SJJJJJJJJFF','..JJJJJJJ..'];
+const LEGS = [
+  ['..PPP.PPP..','..PP...PP..','..PP...PP..','.KKK...KKK.'],
+  ['...PPPPP...','...PP.PP...','...PP.PP...','..KKK.KKK..']];
+const COL = {H:'#2B2118',S:'#D9A77C',G:'#111',M:'#B9805A',J:'#535353',W:'#F1F1F1',F:'#C9A968',P:'#3C3C3C',K:'#1A1A1A'};
+const PX = 2, PW = 11*PX, PH = 17*PX;
+function drawRunner(x, y, frame){
+  const rows = SPRITE_TOP.concat(LEGS[frame]);
+  rows.forEach((row,ry)=>{ for(let rx=0; rx<row.length; rx++){ const c = COL[row[rx]]; if(c){ ctx.fillStyle=c; ctx.fillRect(x+rx*PX, y+ry*PX, PX, PX); } } });
+}
+
+const game = (()=>{
+  let state = 'ready', last = 0, raf = 0, speed = 300, dist = 0, crashedOnce = false;
+  let py = 0, vy = 0, obs = [], skyline = [], hitBy = null, queue = [];
+  const GRAV = 2300, JUMP = -720, PX0 = 46;
+  function reset(){
+    speed = 300; dist = 0; py = 0; vy = 0; obs = []; hitBy = null;
+    queue = PROBLEMS.filter(p=>!unlocked.has(p.id));
+    spawn(W + 30);
+  }
+  function nextProblem(){
+    if(!queue.length) queue = PROBLEMS.slice().sort(()=>Math.random()-.5);
+    return queue.shift();
+  }
+  function spawn(x){
+    const p = nextProblem();
+    ctx.font = '11px Arial';
+    obs.push({x, w: 18 + Math.random()*14, h: 26 + Math.random()*22, p, cleared:false, tw: ctx.measureText(p.p).width + 12});
+  }
+  if(!skyline.length) for(let i=0;i<14;i++) skyline.push({x:i*70, w:26+Math.random()*30, h:12+Math.random()*34});
+  function jump(){ if(py === 0) vy = JUMP; }
+  function start(){
+    if(state==='running') return;
+    if(state!=='paused') reset();
+    state = 'running'; $('#ov').hidden = true;
+    try{ sessionStorage.setItem('aj-played','1'); }catch(e){}
+    last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+  }
+  function pause(){ if(state==='running'){ state='paused'; cancelAnimationFrame(raf); } }
+  function over(p){
+    state = 'over'; hitBy = p; cancelAnimationFrame(raf); draw();
+    const first = !crashedOnce; crashedOnce = true;
+    $('#ov').innerHTML = `<b>You hit “${p.p}”.</b><p>Aditya cleared it: ${p.d}</p>`
+      + (first ? `<p class="tip">Tip: every problem you jump unlocks how he solved it.</p>` : '')
+      + `<div class="row"><button class="primary" id="again" type="button">Run again</button><a href="#results">See the results</a></div>`;
+    $('#ov').hidden = false;
+    $('#again').addEventListener('click', e=>{ e.stopPropagation(); start(); });
+  }
+  function done(){
+    state = 'done'; cancelAnimationFrame(raf); draw();
+    $('#ov').innerHTML = `<b>All 9 problems cleared.</b><p>That's the whole portfolio, unlocked. The results are ready.</p><div class="row"><a class="primary" href="#results">See the results</a></div>`;
+    $('#ov').hidden = false;
+  }
+  function loop(now){
+    const dt = Math.min((now - last)/1000, .05); last = now;
+    speed = Math.min(560, speed + 9*dt); dist += speed*dt;
+    vy += GRAV*dt; py = Math.min(0, py + vy*dt); if(py===0) vy = 0;
+    obs.forEach(o=>o.x -= speed*dt);
+    skyline.forEach(b=>{ b.x -= speed*.18*dt; if(b.x + b.w < 0){ b.x += 14*70; b.h = 12+Math.random()*34; } });
+    const lastO = obs[obs.length-1];
+    if(lastO.x < W - Math.max(280, speed*(1.15 + Math.random()*.7))) spawn(W + 20);
+    obs = obs.filter(o=>o.x + o.w > -10);
+    const rx = PX0 + 3, ry = GROUND - PH + py + 3, rw = PW - 6, rh = PH - 4;
+    for(const o of obs){
+      const oy = GROUND - o.h;
+      if(rx < o.x + o.w - 3 && rx + rw > o.x + 3 && ry + rh > oy + 2){ return over(o.p); }
+      if(!o.cleared && o.x + o.w < PX0){ o.cleared = true; unlock(o.p); if(unlocked.size === PROBLEMS.length) return done(); }
+    }
+    draw(); raf = requestAnimationFrame(loop);
+  }
+  function drawScene(){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle = '#F4F4F4'; skyline.forEach(b=>ctx.fillRect(b.x, GROUND - b.h, b.w, b.h));
+    ctx.fillStyle = '#9A9A9A'; ctx.fillRect(0, GROUND, W, 1);
+    ctx.fillStyle = '#C4C4C4'; for(let x = -(dist % 40); x < W; x += 40){ ctx.fillRect(x, GROUND + 7, 6, 1); ctx.fillRect(x + 22, GROUND + 13, 3, 1); }
+    obs.forEach(o=>{
+      const oy = GROUND - o.h;
+      ctx.fillStyle = (hitBy===o.p) ? '#EA4335' : '#535353'; ctx.fillRect(o.x, oy, o.w, o.h);
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(o.x + 3, oy + 4, o.w - 6, 2);
+      const tx = Math.max(4, Math.min(W - o.tw - 4, o.x + o.w/2 - o.tw/2)), ty = oy - 24;
+      ctx.fillStyle = '#F1F3F4'; ctx.fillRect(tx, ty, o.tw, 17);
+      ctx.fillStyle = '#3C4043'; ctx.font = '11px Arial'; ctx.textBaseline = 'middle'; ctx.fillText(o.p.p, tx + 6, ty + 9);
+    });
+    const frame = (state==='running' && py===0) ? Math.floor(dist/28)%2 : 0;
+    drawRunner(PX0, GROUND - PH + py, frame);
+    ctx.fillStyle = '#535353'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'right'; ctx.textBaseline = 'top';
+    ctx.fillText(`SOLVED ${String(unlocked.size).padStart(2,'0')}/${PROBLEMS.length}`, W - 8, 8); ctx.textAlign = 'left';
+  }
+  function input(){ if(state==='running') jump(); else if(state!=='done') start(); }
+  return {start, pause, input, drawScene, reset, get state(){return state}};
+})();
+function draw(){ game.drawScene(); }
+
+$('#game').addEventListener('pointerdown', e=>{ if(e.target.closest('button, a')) return; e.preventDefault(); game.input(); });
+document.addEventListener('keydown', e=>{
+  if(views.play.hidden) return;
+  if(e.code==='Space' || e.code==='ArrowUp'){
+    if(e.target.closest && e.target.closest('button, a, input')) return;
+    e.preventDefault();
+    game.input();
+  }
+});
+document.addEventListener('visibilitychange', ()=>{ if(document.hidden) game.pause(); });
+
+renderCards();
+show();
+</script>
+</body>
+</html>
