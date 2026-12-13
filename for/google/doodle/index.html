@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- a private pitch shared by direct link: keep it out of search engines -->
+<meta name="robots" content="noindex, nofollow">
+<title>Today's Doodle: Aditya Jain (an independent concept)</title>
+<meta name="description" content="An independent concept by Aditya Jain: every letter of his name is a piece of his work. Not affiliated with Google.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#4285F4; --red:#EA4335; --yellow:#FBBC05; --green:#34A853;
+  --link:#1A73E8; --ink:#202124; --muted:#5F6368; --line:#DADCE0; --soft:#F1F3F4;
+  --sans:Arial, Helvetica, sans-serif; --word:'Poppins', Arial, sans-serif;
+  --h:min(210px, calc((100vw - 28px) * 210 / 615));
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#fff;color:var(--ink);font:14px/1.55 var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--link)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+[hidden]{display:none!important}
+button{font:inherit}
+.note{font-size:.75rem;color:var(--muted);text-align:center;padding:8px 12px;background:#F8F9FA;border-bottom:1px solid var(--line)}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:14px;padding:12px 20px}
+.top .about{background:none;border:0;color:var(--ink);font-size:.86rem;cursor:pointer;padding:6px 0}
+.top .about:hover{text-decoration:underline}
+.top .r{margin-left:auto;display:flex;align-items:center;gap:12px}
+.pill{font-size:.86rem;color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:#fff;white-space:nowrap;cursor:pointer}
+.pill:hover{background:var(--soft)}
+.pill.blue{background:var(--link);border-color:var(--link);color:#fff}
+.pill.blue:hover{background:#1765CC}
+.avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 15%;box-shadow:0 0 0 1px var(--line)}
+
+/* the doodle */
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2vh 14px 8vh}
+.doodle{display:flex;align-items:flex-end;justify-content:center;margin:0 0 4px}
+.L{position:relative;background:none;border:0;padding:0;margin:0;cursor:pointer;line-height:0;border-radius:14px}
+.L svg{height:var(--h);width:auto;display:block;overflow:visible}
+.L .g{font:600 150px var(--word)}
+.L .bt{font:bold 11px var(--sans);fill:#fff;text-anchor:middle}
+.L::after{content:"";position:absolute;left:50%;bottom:-10px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:transparent;transition:background .3s}
+.L.seen::after{background:var(--muted)}
+.L:hover .g, .L:focus-visible .g{filter:drop-shadow(0 4px 6px rgba(0,0,0,.16))}
+.tip{position:absolute;left:50%;top:-6px;transform:translate(-50%,-100%);background:var(--ink);color:#fff;font:12px/1.3 var(--sans);padding:5px 9px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.L:hover .tip, .L:focus-visible .tip{opacity:1}
+
+/* letter animations: gentle when idle, livelier on hover or focus */
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fall{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(24px);opacity:0}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+.bub{animation:bob 3.2s ease-in-out infinite}
+.bub.b2{animation-delay:-1.6s}
+.L:hover .bub, .L:focus-visible .bub{animation-duration:1s}
+.wire{stroke-dasharray:90;stroke-dashoffset:90;transition:stroke-dashoffset .8s ease}
+.L:hover .wire, .L:focus-visible .wire, .L.seen .wire{stroke-dashoffset:0}
+.node{transform-box:fill-box;transform-origin:center;transition:transform .3s}
+.L:hover .node, .L:focus-visible .node{animation:pop .45s ease both}
+.L:hover .node:nth-of-type(2){animation-delay:.08s} .L:hover .node:nth-of-type(3){animation-delay:.16s}
+.L:hover .node:nth-of-type(4){animation-delay:.24s} .L:hover .node:nth-of-type(5){animation-delay:.32s}
+.hand{transform-origin:35px 52px;animation:spin 10s linear infinite}
+.L:hover .hand, .L:focus-visible .hand{animation-duration:1.2s}
+.ring{transform-origin:40px 34px;animation:spin 14s linear infinite}
+.L:hover .ring, .L:focus-visible .ring{animation-duration:2.4s}
+.thread{stroke-dasharray:6 6;animation:draw 3s linear infinite;stroke-dashoffset:48}
+.drop{animation:fall 1.6s linear infinite}
+.drop:nth-of-type(2){animation-delay:-.4s} .drop:nth-of-type(3){animation-delay:-.8s} .drop:nth-of-type(4){animation-delay:-1.2s}
+.L:hover .drop, .L:focus-visible .drop{animation-duration:.7s}
+.env{animation:bob 2.8s ease-in-out infinite;transition:transform .3s}
+.flap{transform-origin:55px 37px;transition:transform .3s}
+.L:hover .flap, .L:focus-visible .flap{transform:scaleY(-1)}
+.L:hover .env, .L:focus-visible .env{animation-duration:1s}
+
+.cap{color:var(--muted);font-size:.9rem;margin:18px 0 6px;text-align:center}
+.cap b{color:var(--ink);font-weight:normal}
+.prog{display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--muted);margin-bottom:20px}
+.prog i{width:8px;height:8px;border-radius:50%;background:var(--line);display:inline-block}
+.box{width:min(584px,100%);height:48px;display:flex;align-items:center;gap:12px;padding:0 18px;border:1px solid var(--line);border-radius:99px;background:#fff}
+.box:hover,.box:focus-within{box-shadow:0 1px 6px rgba(32,33,36,.28);border-color:transparent}
+.box input{flex:1;min-width:0;border:0;outline:none;font:16px var(--sans);color:var(--ink);background:none}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:24px 0 18px}
+.btns button{background:#F8F9FA;border:1px solid #F8F9FA;border-radius:6px;color:#3C4043;font-size:14px;padding:0 16px;height:36px;cursor:pointer}
+.btns button:hover{border-color:var(--line);box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.offered{font-size:.84rem;color:#4D5156;text-align:center;margin:0}
+.offered a{margin:0 4px}
+.other{font-size:.84rem;margin:14px 0 0;color:var(--muted);text-align:center}
+
+footer{background:#F2F2F2;color:#70757A;font-size:.84rem}
+footer .r1{padding:12px 24px;border-bottom:1px solid var(--line)}
+footer .r2{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;padding:12px 24px}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}
+footer a{color:#70757A;text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+/* the sheet (a card slides up) */
+.scrim{position:fixed;inset:0;background:rgba(32,33,36,.32);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;width:min(600px,100%);max-height:86vh;overflow:auto;transform:translate(-50%,105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -6px 30px rgba(0,0,0,.18);z-index:21;padding:10px 24px 22px}
+.sheet.on{transform:translate(-50%,0)}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 12px}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.chipL{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font:600 1.5rem/1 var(--word);flex:none}
+.sh .meta{line-height:1.3}
+.sh .meta b{display:block;font-size:.98rem}
+.sh .meta span{color:var(--muted);font-size:.82rem}
+.x{margin-left:auto;width:36px;height:36px;border-radius:50%;border:0;background:var(--soft);cursor:pointer;font-size:1.1rem;color:var(--muted);flex:none}
+.x:hover{background:#E8EAED}
+.for{font:600 .78rem var(--word);letter-spacing:.06em;text-transform:uppercase;margin:0 0 4px}
+.sheet h2{font:400 1.35rem/1.3 var(--sans);margin:0 0 10px}
+.sheet p{margin:0 0 14px;color:#3C4043;font-size:.96rem}
+.stat{display:flex;align-items:baseline;gap:12px;background:#F8F9FA;border-radius:12px;padding:12px 16px;margin:0 0 16px}
+.stat b{font:600 1.9rem/1 var(--word);flex:none}
+.stat span{color:var(--muted);font-size:.88rem}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.nav{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px;font-size:.84rem;color:var(--muted)}
+.nav button{background:none;border:0;color:var(--link);cursor:pointer;padding:6px 4px;font-size:.9rem}
+.nav button:disabled{color:var(--line);cursor:default}
+.all a.row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--soft);text-decoration:none;color:var(--ink)}
+.all a.row:hover h3{text-decoration:underline}
+.all .chipL{width:34px;height:34px;font-size:1.1rem;border-radius:9px}
+.all h3{margin:0;font:400 1rem/1.3 var(--sans);color:var(--link)}
+.all small{color:var(--muted);font-size:.84rem}
+.all h4{margin:16px 0 2px;font:bold .8rem var(--sans);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+
+@media (max-width:640px){
+  .top{padding:10px 12px;gap:8px}
+  .top .bk{display:none}
+  main{justify-content:flex-start;padding-top:9vh}
+  .sheet{padding:8px 18px 18px;max-height:90vh}
+  .sheet h2{font-size:1.15rem}
+  footer .r2{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .wire{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+<div class="note">An independent concept by Aditya Jain · not affiliated with Google</div>
+
+<header class="top">
+  <button class="about" type="button" id="aboutBtn">About this Doodle</button>
+  <div class="r">
+    <button class="pill" type="button" id="allBtn">See all 6 →</button>
+    <a class="pill blue bk" href="https://calendar.app.google/HAD9A9zRqpmHirF78" target="_blank" rel="noopener">Book 15 min</a>
+    <img class="avatar" src="../../../aditya-headshot.jpg" alt="Aditya Jain">
+  </div>
+</header>
+
+<main>
+  <div class="doodle" role="group" aria-label="Today's Doodle: each letter of Aditya opens a piece of his work">
+
+    <!-- A: asking 600+ people (survey bubbles) -->
+    <button class="L" type="button" data-i="0" aria-label="A: Lumax, a 600+ employee survey"><span class="tip">A · the survey</span>
+      <svg width="130" height="210" viewBox="0 0 130 210" aria-hidden="true">
+        <text class="g" x="65" y="165" text-anchor="middle" fill="#4285F4">A</text>
+        <g class="bub b1"><rect x="0" y="16" width="44" height="24" rx="8" fill="#FBBC05"/><path d="M14 39 l-5 9 l12 -9z" fill="#FBBC05"/><text class="bt" x="22" y="32">600+</text></g>
+        <g class="bub b2"><rect x="86" y="6" width="42" height="24" rx="8" fill="#34A853"/><path d="M110 29 l7 9 l-1 -9z" fill="#34A853"/><text class="bt" x="107" y="22">~70%</text></g>
+      </svg>
+    </button>
+
+    <!-- d: a broker network built from zero -->
+    <button class="L" type="button" data-i="1" aria-label="d: Fusion Floors, a 30+ broker network"><span class="tip">d · the network</span>
+      <svg width="115" height="210" viewBox="0 0 115 210" aria-hidden="true">
+        <g stroke="#EA4335" stroke-width="2" stroke-linecap="round" opacity=".55">
+          <path class="wire" d="M48 128 L6 78"/><path class="wire" d="M48 128 L4 152"/><path class="wire" d="M48 128 L24 200"/><path class="wire" d="M48 128 L78 202"/><path class="wire" d="M90 60 L112 34"/>
+        </g>
+        <text class="g" x="57" y="165" text-anchor="middle" fill="#EA4335">d</text>
+        <g stroke="#fff" stroke-width="2">
+          <circle class="node" cx="6" cy="78" r="6" fill="#FBBC05"/><circle class="node" cx="4" cy="152" r="6" fill="#34A853"/><circle class="node" cx="24" cy="200" r="6" fill="#4285F4"/><circle class="node" cx="78" cy="202" r="6" fill="#FBBC05"/><circle class="node" cx="112" cy="34" r="6" fill="#34A853"/>
+        </g>
+      </svg>
+    </button>
+
+    <!-- i: the dot is a clock (CaseForge, timed cases) -->
+    <button class="L" type="button" data-i="2" aria-label="i: CaseForge, a timed case simulator"><span class="tip">i · the clock</span>
+      <svg width="70" height="210" viewBox="0 0 70 210" aria-hidden="true">
+        <text class="g" x="35" y="165" text-anchor="middle" fill="#FBBC05">ı</text>
+        <circle cx="35" cy="52" r="19" fill="#fff" stroke="#FBBC05" stroke-width="6"/>
+        <g stroke="#F29900" stroke-width="2" stroke-linecap="round"><path d="M35 37v3M35 64v3M20 52h3M47 52h3"/></g>
+        <path class="hand" d="M35 52 L35 39" stroke="#202124" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="35" cy="52" r="3" fill="#202124"/>
+      </svg>
+    </button>
+
+    <!-- t: a circle of 6, held by a thread -->
+    <button class="L" type="button" data-i="3" aria-label="t: Connecting Threads, circles of 6"><span class="tip">t · the circle</span>
+      <svg width="80" height="210" viewBox="0 0 80 210" aria-hidden="true">
+        <text class="g" x="40" y="165" text-anchor="middle" fill="#4285F4">t</text>
+        <path class="thread" d="M2 128 C 22 104, 52 150, 78 118" fill="none" stroke="#34A853" stroke-width="4" stroke-linecap="round"/>
+        <g class="ring">
+          <circle cx="40" cy="12" r="5.5" fill="#EA4335"/><circle cx="59" cy="23" r="5.5" fill="#FBBC05"/><circle cx="59" cy="45" r="5.5" fill="#34A853"/>
+          <circle cx="40" cy="56" r="5.5" fill="#4285F4"/><circle cx="21" cy="45" r="5.5" fill="#EA4335"/><circle cx="21" cy="23" r="5.5" fill="#FBBC05"/>
+        </g>
+      </svg>
+    </button>
+
+    <!-- y: rain over the monsoon (goSTOPS) -->
+    <button class="L" type="button" data-i="4" aria-label="y: goSTOPS, monsoon demand without discounts"><span class="tip">y · the monsoon</span>
+      <svg width="110" height="210" viewBox="0 0 110 210" aria-hidden="true">
+        <text class="g" x="55" y="165" text-anchor="middle" fill="#34A853">y</text>
+        <g stroke="#4285F4" stroke-width="3" stroke-linecap="round"><path class="drop" d="M34 56v8"/><path class="drop" d="M50 58v8"/><path class="drop" d="M66 56v8"/><path class="drop" d="M80 58v8"/></g>
+        <path d="M28 52 a12 12 0 0 1 2-23 a17 17 0 0 1 32-7 a14 14 0 0 1 22 12 a10 10 0 0 1 -2 18 z" fill="#fff" stroke="#9AA0A6" stroke-width="3" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+    <!-- a: the envelope (your turn) -->
+    <button class="L" type="button" data-i="5" aria-label="a: your turn, contact Aditya"><span class="tip">a · your turn</span>
+      <svg width="110" height="210" viewBox="0 0 110 210" aria-hidden="true">
+        <text class="g" x="55" y="165" text-anchor="middle" fill="#EA4335">a</text>
+        <g class="env">
+          <rect x="31" y="36" width="48" height="32" rx="4" fill="#fff" stroke="#EA4335" stroke-width="3"/>
+          <path class="flap" d="M31 37 L55 55 L79 37" fill="#FCE8E6" stroke="#EA4335" stroke-width="3" stroke-linejoin="round"/>
+        </g>
+      </svg>
+    </button>
+  </div>
+
+  <p class="cap"><b>Today's Doodle: Aditya Jain, PGP class of 2027.</b> Every letter is a piece of his work. Tap one.</p>
+  <div class="prog" aria-live="polite"><span id="dots"></span><span id="progT">Explored 0 of 6</span></div>
+
+  <form class="box" id="sForm" role="search">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#9AA0A6" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+    <input id="sq" type="search" placeholder="Try: survey, brokers, rain" aria-label="Search Aditya's work" autocomplete="off">
+  </form>
+  <div class="btns">
+    <button type="button" id="tourBtn">Explore the Doodle</button>
+    <button type="button" id="curBtn">I'm Feeling Curious</button>
+  </div>
+  <p class="offered">Aditya offered in: <a href="#" data-open="5">People Operations</a> <a href="#" data-open="5">Program Management</a></p>
+  <p class="other">Prefer a game? <a href="../">Try the “No internet” edition →</a></p>
+</main>
+
+<footer>
+  <div class="r1">Gurugram, India</div>
+  <div class="r2">
+    <nav><a href="mailto:aditya.jain2027@mastersunion.org">Email</a><a href="https://www.linkedin.com/in/aditya-jain-6394b4210" target="_blank" rel="noopener">LinkedIn</a><a href="../../../files/Aditya_Jain_CV_HR_Org_Strategy.pdf" target="_blank" rel="noopener">CV</a><a href="https://adityajain1911.github.io/?quick">Full portfolio</a></nav>
+    <span>An independent concept by Aditya Jain · not affiliated with Google. Every number is from his CV and case files.</span>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" aria-hidden="true"><div class="grab"></div><div id="shIn"></div></section>
+
+<script>
+/* ---------- content: every fact here comes from the main portfolio and the CVs ---------- */
+const CV_HR = '../../../files/Aditya_Jain_CV_HR_Org_Strategy.pdf';
+const CV_FO = '../../../files/Aditya_Jain_CV_Founders_Office.pdf';
+const CASE = s => '../../../#case/' + s;
+const BOOK = 'https://calendar.app.google/HAD9A9zRqpmHirF78';
+const C = ['#4285F4','#EA4335','#FBBC05','#4285F4','#34A853','#EA4335'];
+const LETTERS = [
+  {k:'A', org:'Lumax', role:'HR Intern · Gurugram', when:'May – Jun 2024', for:'A is for asking',
+   q:'How do 600+ employees really feel about their performance reviews?',
+   did:'He designed and ran a performance-management survey for 600+ employees. <b>About 70% responded</b>, and HR moved from annual to <b>half-yearly reviews</b>. He also sorted <b>~100 exit interviews</b> into the recurring reasons people leave.',
+   big:'~70%', bl:'of 600+ employees answered his survey', href:CV_HR, l:'See it on the CV', words:'survey hr people reviews performance exit interviews attrition lumax employees'},
+  {k:'d', org:'Fusion Floors', role:'Business Operations & Sales · Gurugram', when:'May 2025 – Jun 2026', for:'d is for dialling cold',
+   q:'How do you build a broker network from zero?',
+   did:'Through cold outreach: <b>30+ brokers</b>, driving <b>20–25 buyer visits a week</b>. On the same job he ran a <b>15-member labour team</b> and procurement across <b>5–6 vendors</b>.',
+   big:'30+', bl:'brokers, from cold outreach', href:CV_HR, l:'See it on the CV', words:'brokers broker sales network pipeline operations vendors team fusion floors partners'},
+  {k:'i', org:'CaseForge', role:'Founder', when:'2026', for:'i is for interview',
+   q:'How do you practise a case interview against a real clock?',
+   did:'He built <b>CaseForge</b>, a timed case-interview simulator for product, HR, sales and marketing roles: a real case, a real clock and a clear score on what to fix. It’s live at caseforge.in.',
+   big:'4 × 5', bl:'4 timed phases, 5 scored dimensions', href:CASE('caseforge'), l:'Open the case', words:'caseforge case interview product founder build launch simulator clock'},
+  {k:'t', org:'Connecting Threads', role:'Team lead', when:'Oct 2026', for:'t is for threads',
+   q:'Why do people still feel lonely in a new city?',
+   did:'A free, offline-first answer: <b>circles of 6 people meeting weekly for 8 weeks</b>. He led a <b>6-person team</b> and built the <b>8-screen prototype</b>.',
+   big:'6', bl:'people a circle, weekly for 8 weeks', href:CASE('connecting-threads'), l:'Open the case', words:'connecting threads loneliness community team lead prototype program circles'},
+  {k:'y', org:'goSTOPS Demand Engine', role:'Case study', when:'2026', for:'y is for yield, even in the rain',
+   q:'How do you fill hostel beds in the monsoon without discounts?',
+   did:'Monsoon occupancy drops to <b>25–30%</b>. His plan is product-, experience- and community-led: <b>3 demand levers, zero discounts</b>, and a pilot with decision gates.',
+   big:'25–30%', bl:'monsoon occupancy he set out to lift', href:CASE('gostops-jas-demand-engine'), l:'Open the case', words:'gostops rain monsoon demand hostel occupancy growth pilot program discounts'},
+  {k:'a', contact:true, org:'Your turn', role:'People Operations · Program Management', when:'Masters’ Union, class of 2027', for:'a is for “and you?”',
+   q:'The last letter is a question for you.',
+   did:'Aditya is a psychology graduate in the PGP in HR &amp; Organisation Strategy at Masters’ Union, a Pankaj Bansal Scholar, based in Gurugram. He’s looking for People Operations and Program Management roles. What would you want him to work on?',
+   words:'contact email book call linkedin cv hire people operations program management'}
+];
+const EXTRAS = [
+  {h:'Startup Success: which metrics actually predict revenue?', s:'Tested across 1,000 startups. Recurring income tracks revenue; attention doesn’t.', href:CASE('startup-success-myth-vs-reality')},
+  {h:'Creator CFO: predictable income for creators', s:'5 lenses from sizing to go-to-market; tiers from ₹499 to ₹5,999 a month; a lean pilot first.', href:CASE('creator-cfo')},
+  {h:'Won Startup Weekend at Masters’ Union', s:'Pitched AURUM, an affordable luxury jewellery brand, ahead of 10 teams in 24 hours.', href:'https://adityajain1911.github.io/?quick'}
+];
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const ext = h => /^https|\.pdf$/.test(h) ? ' target="_blank" rel="noopener"' : '';
+const seen = new Set();
+let cur = -1, lastFocus = null;
+
+function progress(){
+  $('#dots').innerHTML = LETTERS.map((l,i)=>`<i style="background:${seen.has(i)?C[i]:''}"></i>`).join('');
+  $('#progT').textContent = seen.size===6 ? 'Explored all 6. That’s the whole Doodle.' : `Explored ${seen.size} of 6`;
+  document.querySelectorAll('.L').forEach(b=>b.classList.toggle('seen', seen.has(+b.dataset.i)));
+}
+
+/* ---------- the sheet ---------- */
+function openSheet(html){
+  if(!$('#sheet').classList.contains('on')) lastFocus = document.activeElement;
+  $('#shIn').innerHTML = html;
+  $('#sheet').classList.add('on'); $('#scrim').classList.add('on');
+  $('#sheet').setAttribute('aria-hidden','false'); $('#sheet').scrollTop = 0;
+  const x = $('#sheet .x'); if(x) x.focus({preventScroll:true});
+}
+function closeSheet(){
+  $('#sheet').classList.remove('on'); $('#scrim').classList.remove('on');
+  $('#sheet').setAttribute('aria-hidden','true'); cur = -1;
+  if(lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
+}
+function letter(i){
+  cur = i; seen.add(i); progress();
+  const L = LETTERS[i], c = C[i];
+  const head = `<div class="sh"><span class="chipL" style="background:${c}">${L.k}</span><div class="meta"><b>${L.org}</b><span>${L.role} · ${L.when}</span></div><button class="x" type="button" aria-label="Close">✕</button></div>`;
+  const body = L.contact
+    ? `<p class="for" style="color:${c}">${L.for}</p><h2 id="shT">${L.q}</h2><p>${L.did}</p>
+       <div class="acts"><a class="pill blue" href="${BOOK}" target="_blank" rel="noopener">📅 Book 15 min</a><a class="pill" href="mailto:aditya.jain2027@mastersunion.org">✉ Email</a><a class="pill" href="https://www.linkedin.com/in/aditya-jain-6394b4210" target="_blank" rel="noopener">LinkedIn</a></div>
+       <p style="font-size:.88rem">CVs: <a href="${CV_HR}" target="_blank" rel="noopener">People &amp; HR</a> · <a href="${CV_FO}" target="_blank" rel="noopener">Programs &amp; Founder’s Office</a></p>`
+    : `<p class="for" style="color:${c}">${L.for}</p><h2 id="shT">“${L.q}”</h2><p>${L.did}</p>
+       <div class="stat"><b style="color:${c}">${L.big}</b><span>${L.bl}</span></div>
+       <div class="acts"><a class="pill" href="${L.href}"${ext(L.href)}>${L.l} →</a></div>`;
+  const nav = `<div class="nav"><button type="button" data-go="${i-1}" ${i===0?'disabled':''}>← ${i>0?LETTERS[i-1].k:''}</button><span>${i+1} of 6</span><button type="button" data-go="${i+1}" ${i===5?'disabled':''}>${i<5?LETTERS[i+1].k:''} →</button></div>`;
+  openSheet(head + body + nav);
+}
+function all(){
+  cur = -1;
+  openSheet(`<div class="sh"><div class="meta"><b id="shT">Everything in the Doodle</b><span>The plain list, no letters needed</span></div><button class="x" type="button" aria-label="Close">✕</button></div>
+    <div class="all">` + LETTERS.map((L,i)=>`<a class="row" href="#" data-open="${i}"><span class="chipL" style="background:${C[i]}">${L.k}</span><div><h3>${L.contact ? 'Your turn: book 15 minutes, email or LinkedIn' : L.org + ': ' + L.q.replace(/\?$/,'')}</h3><small>${L.contact ? 'People Operations · Program Management' : L.big + ' ' + L.bl}</small></div></a>`).join('')
+    + `<h4>Also in the case file</h4>` + EXTRAS.map(e=>`<a class="row" href="${e.href}"${ext(e.href)}><span class="chipL" style="background:#9AA0A6">+</span><div><h3>${e.h}</h3><small>${e.s}</small></div></a>`).join('')
+    + `</div>`);
+}
+
+/* ---------- wiring ---------- */
+document.querySelectorAll('.L').forEach(b=>b.addEventListener('click', ()=>letter(+b.dataset.i)));
+$('#shIn').addEventListener('click', e=>{
+  const go = e.target.closest('[data-go]'); if(go && !go.disabled){ letter(+go.dataset.go); return; }
+  const op = e.target.closest('[data-open]'); if(op){ e.preventDefault(); letter(+op.dataset.open); return; }
+  if(e.target.closest('.x')) closeSheet();
+});
+document.querySelectorAll('main [data-open]').forEach(a=>a.addEventListener('click', e=>{ e.preventDefault(); letter(+a.dataset.open); }));
+$('#scrim').addEventListener('click', closeSheet);
+$('#allBtn').addEventListener('click', all);
+$('#tourBtn').addEventListener('click', ()=>letter(0));
+$('#curBtn').addEventListener('click', ()=>{
+  const left = [0,1,2,3,4].filter(i=>!seen.has(i));
+  const pool = left.length ? left : [0,1,2,3,4];
+  letter(pool[Math.floor(Math.random()*pool.length)]);
+});
+$('#aboutBtn').addEventListener('click', ()=>{
+  cur = -1;
+  openSheet(`<div class="sh"><div class="meta"><b id="shT">About this Doodle</b><span>An independent concept, not affiliated with Google</span></div><button class="x" type="button" aria-label="Close">✕</button></div>
+    <p>Aditya Jain made this page to pitch himself for People Operations and Program Management roles. Each letter of his name is drawn around one piece of his work: survey bubbles on the A, a broker network on the d, a clock for the i’s dot, a circle of 6 on the t, monsoon rain over the y, and an envelope in the last a, because that one’s up to you.</p>
+    <p>Every number comes from his CV and case files. Nothing here is a Google product, logo or Doodle.</p>
+    <div class="acts"><button class="pill blue" type="button" data-open="0">Start with A</button><a class="pill" href="../">Play the “No internet” edition</a></div>`);
+});
+$('#sForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const t = $('#sq').value.trim().toLowerCase();
+  if(!t){ letter(0); return; }
+  const terms = t.split(/\s+/);
+  let best = -1, score = 0;
+  LETTERS.forEach((L,i)=>{
+    const hay = (L.org+' '+L.q+' '+L.did.replace(/<[^>]+>/g,' ')+' '+L.words).toLowerCase();
+    const s = terms.filter(w=>hay.includes(w)).length;
+    if(s > score){ score = s; best = i; }
+  });
+  best >= 0 ? letter(best) : all();
+});
+document.addEventListener('keydown', e=>{
+  if(!$('#sheet').classList.contains('on')) return;
+  if(e.key==='Escape') closeSheet();
+  else if(cur>=0 && e.key==='ArrowRight' && cur<5) letter(cur+1);
+  else if(cur>=0 && e.key==='ArrowLeft' && cur>0) letter(cur-1);
+});
+progress();
+</script>
+</body>
+</html>
