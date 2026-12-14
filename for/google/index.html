@@ -454,23 +454,35 @@ footer a:hover{text-decoration:underline}
 .sugg li b{font-weight:600}
 .sugg li:hover,.sugg li.on{background:#F1F3F4}
 .sugg .si{width:20px;text-align:center;opacity:.6;font-size:.85rem}
-/* the map peek under the Doodle */
-.heroin{padding-bottom:230px}
-.peek{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:2;display:block;width:320px;text-decoration:none;color:var(--ink);background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 30px rgba(60,64,67,.22),0 0 0 1px rgba(60,64,67,.08);transition:transform .35s var(--ease),box-shadow .35s,opacity .3s}
-.peek:hover{transform:translateX(-50%) translateY(-4px);box-shadow:0 14px 40px rgba(60,64,67,.28)}
-.peek canvas{display:block;width:100%;height:150px;background:linear-gradient(180deg,#9CC8FF,#E3EEF9 70%,#E9EDE2 70%)}
-.peek .pk{display:flex;align-items:center;gap:10px;padding:10px 14px;font-size:.84rem}
+/* the map card under the Doodle: small, and always fully on screen */
+.heroin{padding-bottom:5vh}
+.peek{display:flex;align-items:center;gap:12px;margin-top:16px;width:min(330px,100%);padding:6px 12px 6px 6px;text-decoration:none;color:var(--ink);background:#fff;border-radius:14px;box-shadow:0 2px 12px rgba(60,64,67,.16),0 0 0 1px rgba(60,64,67,.08);transition:transform .3s var(--ease),box-shadow .3s,opacity .3s;text-align:left}
+.peek:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(60,64,67,.24)}
+.peek .pv{position:relative;flex:none;width:118px;height:66px;border-radius:9px;overflow:hidden;background:linear-gradient(180deg,#9CC8FF,#E3EEF9 70%,#E9EDE2 70%)}
+.peek canvas{display:block;width:100%;height:100%}
+.peek .pk{display:flex;flex-direction:column;gap:2px;font-size:.86rem;line-height:1.25}
 .peek .pk b{font-weight:600}
-.peek .pk small{display:block;color:#5F6368;font-size:.76rem}
-.peek .pk i{margin-left:auto;width:30px;height:30px;border-radius:50%;background:#1A73E8;color:#fff;display:grid;place-items:center;font-style:normal;animation:nudge 1.6s ease-in-out infinite}
+.peek .pk small{color:#5F6368;font-size:.76rem}
+.peek>i{margin-left:auto;width:28px;height:28px;flex:none;border-radius:50%;background:#1A73E8;color:#fff;display:grid;place-items:center;font-style:normal;font-size:.85rem;animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(3px)}}
-.peek .live{position:absolute;top:10px;left:10px;background:rgba(32,33,36,.72);color:#fff;font-size:.7rem;padding:3px 8px;border-radius:99px;display:flex;align-items:center;gap:5px}
-.peek .live::before{content:"";width:6px;height:6px;border-radius:50%;background:#EA4335;animation:blink 1.2s infinite}
+.peek .live{position:absolute;top:5px;left:5px;background:rgba(32,33,36,.72);color:#fff;font-size:.6rem;padding:1px 6px;border-radius:99px;display:flex;align-items:center;gap:4px}
+.peek .live::before{content:"";width:5px;height:5px;border-radius:50%;background:#EA4335;animation:blink 1.2s infinite}
 @keyframes blink{50%{opacity:.25}}
-#doodle.picked .peek{opacity:0;pointer-events:none}
 .tod-night .peek{--ink:#202124}
-@media (max-width:700px){ .peek{width:250px;bottom:12px} .peek canvas{height:112px} .heroin{padding-bottom:200px} }
-@media (max-height:700px) and (min-width:701px){ .peek canvas{height:110px} .heroin{padding-bottom:190px} }
+/* real numbers, one tap from the story behind each */
+.nums{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:-8px 0 18px;width:max-content;max-width:calc(100vw - 40px)}
+.nums button{display:inline-flex;align-items:baseline;gap:5px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.75);color:var(--muted);font:13px var(--sans);cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}
+.nums button b{color:var(--ink);font-weight:600;font-size:14px}
+.nums button:hover{border-color:#AECBFA;box-shadow:0 1px 6px rgba(26,115,232,.18);transform:translateY(-1px)}
+.tod-night #doodle .nums button{background:rgba(48,49,52,.8);border-color:#5F6368;color:#BDC1C6}
+.tod-night #doodle .nums button b{color:#E8EAED}
+/* shooting stars, only visible after dark */
+.shoot{position:absolute;top:14%;left:72%;width:130px;height:2px;border-radius:2px;background:linear-gradient(90deg,#fff,rgba(255,255,255,0));opacity:0;animation:shoot 12s linear 4s infinite}
+.shoot.s2{top:6%;left:38%;width:90px;animation-duration:17s;animation-delay:11s}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(-22deg)}1.5%{opacity:1}7%{opacity:0;transform:translate(-340px,138px) rotate(-22deg)}100%{opacity:0;transform:translate(-340px,138px) rotate(-22deg)}}
+@media (prefers-reduced-motion:reduce){.shoot{display:none}}
+@media (max-width:700px){ .peek{margin-top:12px} .peek .pv{width:96px;height:56px} .nums{gap:6px;margin:-10px 0 14px} .nums button{padding:5px 10px;font-size:12px} .nums button b{font-size:13px} }
+@media (max-height:760px) and (min-width:701px){ .btns{margin:16px 0 12px} .cap{margin:6px 0 16px} }
 
 /* once past the Doodle, the time pill tucks into the corner so it never covers text */
 @media (min-width:1001px){
@@ -543,7 +555,7 @@ footer a:hover{text-decoration:underline}
 <!-- ============ 1. THE DOODLE ============ -->
 <section id="doodle" aria-label="Today's Doodle">
   <div class="blobs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <div class="hstars" aria-hidden="true"></div>
+  <div class="hstars" aria-hidden="true"><i class="shoot"></i><i class="shoot s2"></i></div>
   <header class="top">
     <button class="about" type="button" id="aboutBtn">About this page</button>
     <div class="r">
@@ -560,7 +572,13 @@ footer a:hover{text-decoration:underline}
     </div>
     <div class="below">
     <div class="hrest">
-    <p class="cap"><b>Today's Doodle: Aditya Jain, PGP class of 2027.</b> Each letter is made of his work. Tap one to open it.</p>
+    <p class="cap"><b id="greet">Hello, Google.</b> Today's Doodle is Aditya Jain, PGP class of 2027. Each letter is made of his work: tap one to open it.</p>
+    <div class="nums" aria-label="A few numbers from his work">
+      <button type="button" data-letter="0"><b>600+</b> employees surveyed</button>
+      <button type="button" data-letter="1"><b>30+</b> brokers, from zero</button>
+      <button type="button" data-letter="2"><b>1</b> live product</button>
+      <button type="button" data-stop="1"><b>300+</b> players, 3 FIFA cups</button>
+    </div>
     <form class="box" id="sForm" role="search">
       <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#9AA0A6" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
       <input id="sq" type="search" placeholder="Try: survey, brokers, rain" aria-label="Search Aditya's career" autocomplete="off">
@@ -570,11 +588,11 @@ footer a:hover{text-decoration:underline}
       <button type="button" id="curBtn">I'm Feeling Curious</button>
     </div>
     <p class="offered">Aditya offered in: <a href="#doodle" data-letter="5">People Operations</a> <a href="#doodle" data-letter="5">Program Management</a></p>
+    <a class="peek" href="#maps" id="peek" aria-label="Aditya Maps: scroll down to start the drive through his career"><span class="pv"><canvas id="peekc" aria-hidden="true"></canvas><span class="live">Live</span></span><span class="pk"><b>Aditya Maps</b><small>Drive his career · 7 stops</small></span><i aria-hidden="true">↓</i></a>
     </div>
     <div class="dsheet" id="dsheet" aria-live="polite" hidden></div>
     </div>
   </div>
-  <a class="peek" href="#maps" id="peek" aria-label="Aditya Maps: scroll down to start the drive through his career"><span class="live">Live</span><canvas id="peekc" aria-hidden="true"></canvas><span class="pk"><span><b>Aditya Maps</b><small>7 stops · scroll to start the drive</small></span><i aria-hidden="true">↓</i></span></a>
 </section>
 
 <!-- ============ 2. THE DRIVE ============ -->
@@ -1018,22 +1036,22 @@ const Doodle = (() => {
       if(auto < 0){ auto = autoK++ % 6; tip(auto); autoNext = now + 1900; }
       else { auto = -1; tip(-1); autoNext = now + 1100; }
     }
-    const focus = sel >= 0 ? sel : hov >= 0 ? hov : auto;
+    const focus = sel >= 0 ? sel : hov >= 0 ? hov : -1;
     cx.clearRect(0, 0, W, H);
     for(const p of P){
       if(el < p.d) continue;
       if(p.a < 1) p.a = Math.min(1, p.a + .035);
-      const morph = p.li === sel || p.li === hov || p.li === auto;
+      const morph = p.li === sel || p.li === hov, lift = p.li === auto && focus < 0 ? 11 + Math.sin(el*.006)*2 : 0;
       // a wave runs through the letters, like they're taking turns to hop
       const hop = Math.max(0, Math.sin(el*.0021 - p.li*.85));
-      const tx = morph ? p.ix : p.hx, ty = morph ? p.iy + Math.sin(el*.003 + p.ix*.05)*.8 : p.hy - hop*hop*7 + Math.sin(el*.0017 + p.hx*.035)*.7;
+      const tx = morph ? p.ix : p.hx, ty = morph ? p.iy + Math.sin(el*.003 + p.ix*.05)*.8 : p.hy - hop*hop*7 - lift + Math.sin(el*.0017 + p.hx*.035)*.7;
       if(RM){ p.x = morph ? p.ix : p.hx; p.y = morph ? p.iy : p.hy; continue; }
       const dx = p.x - mx, dy = p.y - my, d2 = dx*dx + dy*dy;
       if(d2 < R2 && focus < 0){ const f = (1 - d2/R2)*2.4/(Math.sqrt(d2) || 1); p.vx += dx*f; p.vy += dy*f; }
       p.vx = (p.vx + (tx - p.x)*p.k)*.86; p.vy = (p.vy + (ty - p.y)*p.k)*.86;
       p.x += p.vx; p.y += p.vy;
     }
-    if(G3){ G3.draw(el, focus, now); return; }
+    if(G3){ G3.draw(el, focus, now, focus < 0 ? auto : -1); return; }
     for(let li = 0; li < 6; li++){
       const on = focus < 0 || li === focus || li === sel || li === hov;
       cx.globalAlpha = on ? 1 : .16; cx.fillStyle = COL[li]; cx.beginPath();
@@ -1065,6 +1083,10 @@ const Doodle = (() => {
       const root = new THREE.Group(), inner = new THREE.Group(); root.add(inner); scene.add(root);
       const geo = new THREE.SphereGeometry(1, 9, 6);
       const matl = new THREE.MeshPhysicalMaterial({roughness: .26, metalness: .04, clearcoat: 1, clearcoatRoughness: .12});
+      // after dark the beads glow in their own colour, like little lanterns
+      const glowU = {value: 0};
+      matl.onBeforeCompile = sh => { sh.uniforms.uGlow = glowU;
+        sh.fragmentShader = 'uniform float uGlow;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n#ifdef USE_COLOR\ntotalEmissiveRadiance += vColor.rgb * uGlow;\n#endif'); };
       const m4 = new THREE.Matrix4(), c = new THREE.Color(), dimDay = new THREE.Color('#DFE3E8'), dimNight = new THREE.Color('#3A4060');
       let mesh = null, tX = 0, tY = 0, lastKey = '';
       G3 = {
@@ -1075,15 +1097,17 @@ const Doodle = (() => {
           inner.position.set(-W/2, H/2, 0); lastKey = '';
           P.forEach(p => { if(p.z === undefined) p.z = (Math.random() - .5)*R*2.4; });
         },
-        draw(el, focus, now){
+        draw(el, focus, now, glow = -1){
           if(!mesh) return;
           const on = mx > -999, wx = on ? (my/H - .5)*.32 : Math.sin(now*.00045)*.07, wy = on ? (mx/W - .5)*.42 : Math.sin(now*.0003)*.13;
           tX += (wx - tX)*.06; tY += (wy - tY)*.06; root.rotation.set(tX, tY, 0);
           for(let k = 0; k < P.length; k++){ const p = P[k], s = (!p.a || el < p.d) ? .0001 : R*p.a*1.08;
-            const pop = (p.li === focus) ? R*4 : 0;
-            m4.makeScale(s, s, s); m4.setPosition(p.x, -p.y, p.z + pop); mesh.setMatrixAt(k, m4); }
+            const pop = p.li === focus ? R*4 : p.li === glow ? R*5 : 0, ss = p.li === glow ? s*1.14 : s;
+            m4.makeScale(ss, ss, ss); m4.setPosition(p.x, -p.y, p.z + pop); mesh.setMatrixAt(k, m4); }
           mesh.instanceMatrix.needsUpdate = true;
-          const night = document.documentElement.classList.contains('tod-night'), k2 = focus + ':' + sel + ':' + hov + ':' + night;
+          const night = document.documentElement.classList.contains('tod-night');
+          glowU.value += ((night ? .5 + Math.sin(now*.0023)*.06 : 0) - glowU.value)*.05;
+          const k2 = focus + ':' + sel + ':' + hov + ':' + night;
           if(k2 !== lastKey){ lastKey = k2; const dim = night ? dimNight : dimDay;
             P.forEach((p, k) => { const lit = focus < 0 || p.li === focus || p.li === sel || p.li === hov; c.set(COL[p.li]); if(!lit) c.lerp(dim, .8); mesh.setColorAt(k, c); });
             mesh.instanceColor.needsUpdate = true; }
@@ -2395,6 +2419,24 @@ $('#driveBtn').addEventListener('click', () => MapUI.tour());
   list.addEventListener('click', e => { const li = e.target.closest('li'); if(li) pick(items[+li.dataset.i]); });
   document.addEventListener('click', e => { if(!e.target.closest('#sForm')) hide(); });
   box.addEventListener('submit', hide, true);
+})();
+// a greeting that follows the visitor's clock (and the slider)
+TOD.on(h => { $('#greet').textContent = h < 5 ? 'Up late, Google?' : h < 12 ? 'Good morning, Google.' : h < 17 ? 'Good afternoon, Google.' : h < 22 ? 'Good evening, Google.' : 'Up late, Google?'; });
+$$('.nums button').forEach(b => b.addEventListener('click', () => { if(b.dataset.letter) Doodle.open(+b.dataset.letter); else Doodle.openItem(+b.dataset.stop, null); }));
+// the search box types real questions by itself until someone uses it
+(() => {
+  const inp = $('#sq'), Q = ['why should google hire aditya jain', 'hr project: 600+ employees surveyed', 'how he built a broker network from zero', 'a live product he built: caseforge', 'filling hostel beds in the monsoon'];
+  if(RM){ inp.placeholder = 'Try: ' + Q[0]; return; }
+  let qi = 0, ci = 0, del = false;
+  const step = () => {
+    if(document.activeElement === inp || inp.value){ inp.placeholder = 'Search his work'; ci = 0; del = false; return setTimeout(step, 1500); }
+    const q = Q[qi];
+    if(!del){ ci++; inp.placeholder = q.slice(0, ci) + (ci < q.length ? '|' : ''); if(ci >= q.length){ del = true; return setTimeout(step, 2200); } return setTimeout(step, 45 + Math.random()*70); }
+    ci = Math.max(0, ci - 3); inp.placeholder = q.slice(0, ci);
+    if(!ci){ del = false; qi = (qi + 1) % Q.length; return setTimeout(step, 450); }
+    setTimeout(step, 18);
+  };
+  setTimeout(step, 2600);
 })();
 $$('.offered [data-letter]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); Doodle.open(+a.dataset.letter); }));
 $('#curBtn').addEventListener('click', () => {
