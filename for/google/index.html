@@ -69,6 +69,45 @@ kbd{padding:1px 6px;border:1px solid #CCC;border-bottom-width:2px;border-radius:
 .btns button:hover{border-color:var(--line);box-shadow:0 1px 1px rgba(0,0,0,.1)}
 .offered{font-size:.84rem;color:#4D5156;text-align:center;margin:0}
 .offered a{margin:0 4px}
+/* the Doodle comes alive */
+.blobs{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.blobs i{position:absolute;width:46vmax;height:46vmax;border-radius:50%;filter:blur(60px);opacity:.13;animation:drift 22s ease-in-out infinite alternate}
+.blobs i:nth-child(1){background:var(--blue);left:-14vmax;top:-12vmax}
+.blobs i:nth-child(2){background:var(--red);right:-16vmax;top:6vmax;animation-delay:-6s;animation-duration:26s}
+.blobs i:nth-child(3){background:var(--yellow);left:18vmax;bottom:-24vmax;animation-delay:-11s;opacity:.15}
+.blobs i:nth-child(4){background:var(--green);right:8vmax;bottom:-20vmax;animation-delay:-3s;animation-duration:30s}
+@keyframes drift{50%{transform:translate(6vmax,4vmax) scale(1.12)}100%{transform:translate(-4vmax,7vmax) scale(.95)}}
+.heroin,.cue{position:relative;z-index:1}
+#doodle.picked .cue{opacity:0;pointer-events:none}
+.cue{transition:opacity .3s}
+.ripple{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:3px solid var(--c);pointer-events:none;animation:rip .85s var(--ease) forwards}
+@keyframes rip{from{transform:scale(.4);opacity:.9}to{transform:scale(11);opacity:0}}
+.below{display:grid;width:min(600px,100%);justify-items:center}
+.below>*{grid-area:1/1}
+.hrest{display:flex;flex-direction:column;align-items:center;width:100%;transition:opacity .45s, transform .45s var(--ease)}
+#doodle.picked .hrest{opacity:0;transform:translateY(-10px);pointer-events:none;visibility:hidden;transition:opacity .3s, transform .3s, visibility 0s .3s}
+.dsheet{width:100%;opacity:0;transform:translateY(24px) scale(.98);transition:opacity .45s, transform .55s var(--ease)}
+#doodle.picked .dsheet{opacity:1;transform:none}
+.dc{background:#fff;border-radius:20px;box-shadow:0 10px 40px rgba(60,64,67,.18),0 0 0 1px rgba(60,64,67,.06);padding:16px 18px 12px;text-align:left;position:relative;overflow:hidden}
+.dc::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--c)}
+.dh{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.dlt{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--c);color:#fff;font:600 1.6rem/1 var(--word);flex:none;animation:popin .5s var(--ease)}
+@keyframes popin{from{transform:scale(.4) rotate(-12deg)}}
+.dh b{display:block;font:600 1.1rem/1.2 var(--word)}
+.dh small{color:var(--muted);font-size:.8rem}
+.dx{margin-left:auto;width:34px;height:34px;border-radius:50%;border:0;background:var(--soft);cursor:pointer;color:var(--muted);flex:none}
+.dx:hover{background:#E8EAED}
+.dc .dd{margin:0 0 12px;color:#3C4043;font-size:.92rem}
+.dc .q,.dc .dd,.dc .stats,.dc .dacts{animation:rise .5s var(--ease) both}
+.dc .dd{animation-delay:.05s} .dc .dacts{animation-delay:.12s}
+.dacts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.dnav{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px}
+.dnav>button{border:0;background:none;color:var(--link);font-size:1.1rem;cursor:pointer;padding:4px 10px;border-radius:99px}
+.dnav>button:hover{background:#E8F0FE}
+.dts{display:flex;gap:6px}
+.dt{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font:600 .8rem var(--word);color:var(--muted);cursor:pointer;transition:.2s}
+.dt.seen{border-color:var(--c);color:var(--c)}
+.dt.on{background:var(--c);border-color:var(--c);color:#fff;transform:scale(1.1)}
 .cue{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--muted);font-size:.8rem;text-decoration:none;white-space:nowrap}
 .cue i{width:22px;height:34px;border:2px solid #BDC1C6;border-radius:12px;position:relative}
 .cue i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--blue);animation:wheel 1.6s infinite}
@@ -123,7 +162,7 @@ kbd{padding:1px 6px;border:1px solid #CCC;border-bottom-width:2px;border-radius:
 .scale{font-size:.72rem;color:var(--muted);background:rgba(255,255,255,.85);padding:5px 9px;border-radius:8px;display:flex;align-items:center;gap:8px}
 .scale i{display:inline-block;width:46px;height:6px;border:2px solid var(--muted);border-top:0}
 
-.place{position:absolute;right:60px;top:16px;z-index:3;width:390px;max-height:calc(100% - 32px);overflow:auto;background:#fff;border-radius:18px;box-shadow:0 6px 30px rgba(0,0,0,.22);transform:translateX(40px) scale(.98);opacity:0;pointer-events:none;transition:transform .55s var(--ease),opacity .4s;overscroll-behavior:contain}
+.place{position:absolute;right:60px;top:16px;z-index:3;width:390px;max-height:calc(100% - 32px);overflow:auto;background:#fff;border-radius:18px;box-shadow:0 6px 30px rgba(0,0,0,.22);transform:translateX(40px) scale(.98);opacity:0;pointer-events:none;transition:transform .55s var(--ease),opacity .4s}
 .place.on{transform:none;opacity:1;pointer-events:auto}
 .band{position:relative;min-height:128px;display:flex;flex-direction:column;justify-content:flex-end;padding:16px 18px 14px;color:#fff;background:var(--c);overflow:hidden}
 .band.ink{color:var(--ink)}
@@ -258,7 +297,7 @@ kbd{padding:1px 6px;border:1px solid #CCC;border-bottom-width:2px;border-radius:
 .endline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.86rem;padding:4px 4px 0}
 .linkbtn{border:1px solid var(--line);background:#fff;color:#1A73E8;border-radius:99px;padding:8px 14px;font:.86rem var(--sans);cursor:pointer}
 .linkbtn:hover{background:#F1F6FE}
-.side{display:flex;flex-direction:column;gap:14px;align-self:start;position:sticky;top:90px}
+.side{display:flex;flex-direction:column;gap:14px;align-self:start}
 .pc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
 .pc .who{display:flex;gap:14px;align-items:center;margin-bottom:12px}
 .pc img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 15%;flex:none}
@@ -267,8 +306,23 @@ kbd{padding:1px 6px;border:1px solid #CCC;border-bottom-width:2px;border-radius:
 .pc .acts{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:12px}
 .pc .acts a{padding:7px 12px;border-radius:99px;border:1px solid var(--line);text-decoration:none;color:#1A73E8;font-size:.84rem}
 .pc .acts a.main{background:#1A73E8;color:#fff;border-color:#1A73E8}
-.pc dl{margin:0;font-size:.86rem}
-.pc dl div{margin-bottom:7px}
+.facts{display:flex;flex-direction:column;gap:4px}
+.f{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;padding:8px 6px;border-radius:12px;transition:background .2s}
+.f:hover{background:#F8F9FA}
+.f i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-style:normal;font-size:16px}
+.f small{display:block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:1px}
+.f b{display:block;font-size:.9rem;line-height:1.3;color:var(--ink)}
+.f span{display:block;font-size:.8rem;line-height:1.35;color:var(--muted);margin-bottom:4px}
+.f .row{position:relative;padding-left:12px;margin:2px 0 6px}
+.f .row::before{content:"";position:absolute;left:0;top:6px;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.f .row+.row::after{content:"";position:absolute;left:2.5px;top:-10px;width:1px;height:14px;background:var(--line)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}
+.tags span{display:inline-block;margin:0;padding:4px 10px;border-radius:99px;background:#F1F3F4;color:var(--ink);font-size:.76rem;line-height:1.3}
+.cvs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
+.cvs a{display:flex;gap:8px;align-items:center;padding:9px 10px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);font-size:.8rem;line-height:1.25;transition:border-color .2s, box-shadow .2s}
+.cvs a:hover{border-color:#AECBFA;box-shadow:0 1px 6px rgba(26,115,232,.18)}
+.cvs i{font-style:normal}
+.cvs small{display:block;color:var(--link);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase}
 .pc dt{display:inline;font-weight:bold}
 .pc dd{display:inline;margin:0}
 .cbd{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-size:.86rem;color:var(--muted)}
@@ -356,6 +410,7 @@ footer a:hover{text-decoration:underline}
 
 <!-- ============ 1. THE DOODLE ============ -->
 <section id="doodle" aria-label="Today's Doodle">
+  <div class="blobs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <header class="top">
     <button class="about" type="button" id="aboutBtn">About this page</button>
     <div class="r">
@@ -370,7 +425,9 @@ footer a:hover{text-decoration:underline}
       <div id="lbs"></div>
       <div class="ptip" id="ptip"></div>
     </div>
-    <p class="cap"><b>Today's Doodle: Aditya Jain, PGP class of 2027.</b> Each letter is made of his work. Point at one to see it; tap it to drive there.</p>
+    <div class="below">
+    <div class="hrest">
+    <p class="cap"><b>Today's Doodle: Aditya Jain, PGP class of 2027.</b> Each letter is made of his work. Tap one to open it.</p>
     <form class="box" id="sForm" role="search">
       <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#9AA0A6" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
       <input id="sq" type="search" placeholder="Try: survey, brokers, rain" aria-label="Search Aditya's career" autocomplete="off">
@@ -379,7 +436,10 @@ footer a:hover{text-decoration:underline}
       <button type="button" id="driveBtn">Take the drive</button>
       <button type="button" id="curBtn">I'm Feeling Curious</button>
     </div>
-    <p class="offered">Aditya offered in: <a href="#maps" data-stop="6">People Operations</a> <a href="#maps" data-stop="6">Program Management</a></p>
+    <p class="offered">Aditya offered in: <a href="#doodle" data-letter="5">People Operations</a> <a href="#doodle" data-letter="5">Program Management</a></p>
+    </div>
+    <div class="dsheet" id="dsheet" aria-live="polite" hidden></div>
+    </div>
   </div>
   <a class="cue" href="#maps"><i></i>Scroll to drive through his career</a>
 </section>
@@ -467,13 +527,19 @@ footer a:hover{text-decoration:underline}
           <a href="mailto:aditya.jain2027@mastersunion.org">✉ Email</a>
           <a href="https://www.linkedin.com/in/aditya-jain-6394b4210" target="_blank" rel="noopener">in LinkedIn</a>
         </div>
-        <dl>
-          <div><dt>Education: </dt><dd>PGP, HR &amp; Organisation Strategy, Masters' Union (2026–27); BA, Psychology &amp; English, CHRIST University</dd></div>
-          <div><dt>Experience: </dt><dd>About a year full-time in Business Operations &amp; Sales, plus HR, NGO and research internships</dd></div>
-          <div><dt>Scholarship: </dt><dd>Pankaj Bansal Scholarship for Young Leaders</dd></div>
-          <div><dt>Based in: </dt><dd>Gurugram, India</dd></div>
-          <div><dt>CVs: </dt><dd><a href="../../files/Aditya_Jain_CV_HR_Org_Strategy.pdf" target="_blank" rel="noopener">People &amp; HR</a> · <a href="../../files/Aditya_Jain_CV_Founders_Office.pdf" target="_blank" rel="noopener">Programs &amp; Founder's Office</a></dd></div>
-        </dl>
+        <div class="facts">
+          <div class="f"><i>🎓</i><div><small>Education</small>
+            <div class="row"><b>MBA · PGP, HR &amp; Organisation Strategy</b><span>Masters' Union, Gurugram · 2026–27</span></div>
+            <div class="row"><b>BA, Psychology &amp; English</b><span>CHRIST University, Bengaluru · 2022–25</span></div></div></div>
+          <div class="f"><i>💼</i><div><small>Experience</small>
+            <div class="row"><b>1 year on a real-estate project</b><span>Business Operations &amp; Sales · Fusion Floors · 2025–26</span></div>
+            <div class="row"><b>HR Intern</b><span>Lumax · 2024</span></div>
+            <div class="row"><b>Project Manager Intern</b><span>Agrasar Foundation, an NGO · 2023</span></div></div></div>
+          <div class="f"><i>⚽</i><div><small>Off the clock</small>
+            <div class="tags"><span>⚽ Football: 2nd at school zonals</span><span>🎮 FIFA: ran cups for 300+ players</span><span>❓ Hard questions</span></div></div></div>
+          <div class="f"><i>📍</i><div><small>Based in</small><b>Gurugram, India</b></div></div>
+        </div>
+        <div class="cvs"><a href="../../files/Aditya_Jain_CV_HR_Org_Strategy.pdf" target="_blank" rel="noopener"><i>📄</i><span><small>CV</small>People &amp; HR</span></a><a href="../../files/Aditya_Jain_CV_Founders_Office.pdf" target="_blank" rel="noopener"><i>📄</i><span><small>CV</small>Programs &amp; Founder's Office</span></a></div>
       </div>
       <div class="cbd"><b>Clear browsing data</b>Delete his questions and his curiosity.<br><button class="linkbtn" type="button" data-clear>Clear data…</button></div>
     </aside>
@@ -552,9 +618,9 @@ const STOPS = [
    words:'google gurugram next coming soon dream contact email book call linkedin cv hire people operations program management team role'}
 ];
 const PROJ = [
-  {id:'caseforge', em:'⏱️', name:'CaseForge', sub:'Founder · 2026 – now', d:'How do you practise a case interview against a real clock? He built a timed case-interview simulator for product, HR, sales and marketing roles: a real case, a real clock and a clear score. <b>4 timed phases, 5 scored dimensions.</b> Live at caseforge.in.', href:CASE('caseforge'), words:'caseforge case interview product founder build launch simulator clock'},
-  {id:'threads', em:'🧵', name:'Connecting Threads', sub:"Product lead · Oct '26", d:'Why do people still feel lonely in a new city? A free, offline-first answer: <b>circles of 6 people meeting weekly for 8 weeks.</b> He led a <b>6-person team</b> and built the <b>8-screen prototype</b>.', href:CASE('connecting-threads'), words:'connecting threads loneliness community team lead prototype program circles'},
-  {id:'gostops', em:'🌧️', name:'goSTOPS', sub:'Demand Engine · case study', d:'How do you fill hostel beds in the monsoon without discounts? Occupancy drops to <b>25–30%</b>. His plan: <b>3 demand levers, zero discounts</b>, and a pilot with decision gates.', href:CASE('gostops-jas-demand-engine'), words:'gostops rain monsoon demand hostel occupancy growth pilot discounts'},
+  {id:'caseforge', em:'⏱️', name:'CaseForge', sub:'Founder · 2026 – now', q:'how do you practise a case interview against a real clock?', body:'He built a timed case-interview simulator for product, HR, sales and marketing roles: a real case, a real clock and a clear score on what to fix. It’s live at caseforge.in.', stats:[['4','timed phases'],['5','scored dimensions']], d:'How do you practise a case interview against a real clock? He built a timed case-interview simulator for product, HR, sales and marketing roles: a real case, a real clock and a clear score. <b>4 timed phases, 5 scored dimensions.</b> Live at caseforge.in.', href:CASE('caseforge'), words:'caseforge case interview product founder build launch simulator clock'},
+  {id:'threads', em:'🧵', name:'Connecting Threads', sub:"Product lead · Oct '26", q:'why do people still feel lonely in a new city?', body:'A free, offline-first answer: <b>circles of 6 people meeting weekly for 8 weeks.</b> He led a 6-person team and built the 8-screen prototype.', stats:[['6','people a circle'],['8','weeks'],['8','prototype screens']], d:'Why do people still feel lonely in a new city? A free, offline-first answer: <b>circles of 6 people meeting weekly for 8 weeks.</b> He led a <b>6-person team</b> and built the <b>8-screen prototype</b>.', href:CASE('connecting-threads'), words:'connecting threads loneliness community team lead prototype program circles'},
+  {id:'gostops', em:'🌧️', name:'goSTOPS', sub:'Demand Engine · case study', q:'how do you fill hostel beds in the monsoon without discounts?', body:'Monsoon occupancy drops to <b>25–30%</b>. His plan is product-, experience- and community-led, with a pilot that has decision gates.', stats:[['25–30%','monsoon occupancy'],['3','demand levers'],['0','discounts']], d:'How do you fill hostel beds in the monsoon without discounts? Occupancy drops to <b>25–30%</b>. His plan: <b>3 demand levers, zero discounts</b>, and a pilot with decision gates.', href:CASE('gostops-jas-demand-engine'), words:'gostops rain monsoon demand hostel occupancy growth pilot discounts'},
   {id:'metrics', em:'📊', name:'Startup Success', sub:'Analysis', d:'Do followers predict startup revenue? Tested across <b>1,000 startups</b>: recurring income tracks revenue; attention doesn’t.', href:CASE('startup-success-myth-vs-reality'), words:'startup success metrics data analysis revenue followers'},
   {id:'cfo', em:'💼', name:'Creator CFO', sub:'Strategy case', d:'How can a creator earn a predictable income? <b>5 lenses</b> from sizing to go-to-market, tiers from <b>₹499 to ₹5,999 a month</b>, and a lean pilot first.', href:CASE('creator-cfo'), words:'creator cfo pricing income strategy tiers'},
   {id:'weekend', em:'🏆', name:'Startup Weekend', sub:'Winner · 2026', d:'Can you build a brand pitch in 24 hours? He won with AURUM, an affordable luxury jewellery brand, ahead of <b>10 teams in 24 hours</b>.', href:QUICK, words:'startup weekend win pitch aurum jewellery brand 24 hours'}
@@ -620,10 +686,11 @@ const visited = new Set();
    rebuild into that piece of work; tap it and the car drives there.
    ===================================================================== */
 const Doodle = (() => {
-  const stage = $('#stage'), cv = $('#pc'), cx = cv.getContext('2d'), tipEl = $('#ptip');
+  const stage = $('#stage'), cv = $('#pc'), cx = cv.getContext('2d'), tipEl = $('#ptip'), hero = $('#doodle');
   const WORD = 'Aditya', COL = ['#4285F4','#EA4335','#FBBC05','#4285F4','#34A853','#EA4335'];
-  let W = 0, H = 0, P = [], byL = [[],[],[],[],[],[]], boxes = [], hov = -1, mx = -9999, my = -9999;
-  let raf = 0, visible = true, t0 = 0, R = 1.6, built = false;
+  let W = 0, H = 0, P = [], byL = [[],[],[],[],[],[]], boxes = [], hov = -1, sel = -1, auto = -1, mx = -9999, my = -9999;
+  let raf = 0, visible = true, t0 = 0, R = 1.6, built = false, idleAt = 0, autoNext = 0, autoK = 0;
+  const seen = new Set();
 
   function sample(draw, w, h, step){
     const c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w)); c.height = Math.max(1, Math.ceil(h));
@@ -633,28 +700,22 @@ const Doodle = (() => {
     return pts;
   }
   const ICONS = [
-    o => { // A: a speech bubble that says 600+
-      o.lineWidth = 6; o.lineJoin = 'round'; o.beginPath(); o.roundRect(3, 10, 94, 60, 20); o.stroke();
+    o => { o.lineWidth = 6; o.lineJoin = 'round'; o.beginPath(); o.roundRect(3, 10, 94, 60, 20); o.stroke();
       o.beginPath(); o.moveTo(24, 66); o.lineTo(14, 92); o.lineTo(44, 69); o.closePath(); o.fill();
       o.font = 'bold 36px Arial'; o.textAlign = 'center'; o.textBaseline = 'middle'; o.fillText('600+', 50, 41); },
-    o => { // d: a network wired to a centre
-      o.lineWidth = 4; o.lineCap = 'round';
+    o => { o.lineWidth = 4; o.lineCap = 'round';
       for(let k = 0; k < 7; k++){ const a = k/7*6.283 - 1.2, x = 50 + Math.cos(a)*38, y = 50 + Math.sin(a)*38;
         o.beginPath(); o.moveTo(50, 50); o.lineTo(x, y); o.stroke(); o.beginPath(); o.arc(x, y, 8, 0, 6.283); o.fill(); }
       o.beginPath(); o.arc(50, 50, 14, 0, 6.283); o.fill(); },
-    o => { // i: a clock
-      o.lineWidth = 9; o.lineCap = 'round'; o.beginPath(); o.arc(50, 52, 40, 0, 6.283); o.stroke();
+    o => { o.lineWidth = 9; o.lineCap = 'round'; o.beginPath(); o.arc(50, 52, 40, 0, 6.283); o.stroke();
       o.beginPath(); o.moveTo(50, 52); o.lineTo(50, 24); o.moveTo(50, 52); o.lineTo(70, 62); o.stroke();
       o.beginPath(); o.arc(50, 52, 6, 0, 6.283); o.fill(); },
-    o => { // t: a circle of 6, joined by a thread
-      o.lineWidth = 3; o.beginPath(); o.arc(50, 50, 34, 0, 6.283); o.stroke();
+    o => { o.lineWidth = 3; o.beginPath(); o.arc(50, 50, 34, 0, 6.283); o.stroke();
       for(let k = 0; k < 6; k++){ const a = k/6*6.283 - 1.571; o.beginPath(); o.arc(50 + Math.cos(a)*34, 50 + Math.sin(a)*34, 11, 0, 6.283); o.fill(); } },
-    o => { // y: a rain cloud
-      o.beginPath(); o.arc(30, 44, 16, 0, 6.283); o.arc(52, 34, 22, 0, 6.283); o.arc(74, 44, 15, 0, 6.283); o.fill(); o.fillRect(30, 40, 44, 20);
+    o => { o.beginPath(); o.arc(30, 44, 16, 0, 6.283); o.arc(52, 34, 22, 0, 6.283); o.arc(74, 44, 15, 0, 6.283); o.fill(); o.fillRect(30, 40, 44, 20);
       o.lineWidth = 6; o.lineCap = 'round'; o.beginPath();
       [[28,70],[46,72],[64,70],[37,86],[56,88],[74,86]].forEach(([x,y]) => { o.moveTo(x, y); o.lineTo(x - 4, y + 9); }); o.stroke(); },
-    o => { // a: an envelope
-      o.lineWidth = 8; o.lineJoin = 'round'; o.beginPath(); o.roundRect(8, 22, 84, 58, 8); o.stroke();
+    o => { o.lineWidth = 8; o.lineJoin = 'round'; o.beginPath(); o.roundRect(8, 22, 84, 58, 8); o.stroke();
       o.beginPath(); o.moveTo(10, 26); o.lineTo(50, 56); o.lineTo(90, 26); o.stroke(); }
   ];
 
@@ -664,7 +725,7 @@ const Doodle = (() => {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr); cx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const m = document.createElement('canvas').getContext('2d');
-    let fs = H*0.92; m.font = `600 ${fs}px Poppins, Arial, sans-serif`;
+    let fs = H*0.86; m.font = `600 ${fs}px Poppins, Arial, sans-serif`;
     let tw = m.measureText(WORD).width;
     if(tw > W*0.92){ fs *= W*0.92/tw; m.font = `600 ${fs}px Poppins, Arial, sans-serif`; tw = m.measureText(WORD).width; }
     const mt = m.measureText(WORD), asc = mt.actualBoundingBoxAscent, desc = mt.actualBoundingBoxDescent;
@@ -681,7 +742,6 @@ const Doodle = (() => {
       byL[li].push(p); return p;
     });
     boxes = WORD.split('').map((_, i) => ({x: xs[i], w: xs[i+1] - xs[i], y: base - asc - 6, h: asc + desc + 12, cx: (xs[i] + xs[i+1])/2, cy: base - (asc - desc)/2}));
-    // icon targets: the same particles, redrawn as the letter's piece of work
     const S = Math.min(asc + desc, W*0.32)*1.02;
     byL.forEach((list, li) => {
       if(!list.length) return;
@@ -692,64 +752,117 @@ const Doodle = (() => {
       list.forEach((p, n) => { const q = ip[n % ip.length], extra = n >= ip.length;
         p.ix = ox + q[0] + (extra ? (Math.random() - .5)*gap : 0); p.iy = oy + q[1] + (extra ? (Math.random() - .5)*gap : 0); });
     });
-    // one real button per letter, over the particles (for keyboards, screen readers and taps)
-    $('#lbs').innerHTML = boxes.map((b, i) => `<button class="lb" type="button" data-i="${i}" aria-label="${LETTERS[i].tip.replace('·',':')}: ${LETTERS[i].sub}" style="left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px"></button>`).join('');
+    $('#lbs').innerHTML = boxes.map((b, i) => `<button class="lb" type="button" data-i="${i}" aria-expanded="false" aria-controls="dsheet" aria-label="${LETTERS[i].tip.replace('·',':')}: ${LETTERS[i].sub}" style="left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px"></button>`).join('');
     $$('.lb').forEach(btn => {
       const i = +btn.dataset.i;
       btn.addEventListener('pointerenter', e => { if(e.pointerType === 'mouse') setHov(i); });
       btn.addEventListener('pointerleave', e => { if(e.pointerType === 'mouse') setHov(-1); });
       btn.addEventListener('focus', () => setHov(i));
       btn.addEventListener('blur', () => setHov(-1));
-      btn.addEventListener('click', () => activate(i));
+      btn.addEventListener('click', e => { burst(e, i); sel === i ? close() : open(i); });
     });
     if(RM) P.forEach(p => { p.x = p.hx; p.y = p.hy; p.a = 1; p.d = 0; });
-    if(!built){ built = true; t0 = performance.now(); }
+    if(!built){ built = true; t0 = performance.now(); idleAt = t0 + 2500; }
+    if(sel >= 0) tip(sel);
     if(!raf && visible) raf = requestAnimationFrame(tick);
   }
-  function setHov(i){
-    hov = i;
+  function tip(i){
     if(i < 0){ tipEl.classList.remove('on'); return; }
     const b = boxes[i]; tipEl.innerHTML = `${LETTERS[i].tip}<small>${LETTERS[i].sub}</small>`;
-    tipEl.style.left = Math.max(80, Math.min(W - 80, b.cx)) + 'px'; tipEl.style.top = Math.max(26, b.y - 4) + 'px';
+    tipEl.style.left = Math.max(90, Math.min(W - 90, b.cx)) + 'px'; tipEl.style.top = Math.max(26, b.y - 4) + 'px';
     tipEl.classList.add('on');
   }
-  function activate(i){
-    setHov(i);
-    const L = LETTERS[i];
-    setTimeout(() => { MapUI.goFromAbove(L.stop, L.proj); setTimeout(() => setHov(-1), 400); }, RM ? 0 : 650);
+  function poke(){ idleAt = performance.now(); if(auto >= 0){ auto = -1; if(hov < 0 && sel < 0) tip(-1); } }
+  function setHov(i){ poke(); hov = i; tip(i >= 0 ? i : sel); }
+  function burst(e, i){
+    if(RM) return;
+    const b = boxes[i]; const bx = b.cx, by = b.cy;
+    P.forEach(p => { if(p.li === i) return; const dx = p.x - bx, dy = p.y - by, d = Math.hypot(dx, dy) || 1, f = 900/(d + 60); p.vx += dx/d*f; p.vy += dy/d*f; });
+    const ring = document.createElement('span'); ring.className = 'ripple'; ring.style.left = bx + 'px'; ring.style.top = by + 'px'; ring.style.setProperty('--c', COL[i]);
+    stage.appendChild(ring); setTimeout(() => ring.remove(), 900);
   }
+  /* the letter's story opens right here, under the Doodle */
+  function open(i){
+    poke(); sel = i; seen.add(i); tip(i);
+    $$('.lb').forEach(b => b.setAttribute('aria-expanded', +b.dataset.i === i));
+    const L = LETTERS[i], c = COL[i], cs = i === 2 ? '#B06000' : c;
+    const P2 = L.proj ? PROJ.find(p => p.id === L.proj) : null, S = STOPS[L.stop];
+    const title = P2 ? P2.name : S.team ? 'The next stop: coming soon' : S.name;
+    const sub = P2 ? P2.sub + " · Masters' Union" : S.team ? 'Google, Gurugram · not on his CV yet' : S.role + ' · ' + S.when;
+    const q = P2 ? P2.q : S.q, did = P2 ? P2.body : S.did, stats = P2 ? P2.stats : S.stats;
+    const proof = P2 ? [P2.href, 'Open the case'] : S.proof;
+    let acts = S.team && !P2
+      ? `<a class="pill blue" href="${BOOK}" target="_blank" rel="noopener">📅 Book 15 min</a><a class="pill" href="${MAIL}">✉ Email</a><a class="pill" href="${LI}" target="_blank" rel="noopener">LinkedIn</a>`
+      : `<a class="pill" href="${proof[0]}"${ext(proof[0])}>${proof[1]} →</a>`;
+    acts += `<button class="pill" type="button" data-map>🚗 See it on the map</button>`;
+    const dots = LETTERS.map((_, k) => `<button type="button" class="dt${k === i ? ' on' : ''}${seen.has(k) ? ' seen' : ''}" data-l="${k}" style="--c:${COL[k]}" aria-label="Letter ${WORD[k]}">${WORD[k]}</button>`).join('');
+    $('#dsheet').innerHTML = `<div class="dc" style="--c:${c};--cs:${cs}">
+      <div class="dh"><span class="dlt">${WORD[i]}</span><div><b>${title}</b><small>${sub}</small></div><button class="dx" type="button" aria-label="Close">✕</button></div>
+      <p class="q"><small>The question</small>“${q}”</p><p class="dd">${did}</p>
+      ${stats ? `<div class="stats">${stats.map(([b, l]) => `<div><b>${b}</b><span>${l}</span></div>`).join('')}</div>` : ''}
+      <div class="dacts">${acts}</div>
+      <div class="dnav"><button type="button" data-l="${(i + 5) % 6}">←</button><span class="dts">${dots}</span><button type="button" data-l="${(i + 1) % 6}">→</button></div></div>`;
+    hero.classList.add('picked');
+    $('#dsheet').hidden = false;
+  }
+  function close(){
+    sel = -1; hero.classList.remove('picked'); tip(hov);
+    $$('.lb').forEach(b => b.setAttribute('aria-expanded', 'false'));
+    setTimeout(() => { if(sel < 0) $('#dsheet').hidden = true; }, 400);
+  }
+  $('#dsheet').addEventListener('click', e => {
+    const l = e.target.closest('[data-l]'); if(l){ open(+l.dataset.l); return; }
+    if(e.target.closest('.dx')){ close(); return; }
+    if(e.target.closest('[data-map]')){ const L = LETTERS[sel]; MapUI.goFromAbove(L.stop, L.proj); }
+  });
+  document.addEventListener('keydown', e => {
+    if(sel < 0 || e.target.closest('input')) return;
+    if(e.key === 'Escape') close();
+    else if(e.key === 'ArrowRight') open((sel + 1) % 6);
+    else if(e.key === 'ArrowLeft') open((sel + 5) % 6);
+  });
+
   function tick(now){
     raf = 0; if(!visible) return;
     raf = requestAnimationFrame(tick);
     const el = now - t0, R2 = (W < 600 ? 60 : 85)**2;
+    // when nobody is touching it, the Doodle shows off one letter at a time
+    if(!RM && sel < 0 && hov < 0 && now - idleAt > 3200 && now > autoNext){
+      if(auto < 0){ auto = autoK++ % 6; tip(auto); autoNext = now + 1900; }
+      else { auto = -1; tip(-1); autoNext = now + 1100; }
+    }
+    const focus = sel >= 0 ? sel : hov >= 0 ? hov : auto;
     cx.clearRect(0, 0, W, H);
     for(const p of P){
       if(el < p.d) continue;
       if(p.a < 1) p.a = Math.min(1, p.a + .035);
-      const morph = hov === p.li;
-      const tx = morph ? p.ix : p.hx, ty = morph ? p.iy : p.hy + Math.sin(el*.0017 + p.hx*.035)*.7;
-      if(RM){ p.x = tx; p.y = ty; continue; }
+      const morph = p.li === sel || p.li === hov || p.li === auto;
+      // a wave runs through the letters, like they're taking turns to hop
+      const hop = Math.max(0, Math.sin(el*.0021 - p.li*.85));
+      const tx = morph ? p.ix : p.hx, ty = morph ? p.iy + Math.sin(el*.003 + p.ix*.05)*.8 : p.hy - hop*hop*7 + Math.sin(el*.0017 + p.hx*.035)*.7;
+      if(RM){ p.x = morph ? p.ix : p.hx; p.y = morph ? p.iy : p.hy; continue; }
       const dx = p.x - mx, dy = p.y - my, d2 = dx*dx + dy*dy;
-      if(d2 < R2 && hov < 0){ const f = (1 - d2/R2)*2.4/(Math.sqrt(d2) || 1); p.vx += dx*f; p.vy += dy*f; }
+      if(d2 < R2 && focus < 0){ const f = (1 - d2/R2)*2.4/(Math.sqrt(d2) || 1); p.vx += dx*f; p.vy += dy*f; }
       p.vx = (p.vx + (tx - p.x)*p.k)*.86; p.vy = (p.vy + (ty - p.y)*p.k)*.86;
       p.x += p.vx; p.y += p.vy;
     }
     for(let li = 0; li < 6; li++){
-      cx.globalAlpha = (hov < 0 || hov === li) ? 1 : .16; cx.fillStyle = COL[li]; cx.beginPath();
+      const on = focus < 0 || li === focus || li === sel || li === hov;
+      cx.globalAlpha = on ? 1 : .16; cx.fillStyle = COL[li]; cx.beginPath();
       for(const p of byL[li]){ if(!p.a || el < p.d) continue; const r = R*p.a; cx.moveTo(p.x + r, p.y); cx.arc(p.x, p.y, r, 0, 6.2832); }
       cx.fill();
     }
     cx.globalAlpha = 1;
   }
-  stage.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+  stage.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; poke(); });
   stage.addEventListener('pointerleave', () => { mx = my = -9999; });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if(visible && !raf && built) raf = requestAnimationFrame(tick); }).observe(stage);
-  let rt = 0; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 150); });
-  const go = () => layout();
+  let rt = 0, lastW = 0; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if(stage.clientWidth !== lastW){ lastW = stage.clientWidth; layout(); } }, 150); });
+  const go = () => { lastW = stage.clientWidth; layout(); };
   if(document.fonts && document.fonts.load){
     Promise.race([document.fonts.load('600 100px Poppins'), new Promise(r => setTimeout(r, 1800))]).then(go, go);
   } else go();
-  return {setHov};
+  return {open, close, seen};
 })();
 
 /* =====================================================================
@@ -875,7 +988,7 @@ function buildMap(THREE, cb){
   try{ renderer = new THREE.WebGLRenderer({canvas, antialias: true, powerPreference: 'high-performance'}); }catch(e){ return null; }
   const MOB = wrap.clientWidth < 700;
   const V3 = THREE.Vector3, UP = new V3(0, 1, 0);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, MOB ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping !== undefined ? THREE.NeutralToneMapping : THREE.ACESFilmicToneMapping;
@@ -1542,13 +1655,10 @@ $$('dialog').forEach(d => d.addEventListener('click', e => { if(e.target.closest
    ===================================================================== */
 $('#aboutBtn').addEventListener('click', () => { const d = $('#about'); d.showModal ? d.showModal() : d.setAttribute('open', ''); });
 $('#driveBtn').addEventListener('click', () => MapUI.tour());
-$$('.offered [data-stop]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); MapUI.goFromAbove(+a.dataset.stop); }));
+$$('.offered [data-letter]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); Doodle.open(+a.dataset.letter); }));
 $('#curBtn').addEventListener('click', () => {
-  const pool = [];
-  STOPS.forEach((s, i) => { if(!s.team && !s.mu && !visited.has(i)) pool.push([i]); });
-  PROJ.forEach(p => pool.push([5, p.id]));
-  const pick = pool[Math.floor(Math.random()*pool.length)];
-  MapUI.goFromAbove(pick[0], pick[1]);
+  const left = [0, 1, 2, 3, 4, 5].filter(i => !Doodle.seen.has(i)), pool = left.length ? left : [0, 1, 2, 3, 4, 5];
+  Doodle.open(pool[Math.floor(Math.random()*pool.length)]);
 });
 $('#sForm').addEventListener('submit', e => {
   e.preventDefault();
@@ -1558,7 +1668,9 @@ $('#sForm').addEventListener('submit', e => {
   const hay = (...a) => a.join(' ').replace(/<[^>]+>/g, ' ').toLowerCase();
   STOPS.forEach((s, i) => { const h = hay(s.name, s.q, s.did, s.words), n = terms.filter(w => h.includes(w)).length; if(n > score){ score = n; best = [i]; } });
   PROJ.forEach(p => { const h = hay(p.name, p.d, p.words), n = terms.filter(w => h.includes(w)).length; if(n > score){ score = n; best = [5, p.id]; } });
-  if(best) MapUI.goFromAbove(best[0], best[1]);
+  const li = best ? LETTERS.findIndex(L => L.stop === best[0] && (L.proj || null) === (best[1] || null)) : -1;
+  if(li >= 0) Doodle.open(li);
+  else if(best) MapUI.goFromAbove(best[0], best[1]);
   else { $('#hq').value = terms.join(' '); $('#history').scrollIntoView({behavior: RM ? 'auto' : 'smooth'}); renderResults(); }
 });
 // the rail
