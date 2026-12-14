@@ -167,6 +167,22 @@ kbd{padding:1px 6px;border:1px solid #CCC;border-bottom-width:2px;border-radius:
 .loadmap.gone{opacity:0}
 .signal{position:absolute;inset:0;z-index:6;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .35s}
 .signal div{background:#202124;color:#fff;padding:14px 20px;border-radius:14px;font-size:1rem;display:flex;gap:12px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.mbar,.mtools,.labels{transition:opacity .8s}
+.lbx{position:absolute;left:0;right:0;height:0;background:#04060D;z-index:5;transition:height 1.4s var(--ease);pointer-events:none}
+.lbx.t{top:0} .lbx.b{bottom:0}
+.dreamcap{position:absolute;left:0;right:0;top:50%;transform:translateY(-62%);z-index:6;text-align:center;color:#fff;pointer-events:none;opacity:0;transition:opacity .9s;padding:0 20px}
+.dreamcap p{margin:0 0 10px;font:500 clamp(1.05rem,2.4vw,1.6rem)/1.25 var(--word);opacity:0;transform:translateY(12px);transition:opacity 1.2s, transform 1.2s var(--ease);text-shadow:0 2px 24px rgba(66,133,244,.7)}
+.dreamcap p.big{font:600 clamp(1.8rem,5vw,3.4rem)/1.1 var(--word);margin-top:18px;background:linear-gradient(90deg,#8AB4F8,#F28B82,#FDD663,#81C995);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 18px rgba(138,180,248,.45))}
+.dreamcap p.big small{display:block;font:400 .9rem var(--sans);color:rgba(255,255,255,.75);margin-top:10px;letter-spacing:.04em}
+.dreamcap button{pointer-events:auto;margin-top:18px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:6px 14px;font-size:.8rem;cursor:pointer;opacity:0;transition:opacity .8s 1.5s}
+#maps.dreamtext .lbx{height:10vh}
+#maps.dreamtext .dreamcap{opacity:1}
+#maps.dreamtext .dreamcap p:nth-child(1){opacity:1;transform:none;transition-delay:1.2s}
+#maps.dreamtext .dreamcap p:nth-child(2){opacity:1;transform:none;transition-delay:2.6s}
+#maps.dreamtext .dreamcap p:nth-child(3){opacity:1;transform:none;transition-delay:4s}
+#maps.dreamtext .dreamcap button{opacity:1}
+#maps.dreamtext .mbar,#maps.dreamtext .mtools,#maps.dreamtext .labels{opacity:0;pointer-events:none}
+#maps.dream .pin{background:#1F2A44;color:#fff}
 #maps.lost #gl{filter:grayscale(1) contrast(.85) brightness(1.05) blur(1.5px)}
 #maps.lost .signal{opacity:1}
 #maps.lost .labels{opacity:.3}
@@ -375,7 +391,7 @@ footer a:hover{text-decoration:underline}
   <div class="loadmap" id="loadmap"><div><span class="spin"></span><span id="loadT">Building the city…</span></div></div>
   <div class="mbar" id="mbar">
     <div class="h"><span class="word brand" aria-label="Aditya Maps"><b>A</b><b>d</b><b>i</b><b>t</b><b>y</b><b>a</b><em>Maps</em></span><button class="tg" type="button" id="tg" aria-expanded="false">Stops ▾</button></div>
-    <div class="route"><i></i><span>CHRIST University, Bengaluru</span><span class="dots"></span><span></span><i class="to"></i><span><b>Your team</b></span></div>
+    <div class="route"><i></i><span>CHRIST University, Bengaluru</span><span class="dots"></span><span></span><i class="to"></i><span><b>Google, Gurugram</b> <small style="color:var(--muted)">· coming soon</small></span></div>
     <div class="status" id="mstat"><span class="live"></span><span>Ready at the start</span></div>
     <ol class="steps" id="steps"></ol>
   </div>
@@ -385,13 +401,20 @@ footer a:hover{text-decoration:underline}
     <span class="scale"><i></i>Not to scale: the route is his career</span>
   </div>
   <article class="place" id="place" aria-live="polite"></article>
+  <div class="lbx t" aria-hidden="true"></div><div class="lbx b" aria-hidden="true"></div>
+  <div class="dreamcap" aria-live="polite">
+    <p>Not on his CV yet.</p>
+    <p>But it's already on his map.</p>
+    <p class="big">Google, Gurugram<small>Coming soon · People Operations · Program Management</small></p>
+    <button type="button" id="dreamSkip">Skip ›</button>
+  </div>
   <div class="signal" aria-hidden="true"><div>📶 <span><b>Signal lost.</b> You drove out of coverage.</span></div></div>
 </section>
 
 <!-- ============ 3. NO INTERNET + GAME ============ -->
 <section id="offline" aria-label="No internet: a runner game">
   <div class="offline">
-    <div class="lostbar">📶 <span><b>You drove out of coverage.</b> The map can't load past this point.</span></div>
+    <div class="lostbar">📶 <span><b>No signal.</b> The road to that stop isn't built yet. Until it is, Aditya's still online.</span></div>
     <div class="game" id="game" aria-label="Runner game: press Space or tap to jump">
       <canvas id="cv"></canvas>
       <div class="toast" id="toast"></div>
@@ -469,8 +492,8 @@ footer a:hover{text-decoration:underline}
 <dialog id="about" aria-labelledby="abT"><div class="dlg">
   <h3 id="abT">About this page</h3>
   <p>Aditya Jain made this page to pitch himself for People Operations and Program Management roles. It's one story told four ways:</p>
-  <p><b>The Doodle:</b> his name, built from particles. Each letter turns into a piece of his work.<br><b>The drive:</b> a 3D city with a landmark for every place he's worked or studied, and a car that drives the route.<br><b>No internet:</b> a runner game where every problem you jump unlocks how he solved it.<br><b>His history:</b> the question behind each piece of work.</p>
-  <p>The map isn't to scale and the city is made up. Every number comes from his CV and case files. Nothing here is a Google product, logo or Doodle.</p>
+  <p><b>The Doodle:</b> his name, built from particles. Each letter turns into a piece of his work.<br><b>The drive:</b> a 3D city with a landmark for every place he's worked or studied, and a car that drives the route to one stop that isn't on his CV yet.<br><b>No internet:</b> a runner game where every problem you jump unlocks how he solved it.<br><b>His history:</b> the question behind each piece of work.</p>
+  <p>The map isn't to scale and the city is made up. The last stop is a hope, not a claim: he has no offer or link to Google. Every number comes from his CV and case files. Nothing here is a Google product, logo or Doodle.</p>
   <div class="row"><button type="button" data-close>Close</button><a class="primary" href="#maps" data-close>Take the drive</a></div>
 </div></dialog>
 
@@ -523,10 +546,10 @@ const STOPS = [
    did:'As a <b>Pankaj Bansal Scholar</b> in the PGP in HR &amp; Organisation Strategy: coursework across strategy, marketing, analytics and organisation design, alongside live projects. Six of them orbit the tower.',
    proof:[LOG('pgp'),'Open the case log'],
    words:"masters union pgp mba scholar school projects"},
-  {key:'team', name:'Your team', city:'Next', kind:'Destination', when:'Next', role:'People Operations · Program Management', em:'📍', c:'#4285F4', team:true,
-   q:'what should he work on next?',
-   did:'This plot is still empty. Aditya is looking for <b>People Operations</b> and <b>Program Management</b> roles, and this route was built to end at your desk. Book 15 minutes and tell him what you’d build here.',
-   words:'contact email book call linkedin cv hire people operations program management team role'}
+  {key:'next', name:'Google, Gurugram', city:'Gurugram', kind:'Coming soon', when:'Coming soon', role:'People Operations · Program Management', em:'✨', c:'#4285F4', team:true,
+   q:'what if the next stop is here?',
+   did:'This one isn’t on his CV yet. It’s the stop Aditya is driving toward: a <b>People Operations</b> or <b>Program Management</b> role, here in Gurugram. When it’s real, he’ll add it to the map. Until then the road runs out here, so if you can help build it, book 15 minutes.',
+   words:'google gurugram next coming soon dream contact email book call linkedin cv hire people operations program management team role'}
 ];
 const PROJ = [
   {id:'caseforge', em:'⏱️', name:'CaseForge', sub:'Founder · 2026 – now', d:'How do you practise a case interview against a real clock? He built a timed case-interview simulator for product, HR, sales and marketing roles: a real case, a real clock and a clear score. <b>4 timed phases, 5 scored dimensions.</b> Live at caseforge.in.', href:CASE('caseforge'), words:'caseforge case interview product founder build launch simulator clock'},
@@ -543,7 +566,7 @@ const LETTERS = [
   {tip:'i · CaseForge', sub:'a real clock for case interviews', stop:5, proj:'caseforge'},
   {tip:'t · Connecting Threads', sub:'circles of 6, for 8 weeks', stop:5, proj:'threads'},
   {tip:'y · goSTOPS', sub:'filling beds in the rain', stop:5, proj:'gostops'},
-  {tip:'a · and you?', sub:'the last stop is your team', stop:6}
+  {tip:'a · ahead', sub:'the next stop: coming soon', stop:6}
 ];
 /* the game */
 const PROBLEMS = [
@@ -737,7 +760,7 @@ const MapUI = (() => {
   const place = $('#place');
   function status(html, live){ $('#mstat').innerHTML = (live ? '<span class="live"></span>' : '') + `<span>${html}</span>`; }
   function steps(){
-    $('#steps').innerHTML = STOPS.map((s, i) => `<li><button type="button" data-stop="${i}" class="${i === cur ? 'on' : ''} ${visited.has(i) ? 'done' : ''}"><span class="ic">${s.em}</span><span><b>${s.name}</b><small>${s.team ? 'The destination' : s.city + ' · ' + s.when}</small></span><span class="n">${i + 1}</span></button></li>`).join('');
+    $('#steps').innerHTML = STOPS.map((s, i) => `<li><button type="button" data-stop="${i}" class="${i === cur ? 'on' : ''} ${visited.has(i) ? 'done' : ''}"><span class="ic">${s.em}</span><span><b>${s.name}</b><small>${s.team ? 'Coming soon' : s.city + ' · ' + s.when}</small></span><span class="n">${i + 1}</span></button></li>`).join('');
     $$('.pin').forEach(p => p.classList.toggle('on', +p.dataset.stop === cur));
   }
   function card(i){
@@ -765,10 +788,14 @@ const MapUI = (() => {
     place.classList.remove('min'); place.classList.add('on'); place.scrollTop = 0;
     if(api) api.card(true);
   }
+  let dreamT = 0;
+  function endDream(){ clearTimeout(dreamT); $('#maps').classList.remove('dreamtext'); if(cur === STOPS.length - 1) card(cur); }
   function arrive(i){
-    cur = i; visited.add(i); steps(); card(i);
+    cur = i; visited.add(i); steps();
     const s = STOPS[i];
-    status(s.team ? `<b>You've arrived:</b> your team (almost)` : `<b>Stop ${i + 1} of ${STOPS.length}:</b> ${s.name}`, false);
+    if(s.team && api && !RM){ $('#maps').classList.add('dream', 'dreamtext'); clearTimeout(dreamT); dreamT = setTimeout(endDream, 6200); }
+    else card(i);
+    status(s.team ? `<b>Coming soon:</b> Google, Gurugram` : `<b>Stop ${i + 1} of ${STOPS.length}:</b> ${s.name}`, false);
     clearTimeout(tourT);
     if(tour){
       if(i < STOPS.length - 1) tourT = setTimeout(() => go(i + 1, null, true), s.mu ? 7000 : 5600);
@@ -776,6 +803,7 @@ const MapUI = (() => {
     }
   }
   function depart(i){
+    clearTimeout(dreamT); $('#maps').classList.remove('dream', 'dreamtext');
     place.classList.remove('on'); if(api) api.card(false);
     status(`Driving to <b>${STOPS[i].name}</b>…`, true);
   }
@@ -811,7 +839,8 @@ const MapUI = (() => {
     if(e.target.closest('.x')){ place.classList.toggle('min'); if(api) api.card(!place.classList.contains('min')); }
   });
   $('#autoBtn').addEventListener('click', () => setTour(!tour));
-  $('#ovBtn').addEventListener('click', () => { if(!api) return; const on = !$('#ovBtn').classList.contains('on'); $('#ovBtn').classList.toggle('on', on); setTour(false); api.overview(on); if(on){ place.classList.remove('on'); api.card(false); status('Overview: the whole route', false); } else if(cur >= 0) arrive(cur); });
+  $('#dreamSkip').addEventListener('click', endDream);
+  $('#ovBtn').addEventListener('click', () => { if(!api) return; const on = !$('#ovBtn').classList.contains('on'); $('#ovBtn').classList.toggle('on', on); setTour(false); api.overview(on); if(on){ clearTimeout(dreamT); $('#maps').classList.remove('dream', 'dreamtext'); place.classList.remove('on'); api.card(false); status('Overview: the whole route', false); } else if(cur >= 0) arrive(cur); });
   $('#tg').addEventListener('click', () => { const o = $('#mbar').classList.toggle('open'); $('#tg').setAttribute('aria-expanded', o); });
   steps();
 
@@ -853,9 +882,16 @@ function buildMap(THREE, cb){
   renderer.toneMappingExposure = 1.0;
 
   const scene = new THREE.Scene();
-  const SKY = new THREE.Color('#D6E6F8'); scene.background = SKY; scene.fog = new THREE.Fog(SKY, 260, 620);
+  const SKY = new THREE.Color('#D6E6F8'), NIGHT = new THREE.Color('#0A1030'); scene.background = SKY.clone(); scene.fog = new THREE.Fog(SKY, 260, 620);
   const camera = new THREE.PerspectiveCamera(MOB ? 52 : 40, 1, 2, 1400);
-  scene.add(new THREE.HemisphereLight('#FFFFFF', '#B9C6B2', 1.9));
+  const hemi = new THREE.HemisphereLight('#FFFFFF', '#B9C6B2', 1.9); scene.add(hemi);
+  const NST = 1600, stp = new Float32Array(NST*3);
+  for(let k = 0; k < NST; k++){ const a = Math.random()*6.283, el = Math.acos(Math.random()*.94), r = 700; stp.set([Math.cos(a)*Math.sin(el)*r, Math.cos(el)*r*.8 + 20, Math.sin(a)*Math.sin(el)*r], k*3); }
+  const stG = new THREE.BufferGeometry(); stG.setAttribute('position', new THREE.BufferAttribute(stp, 3));
+  const starM = new THREE.PointsMaterial({color: '#FFFFFF', size: 2.2, sizeAttenuation: false, transparent: true, opacity: 0, depthWrite: false, fog: false});
+  const stars = new THREE.Points(stG, starM); scene.add(stars);
+  let dream = 0;
+  const WHITE = new THREE.Color('#FFFFFF'), MOONSKY = new THREE.Color('#8FA8FF'), GRND = new THREE.Color('#B9C6B2'), MOONGND = new THREE.Color('#2B3160'), SUNC = new THREE.Color('#FFF4E2'), MOON = new THREE.Color('#B7C8FF');
   const sun = new THREE.DirectionalLight('#FFF4E2', 2.4);
   sun.castShadow = true; sun.shadow.mapSize.set(MOB ? 1024 : 2048, MOB ? 1024 : 2048);
   sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.5;
@@ -1040,29 +1076,47 @@ function buildMap(THREE, cb){
     const ringM = new THREE.Mesh(new THREE.TorusGeometry(17, .12, 6, 96), new THREE.MeshBasicMaterial({color: '#FBBC05', transparent: true, opacity: .7})); ringM.rotation.x = Math.PI/2; orbit.add(ringM);
     const sats = PROJ.map((p, k) => { const s = emoji(p.em, '#FBBC05'); const a = k/PROJ.length*Math.PI*2; s.position.set(Math.cos(a)*17, 0, Math.sin(a)*17); s.userData.proj = p.id; orbit.add(s); return s; });
     let spin = .25, focus = null;
-    return {g, h: 40, view: 64, vh: 34, sats,
+    return {g, h: 40, view: 64, vh: 34, sats, orbit,
       spotlight(id){ focus = id; spin = 1.4; },
       anim(t, dt){ spin += (.22 - spin)*Math.min(1, dt*.8); orbit.rotation.y += spin*dt;
         sats.forEach(s => { const on = s.userData.proj === focus; const k = on ? 7.4 : 5.4; s.scale.x += (k - s.scale.x)*.12; s.scale.y = s.scale.x; s.position.y = Math.sin(t*1.6 + s.position.x)*.6; }); }};
   }
   function lmTeam(){
     const g = new THREE.Group();
-    g.add(box(26, .2, 26, '#E8F0FE', 0, .1, 0));
-    [[0, 13, 26, .5], [0, -13, 26, .5], [13, 0, .5, 26], [-13, 0, .5, 26]].forEach(([x, z, w, d]) => g.add(box(w, .5, d, '#4285F4', x, .3, z)));
-    for(let k = 0; k < 6; k++) g.add(cyl(.18, .18, 1.6, '#4285F4', 6, -12 + k*4.8, .8, 13.6));
-    const post = cyl(.25, .25, 6, '#5F6368', 8, 9, 3, 9); g.add(post);
-    const sign = new THREE.Mesh(new THREE.PlaneGeometry(9, 3.4), new THREE.MeshBasicMaterial({toneMapped: false, map: tex((x, w, h) => { x.fillStyle = '#1A73E8'; x.beginPath(); x.roundRect(0, 0, w, h, 24); x.fill(); x.fillStyle = '#fff'; x.font = 'bold 52px Arial'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('Reserved: your team', w/2, h/2 + 2); }, 640, 240)}));
-    sign.position.set(9, 6.8, 9.3); g.add(sign);
+    g.add(box(28, .2, 28, '#E8F0FE', 0, .1, 0));
+    [[0, 14, 28, .5], [0, -14, 28, .5], [14, 0, .5, 28], [-14, 0, .5, 28]].forEach(([x, z, w, d]) => g.add(box(w, .5, d, '#4285F4', x, .3, z)));
+    // an imagined building, not a real one: four see-through blocks in the four colours
+    const glows = [], edges = [];
+    [[-4.6, -4.6, 8.4, 15, '#4285F4'], [4.6, -4.6, 8.4, 10, '#EA4335'], [-4.6, 4.6, 8.4, 7, '#FBBC05'], [4.6, 4.6, 8.4, 19, '#34A853']].forEach(([x, z, w, h, c]) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), new THREE.MeshStandardMaterial({color: c, transparent: true, opacity: .3, roughness: .2, metalness: .1, emissive: c, emissiveIntensity: .12, depthWrite: false}));
+      m.position.set(x, h/2 + .3, z); g.add(m); glows.push(m);
+      const e = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry), new THREE.LineBasicMaterial({color: c, transparent: true, opacity: .9, toneMapped: false}));
+      e.position.copy(m.position); g.add(e); edges.push(e);
+    });
+    const post = cyl(.25, .25, 6, '#5F6368', 8, 10, 3, 11); g.add(post);
+    const sign = new THREE.Mesh(new THREE.PlaneGeometry(9, 3.4), new THREE.MeshBasicMaterial({toneMapped: false, map: tex((x, w, h) => { x.fillStyle = '#202124'; x.beginPath(); x.roundRect(0, 0, w, h, 24); x.fill(); x.fillStyle = '#fff'; x.font = 'bold 64px Arial'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('Coming soon', w/2, h/2 - 22); x.font = '34px Arial'; x.fillStyle = '#BDC1C6'; x.fillText('to his map', w/2, h/2 + 40); }, 640, 240)}));
+    sign.position.set(10, 6.8, 11.3); g.add(sign);
     const beamM = new THREE.MeshBasicMaterial({color: '#4285F4', transparent: true, opacity: .2, depthWrite: false, blending: THREE.AdditiveBlending});
     const beam = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.6, 90, 24, 1, true), beamM); beam.position.y = 45; g.add(beam);
-    const q = sprite(tex((x, w) => { x.fillStyle = '#4285F4'; x.beginPath(); x.arc(w/2, w/2, w/2 - 6, 0, 6.283); x.fill(); x.fillStyle = '#fff'; x.font = 'bold 170px Poppins, Arial'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('?', w/2, w/2 + 10); }, 256, 256), 7, 7);
-    q.position.set(0, 12, 0); g.add(q);
     const rings = [0, 1].map(k => { const r = new THREE.Mesh(new THREE.RingGeometry(.9, 1.2, 48), new THREE.MeshBasicMaterial({color: '#4285F4', transparent: true, depthWrite: false})); r.rotation.x = -Math.PI/2; r.position.y = .35; g.add(r); return r; });
+    // sparks that rise when the dream starts
+    const NS = 220, sp = new Float32Array(NS*3), sv = [];
+    for(let k = 0; k < NS; k++){ const a = Math.random()*6.283, r = 3 + Math.random()*13; sp.set([Math.cos(a)*r, Math.random()*40, Math.sin(a)*r], k*3); sv.push(2 + Math.random()*5); }
+    const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
+    const sparkM = new THREE.PointsMaterial({color: '#FDE293', size: .55, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending});
+    const sparks = new THREE.Points(sg, sparkM); g.add(sparks);
     const BC = ['#4285F4', '#EA4335', '#FBBC05', '#34A853'].map(c => new THREE.Color(c)); let boost = 0;
-    return {g, h: 18, view: 50, vh: 22, arrive(){ boost = 1; },
-      anim(t, dt){ q.position.y = 12 + Math.sin(t*1.6)*1; q.material.rotation = Math.sin(t*1.2)*.12;
+    return {g, h: 22, view: 54, vh: 22, arrive(){ boost = 1; },
+      dream(d, t, dt){
+        glows.forEach((m, k) => { m.material.emissiveIntensity = .12 + d*(1 + Math.sin(t*1.5 + k)*.25); m.material.opacity = .3 + d*.25; });
+        sparkM.opacity = d*.9;
+        if(d > .01){ for(let k = 0; k < NS; k++){ let y = sp[k*3 + 1] + sv[k]*dt; if(y > 42) y = 0; sp[k*3 + 1] = y; } sg.attributes.position.needsUpdate = true; }
+      },
+      anim(t, dt){
         const f = (t*.35) % 4, a = Math.floor(f), b = (a + 1) % 4; beamM.color.copy(BC[a]).lerp(BC[b], f - a);
         boost = Math.max(0, boost - dt*.15); beamM.opacity = .16 + boost*.25 + Math.sin(t*3)*.03;
+        edges.forEach((e, k) => { e.position.y = e.userData.y0 === undefined ? (e.userData.y0 = e.position.y) : e.userData.y0 + Math.sin(t*1.2 + k)*.15; });
+        glows.forEach((m, k) => { m.position.y = edges[k].position.y; });
         rings.forEach((r, k) => { const p = ((t*.45) + k*.5) % 1; r.scale.setScalar(1 + p*12); r.material.opacity = (1 - p)*.6; }); }};
   }
   const BUILD = [lmChrist, lmArena, lmAgrasar, lmLumax, lmFusion, lmMU, lmTeam];
@@ -1144,7 +1198,7 @@ function buildMap(THREE, cb){
   /* --- labels: pins over each landmark, and the city names --- */
   const lab = $('#labels');
   const pins = STOPS.map((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'pin' + (s.ink ? ' ink' : ''); b.dataset.stop = i; b.style.setProperty('--c', s.c);
-    b.innerHTML = `<i>${s.em}</i>${s.name}<small>${s.team ? '' : ' · ' + s.when.replace(/ – .*/, '')}</small>`; b.addEventListener('click', () => cb.pick(i)); lab.appendChild(b); return b; });
+    b.innerHTML = `<i>${s.em}</i>${s.name}<small>${s.team ? ' · soon' : ' · ' + s.when.replace(/ – .*/, '')}</small>`; b.addEventListener('click', () => cb.pick(i)); lab.appendChild(b); return b; });
   const cities = [['Bengaluru', new V3(-176, 0, 92), ''], ['Gurugram', new V3(80, 0, 100), ''], ['the highway (not to scale)', new V3(-84, 0, 34), 'sm']].map(([t, p, c]) => { const d = document.createElement('div'); d.className = 'city ' + c; d.textContent = t; lab.appendChild(d); return {d, p}; });
 
   /* --- state, camera, input --- */
@@ -1202,6 +1256,14 @@ function buildMap(THREE, cb){
     ball.rotation.y += dt*2.2;
     routeDone.geometry.setDrawRange(0, Math.floor(u*N)*6);
     LM.forEach(L => L.anim && L.anim(tNow, dt));
+    const dTarget = (cur === LM.length - 1 && mode === 'stop' && wrap.classList.contains('dream')) ? 1 : 0;
+    dream += (dTarget - dream)*(1 - Math.exp(-dt*(dTarget ? .7 : 2.2)));
+    scene.background.copy(SKY).lerp(NIGHT, dream); scene.fog.color.copy(scene.background);
+    hemi.color.copy(WHITE).lerp(MOONSKY, dream); hemi.groundColor.copy(GRND).lerp(MOONGND, dream); hemi.intensity = 1.9 - .5*dream;
+    sun.color.copy(SUNC).lerp(MOON, dream); sun.intensity = 2.4 - 1.7*dream;
+    starM.opacity = dream*(.75 + Math.sin(tNow*2)*.1); stars.rotation.y = tNow*.004;
+    LM[LM.length - 1].dream(dream, tNow, dt);
+    LM[5].orbit.visible = dream < .15;
     clouds.forEach(c => { c.position.x += dt*2.2; if(c.position.x > 300) c.position.x = -300; });
     // camera
     fwd.set(Math.cos(heading), 0, -Math.sin(heading));
@@ -1217,6 +1279,10 @@ function buildMap(THREE, cb){
       const L = LM[cur], a = L.face + .55*(cur % 2 ? -1 : 1) + yaw + Math.sin(tNow*.12)*.18, R = L.view*(MOB ? 2.6 : 1.6);
       dp.set(L.pos.x + Math.sin(a)*R, L.vh*(MOB ? 3.6 : 2.6), L.pos.z + Math.cos(a)*R);
       dl.set(L.pos.x, L.h*.42, L.pos.z); k = 1.6; setShadow(95); sun.target.position.copy(L.pos);
+      if(cur === LM.length - 1 && dream > .001){ // the dream: drop to road level and look up at the sky
+        const a2 = L.face - .35 + yaw, R2 = MOB ? 100 : 80;
+        tmp.set(L.pos.x + Math.sin(a2)*R2, MOB ? 18 : 14, L.pos.z + Math.cos(a2)*R2); dp.lerp(tmp, dream);
+        tmp.set(L.pos.x, MOB ? (cardOn ? 6 : 20) : 18, L.pos.z); dl.lerp(tmp, dream); }
     }
     const f = 1 - Math.exp(-dt*k); camPos.lerp(dp, f); camLook.lerp(dl, f);
     camera.position.copy(camPos); camera.lookAt(camLook);
