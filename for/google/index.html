@@ -70,6 +70,10 @@ kbd{padding:1px 6px;border:1px solid #CCC;border-bottom-width:2px;border-radius:
 .btns button:hover{border-color:var(--line);box-shadow:0 1px 1px rgba(0,0,0,.1)}
 .offered{font-size:.84rem;color:#4D5156;text-align:center;margin:0}
 .offered a{margin:0 4px}
+.mode-fo .m-hr,html:not(.mode-fo) .m-fo{display:none!important}
+.offered button{border:0;background:none;padding:0;margin:0 4px;font:inherit;color:var(--link);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.offered button[aria-pressed="true"]{color:inherit;text-decoration:none;font-weight:600;cursor:default}
+.offered button[aria-pressed="true"]::before{content:"✓ ";color:#188038}
 /* the Doodle comes alive */
 .blobs{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 .blobs i{position:absolute;width:56vmax;height:56vmax;border-radius:50%;opacity:.16;animation:drift 22s ease-in-out infinite alternate;will-change:transform}
@@ -454,7 +458,8 @@ footer a:hover{text-decoration:underline}
 .tod-night #doodle .box input{color:#E8EAED}
 .tod-night #doodle .btns button{background:#303134;border-color:#303134;color:#E8EAED}
 .tod-night #doodle .offered{color:#BDC1C6}
-.tod-night #doodle .offered a{color:#8AB4F8}
+.tod-night #doodle .offered a,.tod-night #doodle .offered button{color:#8AB4F8}
+.tod-night #doodle .offered button[aria-pressed="true"]{color:#E8EAED}
 .tod-night #doodle .blobs i{opacity:.2}
 .tod-night #doodle .dc,.tod-night #doodle .sugg{--ink:#202124;--muted:#5F6368;--line:#DADCE0;--soft:#F1F3F4;color:#202124}
 .tod-night .ptip{background:#E8EAED;color:#202124}
@@ -747,7 +752,7 @@ footer a:hover{text-decoration:underline}
       <button type="button" id="driveBtn">Take the drive</button>
       <button type="button" id="curBtn">I'm Feeling Curious</button>
     </div>
-    <p class="offered">Aditya offered in: <a href="#doodle" data-letter="5">People Operations</a> <a href="#doodle" data-letter="5">Program Management</a></p>
+    <p class="offered" role="group" aria-label="Which role this page pitches">Aditya offered in: <button type="button" data-mode="hr" aria-pressed="true">People Operations</button> <button type="button" data-mode="fo" aria-pressed="false">Programs &amp; Chief of Staff</button></p>
     <a class="peek" href="#maps" id="peek" aria-label="Aditya Maps: scroll down to start the drive through his career"><span class="pv"><canvas id="peekc" aria-hidden="true"></canvas><span class="live">Live</span></span><span class="pk"><b>Aditya Maps</b><small>Drive his career · 7 stops</small></span><i aria-hidden="true">↓</i></a>
     </div>
     <div class="dsheet" id="dsheet" aria-live="polite" hidden></div>
@@ -781,7 +786,7 @@ footer a:hover{text-decoration:underline}
   <div class="dreamcap" aria-live="polite">
     <p>Not on his CV yet.</p>
     <p>But it's already on his map.</p>
-    <p class="big">Google, Gurugram<small>Coming soon · People Operations · Program Management</small></p>
+    <p class="big">Google, Gurugram<small>Coming soon · <span class="m-hr">People Operations</span><span class="m-fo">Program Management · Chief of Staff</span></small></p>
     <button type="button" id="dreamSkip">Skip ›</button>
   </div>
   <div class="pframe" id="pframe" aria-hidden="true"><div class="pcap"><b id="pcT">Greetings from Aditya Maps</b><span id="pcS"></span></div><span class="pstamp"><i id="pcE">📍</i><small>ADITYA MAPS</small></span></div>
@@ -841,7 +846,7 @@ footer a:hover{text-decoration:underline}
     </main>
     <aside class="side">
       <div class="pc" id="kp">
-        <div class="who"><img src="../../aditya-headshot.jpg" alt="Aditya Jain"><div><h2>Aditya Jain</h2><div class="sub">Signed in · PGP candidate, People Operations &amp; Program Management</div></div></div>
+        <div class="who"><img src="../../aditya-headshot.jpg" alt="Aditya Jain"><div><h2>Aditya Jain</h2><div class="sub">Signed in · PGP candidate, <span class="m-hr">People Operations</span><span class="m-fo">Programs &amp; Chief of Staff</span></div></div></div>
         <div class="acts">
           <a class="main" href="https://calendar.app.google/HAD9A9zRqpmHirF78" target="_blank" rel="noopener">📅 Book 15 min</a>
           <a href="mailto:aditya.jain2027@mastersunion.org">✉ Email</a>
@@ -859,7 +864,7 @@ footer a:hover{text-decoration:underline}
             <div class="tags"><span>⚽ Football: 2nd at school zonals</span><span>🎮 FIFA: ran cups for 300+ players</span><span>❓ Hard questions</span></div></div></div>
           <div class="f"><i>📍</i><div><small>Based in</small><b>Gurugram, India</b></div></div>
         </div>
-        <div class="cvs"><a href="../../files/Aditya_Jain_CV_HR_Org_Strategy.pdf" target="_blank" rel="noopener"><i>📄</i><span><small>CV</small>People &amp; HR</span></a><a href="../../files/Aditya_Jain_CV_Founders_Office.pdf" target="_blank" rel="noopener"><i>📄</i><span><small>CV</small>Programs &amp; Founder's Office</span></a></div>
+        <div class="cvs" id="cvs"><a href="../../files/Aditya_Jain_CV_HR_Org_Strategy.pdf" target="_blank" rel="noopener"><i>📄</i><span><small>CV</small>People &amp; HR</span></a><a href="../../files/Aditya_Jain_CV_Founders_Office.pdf" target="_blank" rel="noopener"><i>📄</i><span><small>CV</small>Programs &amp; Founder's Office</span></a></div>
       </div>
       <div class="cbd"><b>Clear browsing data</b>Delete his questions and his curiosity.<br><button class="linkbtn" type="button" data-clear>Clear data…</button></div>
     </aside>
@@ -877,7 +882,7 @@ footer a:hover{text-decoration:underline}
 <dialog id="clr" aria-labelledby="clrT"><div class="dlg" id="clrIn"></div></dialog>
 <dialog id="about" aria-labelledby="abT"><div class="dlg">
   <h3 id="abT">About this page</h3>
-  <p>Aditya Jain made this page to pitch himself for People Operations and Program Management roles. It's one story told four ways:</p>
+  <p>Aditya Jain made this page to pitch himself for <span class="m-hr">People Operations</span><span class="m-fo">Program Management and Chief of Staff</span> roles. The "Aditya offered in" line under the Doodle switches the page to his <span class="m-hr">Programs &amp; Chief of Staff</span><span class="m-fo">People Operations</span> pitch. It's one story told four ways:</p>
   <p><b>The Doodle:</b> his name, built from particles. Each letter turns into a piece of his work.<br><b>The drive:</b> a 3D city with a landmark for every place he's worked or studied, and a car that drives the route to one stop that isn't on his CV yet.<br><b>No internet:</b> a runner game where every problem you jump unlocks how he solved it.<br><b>His history:</b> the question behind each piece of work.</p>
   <p>The map isn't to scale and the city is made up. The last stop is a hope, not a claim: he has no offer or link to Google. Every number comes from his CV and case files. Nothing here is a Google product, logo or Doodle.</p>
   <div class="row"><button type="button" data-close>Close</button><a class="primary" href="#maps" data-close>Take the drive</a></div>
@@ -897,6 +902,9 @@ const LOG = s => '../../#log-' + s;
 const QUICK = 'https://adityajain1911.github.io/?quick';
 const ext = h => /^https|\.pdf$/.test(h) ? ' target="_blank" rel="noopener"' : '';
 const $ = s => document.querySelector(s);
+// two pitches: People Operations (default) or Programs & Chief of Staff (link with ?mode=fo)
+let GMODE = new URLSearchParams(location.search).get('mode') === 'fo' ? 'fo' : 'hr';
+document.documentElement.classList.toggle('mode-fo', GMODE === 'fo');
 const $$ = s => [...document.querySelectorAll(s)];
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -932,9 +940,9 @@ const STOPS = [
    did:'As a <b>Pankaj Bansal Scholar</b> in the PGP in HR &amp; Organisation Strategy: coursework across strategy, marketing, analytics and organisation design, alongside live projects. Six of them orbit the tower.',
    proof:[LOG('pgp'),'Open the case log'],
    words:"masters union pgp mba scholar school projects"},
-  {key:'next', name:'Google, Gurugram', city:'Gurugram', kind:'Coming soon', when:'Coming soon', role:'People Operations · Program Management', em:'✨', c:'#4285F4', team:true,
+  {key:'next', name:'Google, Gurugram', city:'Gurugram', kind:'Coming soon', when:'Coming soon', role:'People Operations', em:'✨', c:'#4285F4', team:true,
    q:'what if the next stop is here?',
-   did:'This one isn’t on his CV yet. It’s the stop Aditya is driving toward: a <b>People Operations</b> or <b>Program Management</b> role, here in Gurugram. When it’s real, he’ll add it to the map. Until then the road runs out here, so if you can help build it, book 15 minutes.',
+   did:'This one isn’t on his CV yet. It’s the stop Aditya is driving toward: a <b>People Operations</b> role, here in Gurugram. When it’s real, he’ll add it to the map. Until then the road runs out here, so if you can help build it, book 15 minutes.',
    words:'google gurugram next coming soon dream contact email book call linkedin cv hire people operations program management team role'}
 ];
 const PROJ = [
@@ -969,7 +977,7 @@ const PROBLEMS = [
 /* the history: the question behind each project (written from its problem statement), and what he did */
 const HISTORY = [
   {g:'Today', s:'you, just now', items:[
-    {top:true, ic:'🔍', q:'should google hire aditya jain?', did:'<b>Yes, for People Operations or Program Management.</b>He turned a 600+ employee survey into a policy change, built a 30+ broker network from cold outreach, and launched a live product on his own.', href:BOOK, l:'Book 15 minutes'}
+    {top:true, ic:'🔍', q:'should google hire aditya jain?', did:'', href:BOOK, l:'Book 15 minutes'}
   ]},
   {g:"Masters' Union", s:'PGP, HR & Organisation Strategy · 2026–27', stop:5, items:[
     {u:'caseforge', ic:'⏱️', q:'how do you practise a case interview against a real clock?', did:'<b>Built CaseForge</b>, a timed case simulator live at caseforge.in: <b>4 timed phases, 5 scored dimensions.</b>', href:CASE('caseforge'), l:'Open the case'},
@@ -1436,7 +1444,7 @@ const MapUI = (() => {
     }
     if(s.team){
       body += `<div class="pacts"><a class="pill blue" href="${BOOK}" target="_blank" rel="noopener">📅 Book 15 min</a><a class="pill" href="${MAIL}">✉ Email</a><a class="pill" href="${LI}" target="_blank" rel="noopener">LinkedIn</a></div>
-        <p style="font-size:.86rem">CVs: <a href="${HR_CV}" target="_blank" rel="noopener">People &amp; HR</a> · <a href="${FO_CV}" target="_blank" rel="noopener">Programs &amp; Founder’s Office</a></p>`;
+        <p style="font-size:.86rem">CVs: ${(GMODE === 'fo' ? [[FO_CV, 'Programs &amp; Founder’s Office'], [HR_CV, 'People &amp; HR']] : [[HR_CV, 'People &amp; HR'], [FO_CV, 'Programs &amp; Founder’s Office']]).map(([h, l]) => `<a href="${h}" target="_blank" rel="noopener">${l}</a>`).join(' · ')}</p>`;
     } else if(s.proof){
       body += `<div class="pacts"><a class="pill" href="${s.proof[0]}"${ext(s.proof[0])}>${s.proof[1]} →</a></div>`;
     }
@@ -3116,7 +3124,22 @@ $$('.nums button').forEach(b => b.addEventListener('click', () => { if(b.dataset
   };
   setTimeout(step, 2600);
 })();
-$$('.offered [data-letter]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); Doodle.open(+a.dataset.letter); }));
+function applyGMode(m, user){
+  GMODE = m; document.documentElement.classList.toggle('mode-fo', m === 'fo');
+  const nx = STOPS[STOPS.length - 1];
+  nx.role = m === 'fo' ? 'Program Management · Chief of Staff' : 'People Operations';
+  nx.did = 'This one isn’t on his CV yet. It’s the stop Aditya is driving toward: ' + (m === 'fo' ? 'a <b>Program Management</b> or <b>Chief of Staff</b> role' : 'a <b>People Operations</b> role') + ', here in Gurugram. When it’s real, he’ll add it to the map. Until then the road runs out here, so if you can help build it, book 15 minutes.';
+  HISTORY[0].items[0].did = m === 'fo'
+    ? '<b>Yes, for Program Management or a Chief of Staff team.</b>He built a 30+ broker network from cold outreach, ran three tournaments for 300+ players within budget, and launched a live product on his own.'
+    : '<b>Yes, for People Operations.</b>He turned a 600+ employee survey (about 70% responded) into a policy change, analysed ~100 exit interviews for why people leave, and handled ~10 welfare cases a day at an NGO.';
+  $$('.offered [data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m));
+  const cv = $('#cvs'); if(cv && cv.children.length === 2){ const [a, b] = cv.children; const hrFirst = a.href.includes('HR_Org'); if((m === 'fo') === hrFirst) cv.appendChild(a); }
+  const nums = $('.nums'); if(nums){ const by = k => nums.querySelector(`[data-k="${k}"]`); (m === 'fo' ? ['b', 'p', 'f', 's'] : ['s', 'f', 'b', 'p']).forEach(k => { const el = by(k); if(el) nums.appendChild(el); }); }
+  if(user){ renderResults(); const u = new URL(location.href); if(m === 'fo') u.searchParams.set('mode', 'fo'); else u.searchParams.delete('mode'); history.replaceState(history.state, '', u); }
+}
+(() => { const nums = $$('.nums button'), keys = ['s', 'b', 'p', 'f']; nums.forEach((b, i) => { if(keys[i]) b.dataset.k = keys[i]; }); })();
+$('.offered').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if(b && b.dataset.mode !== GMODE){ applyGMode(b.dataset.mode, true); SND.pluck(b.dataset.mode === 'fo' ? 3 : 0); } });
+applyGMode(GMODE, false);
 $('#curBtn').addEventListener('click', () => {
   const left = [0, 1, 2, 3, 4, 5].filter(i => !Doodle.seen.has(i)), pool = left.length ? left : [0, 1, 2, 3, 4, 5];
   Doodle.open(pool[Math.floor(Math.random()*pool.length)]);

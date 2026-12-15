@@ -96,6 +96,19 @@ button{font:inherit;color:inherit;cursor:pointer}
 .bar .id{white-space:nowrap}
 .steps{display:flex;gap:4px;margin:0 auto;padding:0;list-style:none}
 @media (max-width:1240px){ .bar .id{display:none} }
+/* two versions of the case: HR & Organisation Strategy (default) or Founder's Office / Chief of Staff */
+.mode-fo .m-hr,html:not(.mode-fo) .m-fo{display:none!important}
+.modesw{display:flex;align-items:center;gap:2px;padding:3px;border-radius:99px;background:rgba(237,230,214,.08);border:1px solid rgba(237,230,214,.2);flex:none}
+.modesw .ml{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--on-desk-2);padding:0 6px 0 8px;white-space:nowrap}
+.modesw button{border:0;background:none;color:var(--on-desk-2);font:500 .74rem var(--mono);padding:6px 11px;border-radius:99px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.modesw button:hover{color:var(--on-desk)}
+.modesw button[aria-checked="true"]{background:var(--on-desk);color:#15221C}
+.modesw .sm{display:none}
+@media (max-width:1240px){ .modesw .lg{display:none} .modesw .sm{display:inline} }
+@media (max-width:1060px) and (min-width:761px){ .modesw .ml{display:none} }
+@media (max-width:420px){ .modesw .ml{display:none} }
+.brief dd.flashm{animation:flashm 1.2s ease}
+@keyframes flashm{0%{background:rgba(255,214,0,.55)}100%{background:transparent}}
 .steps a{display:block;white-space:nowrap;text-decoration:none;padding:6px 10px;border-radius:99px;color:var(--on-desk-2);transition:background .2s,color .2s}
 .steps a.on{background:var(--on-desk);color:var(--ink)}
 .clock{white-space:nowrap;display:flex;align-items:center;gap:8px}
@@ -864,6 +877,7 @@ body[data-tod="night"] .daylight{opacity:1;background:rgba(20,25,80,.6)}
       <li><a href="#synthesis">04 Synthesis</a></li>
       <li><a href="#recommendation">05 Verdict</a></li>
     </ul>
+    <div class="modesw" role="radiogroup" aria-label="Which role is this case for?"><span class="ml mono">Hiring for</span><button type="button" role="radio" data-mode="hr" aria-checked="true" title="HR &amp; Organisation Strategy"><span class="lg">HR &amp; Org Strategy</span><span class="sm">HR</span></button><button type="button" role="radio" data-mode="fo" aria-checked="false" title="Founder's Office / Chief of Staff"><span class="lg">Founder's Office / CoS</span><span class="sm">FO · CoS</span></button></div>
     <span class="clock mono" aria-label="Time spent on this case"><span id="clock">00:00</span></span>
     <a class="stk mono" id="stkCount" href="#stickers" aria-label="Stickers collected">🏅 0/9</a>
   </div>
@@ -881,20 +895,22 @@ body[data-tod="night"] .daylight{opacity:1;background:rgba(20,25,80,.6)}
         <div class="brief">
           <dl>
             <dt>CLIENT</dt><dd>You.</dd>
-            <dt>SITUATION</dt><dd>You need someone who can take an ambiguous problem, structure it, and turn it into something real: a model, a strategy, a product.</dd>
+            <dt>SITUATION</dt><dd><span class="m-hr">You need someone who understands people and can turn what they say into decisions: a survey into a policy, a pattern in exit interviews into a fix.</span><span class="m-fo">You need someone who can take an ambiguous problem, structure it, and turn it into something real: a model, a strategy, a product.</span></dd>
             <dt>CANDIDATE</dt><dd>Aditya Jain. PGP in Human Resources &amp; Organisation Strategy at Masters' Union, Pankaj Bansal Scholar, BA in Psychology &amp; English.</dd>
-            <dt>ROLE</dt><dd>HR &amp; Organisation Strategy, or Founder's Office / Chief of Staff.</dd>
+            <dt>ROLE</dt><dd id="roleDd"><span class="m-hr">HR &amp; Organisation Strategy: people operations, HR business partnering, organisation design.</span><span class="m-fo">Founder's Office / Chief of Staff.</span></dd>
             <dt>QUESTION</dt><dd><span class="hl in">Is this the right person, and what's the evidence?</span> Take your time. The clock is running.</dd>
           </dl>
         </div>
         <div class="clarify">
           <details>
             <summary><span class="q mono">Clarifying Q1</span>What is Aditya looking for?</summary>
-            <p>Full-time roles in HR &amp; organisation strategy, or in a founder's office / chief of staff team, plus collaborations with people who like hard questions.</p>
+            <p class="m-hr">Full-time roles in HR &amp; organisation strategy: people operations, performance and engagement, HR business partnering and organisation design. Plus collaborations with people who like hard questions.</p>
+            <p class="m-fo">Full-time roles in a founder's office or chief of staff team: running cross-functional projects, taking ideas from zero to one, and turning a founder's priorities into plans that ship. Plus collaborations with people who like hard questions.</p>
           </details>
           <details>
             <summary><span class="q mono">Clarifying Q2</span>Where does the work sit?</summary>
-            <p>Where business strategy, product thinking and brand building meet. Most projects start with a sharp question (why does this problem exist, who cares, what would make a solution stick?) and end as structured ideas, decks, or working products.</p>
+            <p class="m-hr">Where people, data and the business meet. Most projects start with a sharp question (why do people stay, leave or switch off? what would make a change stick?) and end as surveys, policies, programs or working products.</p>
+            <p class="m-fo">Where business strategy, product thinking and brand building meet. Most projects start with a sharp question (why does this problem exist, who cares, what would make a solution stick?) and end as structured ideas, decks, or working products.</p>
           </details>
           <details>
             <summary><span class="q mono">Clarifying Q3</span>What's the operating system?</summary>
@@ -981,7 +997,7 @@ body[data-tod="night"] .daylight{opacity:1;background:rgba(20,25,80,.6)}
   <div class="wrap">
     <span class="dymo red">03 · The analysis</span>
     <h2 class="title reveal">Five exhibits.</h2>
-    <p class="sub reveal">I cut my work down to the five that best show how I think. Each started with a question, and the headline on every card is that question, the way a consulting slide leads with its point. Each card has a quick sketch; the full case is one click away.</p>
+    <p class="sub reveal">I cut my work down to the five that best show how I think. Each started with a question, and the headline on every card is that question, the way a consulting slide leads with its point. Each card has a quick sketch; the full case is one click away.<span class="m-hr"> For the HR work itself (a 600+ employee survey and ~100 exit interviews at Lumax), see the case log below.</span></p>
     <div class="filters" id="exFilters"></div>
     <div class="exhibits" id="exhibits"></div>
   </div>
@@ -1078,7 +1094,24 @@ body[data-tod="night"] .daylight{opacity:1;background:rgba(20,25,80,.6)}
         <div class="stamp" aria-hidden="true">HIRE</div>
       </div>
 
-      <div class="reasons">
+      <div class="reasons m-hr">
+        <div class="reveal">
+          <span class="num">1.</span>
+          <h3>Understands people</h3>
+          <p>Trained in psychology. Ran a 600+ employee survey at Lumax (about 70% responded) that moved HR to half-yearly reviews, and analysed ~100 exit interviews for why people leave.</p>
+        </div>
+        <div class="reveal">
+          <span class="num">2.</span>
+          <h3>Works on the ground</h3>
+          <p>Handled ~10 beneficiary cases a day at Agrasar Foundation, from documents to banking and welfare schemes. Supervised 6 volunteers across three tournaments for 300+ players.</p>
+        </div>
+        <div class="reveal">
+          <span class="num">3.</span>
+          <h3>Structures ambiguity</h3>
+          <p>Five cases in 2026, from diagnosing a hostel chain's monsoon slump to shipping a live product, and now specialising in HR &amp; Organisation Strategy.</p>
+        </div>
+      </div>
+      <div class="reasons m-fo">
         <div class="reveal">
           <span class="num">1.</span>
           <h3>Structures ambiguity</h3>
@@ -1086,22 +1119,21 @@ body[data-tod="night"] .daylight{opacity:1;background:rgba(20,25,80,.6)}
         </div>
         <div class="reveal">
           <span class="num">2.</span>
-          <h3>Delivers in the field</h3>
-          <p>A 30+ broker network driving 20–25 buyer visits a week. Three inter-college tournaments for 300+ players, run within budget. A startup weekend won in 24 hours.</p>
+          <h3>Builds and ships</h3>
+          <p>Founded CaseForge, a live case-interview simulator. Led a six-person team to an 8-screen prototype. Won a startup weekend in 24 hours.</p>
         </div>
         <div class="reveal">
           <span class="num">3.</span>
-          <h3>Understands people</h3>
-          <p>Trained in psychology, ran a 600+ employee survey at Lumax that moved HR to half-yearly reviews, and now specialising in HR &amp; Organisation Strategy.</p>
+          <h3>Runs operations</h3>
+          <p>A 30+ broker network driving 20–25 buyer visits a week, with procurement across 5–6 vendors. Three inter-college tournaments for 300+ players, run within budget.</p>
         </div>
       </div>
-
       <table class="risks reveal">
         <thead><tr><th>Risk</th><th>Mitigation</th></tr></thead>
         <tbody>
           <tr><td>Asks a lot of questions.</td><td>That's the method: better questions first, then action. Every exhibit above started this way.</td></tr>
-          <tr><td>Early in career.</td><td>Has already shipped a product, won a startup competition, and built a sales network from cold outreach.</td></tr>
-          <tr><td>Will challenge conventional thinking.</td><td>Only when the evidence supports it. See Exhibit 04 for proof.</td></tr>
+          <tr><td>Early in career.</td><td><span class="m-hr">Has already run a 600+ employee survey that changed an HR policy, handled ~10 welfare cases a day, and supervised volunteers.</span><span class="m-fo">Has already shipped a product, won a startup competition, and built a sales network from cold outreach.</span></td></tr>
+          <tr><td>Will challenge conventional thinking.</td><td>Only when the evidence supports it. See Exhibit <span data-exn="startup-success-myth-vs-reality">04</span> for proof.</td></tr>
         </tbody>
       </table>
 
@@ -1210,23 +1242,23 @@ const BRANCHES = {
 
 const LEAVES = {
   think: [
-    ['Finds growth without cutting price', 'Exhibit 03 · goSTOPS', '#ex-3'],
-    ['Lets data overrule intuition', 'Exhibit 04 · Startup Success', '#ex-4'],
-    ['Sizes a market and stress-tests a business model', 'Exhibit 05 · Creator CFO', '#ex-5']
+    ['Finds growth without cutting price', 'ex:gostops-jas-demand-engine', '#ex-gostops-jas-demand-engine'],
+    ['Lets data overrule intuition', 'ex:startup-success-myth-vs-reality', '#ex-startup-success-myth-vs-reality'],
+    ['Sizes a market and stress-tests a business model', 'ex:creator-cfo', '#ex-creator-cfo']
   ],
   build: [
-    ['Founded and shipped a live product', 'Exhibit 01 · CaseForge', '#ex-1'],
-    ['Builds working prototypes, not just decks', 'Exhibit 02 · Connecting Threads', '#ex-2'],
+    ['Founded and shipped a live product', 'ex:caseforge', '#ex-caseforge'],
+    ['Builds working prototypes, not just decks', 'ex:connecting-threads', '#ex-connecting-threads'],
     ['Goes from problem to winning pitch in 24 hours', 'Case log · Startup Weekend', '#log-aurum']
   ],
   lead: [
-    ['Leads a six-person product team', 'Exhibit 02 · Connecting Threads', '#ex-2'],
+    ['Leads a six-person product team', 'ex:connecting-threads', '#ex-connecting-threads'],
     ['Opens doors in a cold market', 'Case log · Fusion Floors', '#log-fusion'],
     ['Runs events at scale, within budget', 'Case log · Ataraxia', '#log-ataraxia'],
     ['Coordinates leaders and volunteers on real cases', 'Case log · Agrasar Foundation', '#log-agrasar']
   ],
   people: [
-    ['Designs products around how people feel', 'Exhibit 02 · Connecting Threads', '#ex-2'],
+    ['Designs products around how people feel', 'ex:connecting-threads', '#ex-connecting-threads'],
     ['Trained in how people think', 'Case log · BA Psychology & English', '#log-ba'],
     ['Turns 600+ survey responses into a policy change', 'Case log · Lumax', '#log-lumax'],
     ['Presents research to researchers', 'Case log · Conference on Community Health', '#log-ba'],
@@ -1261,11 +1293,11 @@ const LOG = [
   {id:'pgp', d:"Jun '26 – now", t:'PGP, Human Resources & Organisation Strategy', o:"Masters' Union, Gurugram", type:'Education', fig:'Pankaj Bansal Scholar',
    n:'Coursework across strategy, marketing, analytics and organisation design, alongside live business projects.'},
   {id:'caseforge', d:'2026 – now', t:'Founder, CaseForge', o:'caseforge.in', type:'Experience', fig:'Live product',
-   n:'Building a timed case-interview simulator for product, HR, sales and marketing roles. See Exhibit 01.'},
+   n:'Building a timed case-interview simulator for product, HR, sales and marketing roles. See Exhibit <span data-exn="caseforge">01</span>.'},
   {id:'aurum', d:'2026', t:'Winner, Startup Weekend', o:"Masters' Union", type:'Achievement', fig:'Beat 10 teams in 24 hours',
    n:'Built AURUM, an affordable luxury jewellery brand, from problem framing to business model to final pitch.'},
   {id:'threads', d:"Oct '26", t:'Product lead, Connecting Threads', o:"PM capstone, Masters' Union", type:'Leadership', fig:'8-screen live prototype',
-   n:'Led the product for a six-person team and designed and built the prototype. See Exhibit 02.'},
+   n:'Led the product for a six-person team and designed and built the prototype. See Exhibit <span data-exn="connecting-threads">02</span>.'},
   {id:'fusion', d:"May '25 – Jun '26", t:'Business Operations & Sales', o:'Fusion Floors, Gurugram', type:'Experience', fig:'30+ brokers · 20–25 visits a week',
    n:'Built a 30+ broker network from scratch through direct outreach for builder floors priced at ₹3.8–4.1 Cr, and ran procurement across 5–6 vendors and daily site coordination.'},
   {id:'lumax', d:"May – Jun '24", t:'HR Intern', o:'Lumax, Gurugram', type:'Experience', fig:'600+ surveyed · HR moved to half-yearly reviews',
@@ -1289,6 +1321,18 @@ const TOOLKIT = {
   'Tools':['Excel / Sheets','PowerPoint','Canva','Figma','Notion'],
   'Soft skills':['Strategic thinking','Problem solving','Storytelling','Clear communication','Presentation']
 };
+
+/* two versions of the case: HR & Organisation Strategy (default) or Founder's Office / Chief of Staff (link with ?mode=fo) */
+const MODES = {
+  hr: {ex: ['connecting-threads', 'caseforge', 'startup-success-myth-vs-reality', 'gostops-jas-demand-engine', 'creator-cfo'], br: ['people', 'think', 'lead', 'build'],
+       log: ['pgp', 'lumax', 'agrasar', 'ba', 'threads', 'fusion', 'ataraxia', 'caseforge', 'aurum', 'nptel', 'school'], tk: ['People & HR', 'Business & Strategy', 'Product & Ops', 'Tools', 'Soft skills'], cv: 'cvHR'},
+  fo: {ex: ['caseforge', 'connecting-threads', 'gostops-jas-demand-engine', 'startup-success-myth-vs-reality', 'creator-cfo'], br: ['think', 'build', 'lead', 'people'],
+       log: ['pgp', 'caseforge', 'aurum', 'fusion', 'threads', 'ataraxia', 'nptel', 'agrasar', 'lumax', 'ba', 'school'], tk: ['Business & Strategy', 'Product & Ops', 'People & HR', 'Tools', 'Soft skills'], cv: 'cvFO'}
+};
+let MODE = new URLSearchParams(location.search).get('mode') === 'fo' ? 'fo' : 'hr';
+document.documentElement.classList.toggle('mode-fo', MODE === 'fo');
+const EXSHORT = {'caseforge': 'CaseForge', 'connecting-threads': 'Connecting Threads', 'gostops-jas-demand-engine': 'goSTOPS', 'startup-success-myth-vs-reality': 'Startup Success', 'creator-cfo': 'Creator CFO'};
+const exNo = slug => String(EXHIBITS.findIndex(x => x.slug === slug) + 1).padStart(2, '0');
 
 const READERS = {
   hiring:  {label:'Hiring manager',     sub:'You have a role to fill.',         branch:'think',  note:'start with how Aditya <b>thinks</b>', next:['cvHR','cvFO','email','linkedin']},
@@ -1466,7 +1510,9 @@ function setReader(key){
   $('#memoTo').textContent = 'You, ' + r.label.toLowerCase();
   selectBranch(r.branch, false);
   $$('.branch').forEach(b => b.classList.toggle('suggested', b.dataset.br === r.branch));
-  $('#nextSteps').innerHTML = r.next.map((k,i) =>
+  const nx = r.next.slice(), cvi = nx.map((k, i) => k.startsWith('cv') ? i : -1).filter(i => i >= 0);
+  if(cvi.length === 1) nx[cvi[0]] = MODES[MODE].cv; else if(cvi.length === 2){ nx[cvi[0]] = MODES[MODE].cv; nx[cvi[1]] = MODE === 'fo' ? 'cvHR' : 'cvFO'; }
+  $('#nextSteps').innerHTML = nx.map((k,i) =>
     `<a class="btn ${i===0?'solid':''}" href="${NEXT[k][1]}" ${k!=='email'?'target="_blank" rel="noopener"':''}><span class="n">0${i+1}</span>${NEXT[k][0]}</a>`).join('');
   refreshPriority();
   addBooking();
@@ -1565,7 +1611,7 @@ polaroid.addEventListener('click', () => { if(!polaroid.dataset.justDragged) fli
 /* ---------- framework ---------- */
 $('#branches').innerHTML = Object.entries(BRANCHES).map(([k,b],i) =>
   `<button class="branch" role="tab" data-br="${k}" style="--bc:${b.color}">
-     <span class="k mono"><span>Branch ${String.fromCharCode(65+i)}</span><span class="start">start here!</span><span class="dot"></span></span>
+     <span class="k mono"><span class="bk">Branch ${String.fromCharCode(65+i)}</span><span class="start">start here!</span><span class="dot"></span></span>
      <b>${b.name}</b></button>`).join('');
 
 function selectBranch(k, focus){
@@ -1574,7 +1620,7 @@ function selectBranch(k, focus){
   const leaves = $('#leaves');
   leaves.style.setProperty('--bc', b.color);
   leaves.innerHTML = `<span class="mono" style="color:var(--muted)">Hypothesis</span><div class="lq">${b.q}</div>` +
-    LEAVES[k].map(([h,ev,href]) => `<div class="leaf"><span class="tick">✓</span><span class="h">${h}</span><a href="${href}" data-jump="${href}">→ ${ev}</a></div>`).join('');
+    LEAVES[k].map(([h,ev,href]) => `<div class="leaf"><span class="tick">✓</span><span class="h">${h}</span><a href="${href}" data-jump="${href}">→ ${ev.startsWith('ex:') ? `Exhibit ${exNo(ev.slice(3))} · ${EXSHORT[ev.slice(3)]}` : ev}</a></div>`).join('');
   if(focus) leaves.scrollIntoView({block:'nearest', behavior:'smooth'});
 }
 $('#branches').addEventListener('click', e => { const b = e.target.closest('.branch'); if(b) selectBranch(b.dataset.br, innerWidth < 980); });
@@ -1636,8 +1682,8 @@ const SKETCH = {
 const CLIP = '<svg class="clip" viewBox="0 0 26 70" fill="none" stroke="#9a9488" stroke-width="2.4" aria-hidden="true"><path d="M8 22V8a5 5 0 0 1 10 0v46a8 8 0 0 1-16 0V16"/></svg>';
 $('#exhibits').innerHTML = EXHIBITS.map((x,i) => {
   const b = BRANCHES[x.br];
-  return `<article class="ex reveal" id="ex-${i+1}" data-br="${x.br}" style="--bc:${b.color}">
-    <header class="mono"><span>Exhibit ${pad(i+1)}</span><span class="cat">${x.cat}<span class="dot" title="${b.name}"></span></span></header>
+  return `<article class="ex reveal" id="ex-${x.slug}" data-br="${x.br}" style="--bc:${b.color}">
+    <header class="mono"><span class="exn">Exhibit ${pad(i+1)}</span><span class="cat">${x.cat}<span class="dot" title="${b.name}"></span></span></header>
     <h3>${x.q}</h3>
     <figure data-case="${x.slug}">${CLIP}<div class="frame">${SKETCH[x.slug]()}</div>
       <figcaption class="stat"><b>${x.stat[0]}</b><span>${x.stat[1]}</span></figcaption></figure>
@@ -1684,6 +1730,28 @@ $('#logFilters').addEventListener('click', e => { const c = e.target.closest('.c
 
 $('#toolkit').innerHTML = Object.entries(TOOLKIT).map(([h,items]) =>
   `<div><h5>${h}</h5><ul>${items.map(i => `<li>${i}</li>`).join('')}</ul></div>`).join('');
+
+/* ---------- the switch: same facts, a different order and pitch ---------- */
+function applyMode(m, user){
+  MODE = m; const M = MODES[m];
+  document.documentElement.classList.toggle('mode-fo', m === 'fo');
+  EXHIBITS.sort((a, b) => M.ex.indexOf(a.slug) - M.ex.indexOf(b.slug));
+  const exw = $('#exhibits'); EXHIBITS.forEach((x, i) => { const el = document.getElementById('ex-' + x.slug); if(!el) return; exw.appendChild(el); el.querySelector('.exn').textContent = 'Exhibit ' + pad(i + 1); });
+  $$('[data-exn]').forEach(el => { el.textContent = exNo(el.dataset.exn); });
+  const bw = $('#branches'); M.br.forEach((k, i) => { const b = bw.querySelector(`[data-br="${k}"]`); if(b){ bw.appendChild(b); b.querySelector('.bk').textContent = 'Branch ' + 'ABCD'[i]; } });
+  const fw = $('#exFilters'); M.br.forEach(k => { const c = fw.querySelector(`[data-f="${k}"]`); if(c) fw.appendChild(c); });
+  const lw = $('#log'); M.log.forEach(id => { const r = document.getElementById('log-' + id); if(r) lw.appendChild(r); });
+  const tw = $('#toolkit'); M.tk.forEach(h => { const d = [...tw.children].find(c => c.querySelector('h5').textContent === h); if(d) tw.appendChild(d); });
+  $$('.modesw button').forEach(b => b.setAttribute('aria-checked', b.dataset.mode === m));
+  if(user){
+    const on = $('.branch.on'); if(on) selectBranch(on.dataset.br, false);
+    if(reader) setReader(reader);
+    const u = new URL(location.href); if(m === 'fo') u.searchParams.set('mode', 'fo'); else u.searchParams.delete('mode'); history.replaceState(history.state, '', u);
+    const dd = $('#roleDd'); dd.classList.remove('flashm'); void dd.offsetWidth; dd.classList.add('flashm');
+  }
+}
+$('.modesw').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if(b && b.dataset.mode !== MODE){ applyMode(b.dataset.mode, true); if(typeof sfx === 'function') sfx('click'); } });
+applyMode(MODE, false);
 
 /* ---------- sign-off: signature pad + stamp ---------- */
 let approved = false;
@@ -2184,8 +2252,7 @@ const phone = (() => {
     $('#callLinks').innerHTML = (BOOKING_URL ? `<a class="btn solid" href="${BOOKING_URL}" target="_blank" rel="noopener">📅 Book 15 minutes</a>` : '') + (tossDone >= 5 ? `<a class="btn priority" href="${PRIORITY_MAIL()}">★ Priority email</a>` : '') +
       `<a class="btn solid" href="${NEXT.email[1]}">Email Aditya</a>` +
       `<a class="btn" href="${NEXT.linkedin[1]}" target="_blank" rel="noopener">LinkedIn</a>` +
-      `<a class="btn" href="${NEXT.cvHR[1]}" target="_blank" rel="noopener">CV · HR &amp; OS</a>` +
-      `<a class="btn" href="${NEXT.cvFO[1]}" target="_blank" rel="noopener">CV · Founder's Office</a>`;
+      (MODE === 'fo' ? [NEXT.cvFO, NEXT.cvHR] : [NEXT.cvHR, NEXT.cvFO]).map(c => `<a class="btn" href="${c[1]}" target="_blank" rel="noopener">${c[0]}</a>`).join('');
     modal.hidden = false; $('#callClose').focus();
     award('operator');
   });
@@ -2532,7 +2599,7 @@ const PROJECTS = {
 };
 
 const dossier = (() => {
-  const box = $('#dossier'), sheet = $('#caseSheet'), order = EXHIBITS.map(x => x.slug);
+  const box = $('#dossier'), sheet = $('#caseSheet');
   let current = null, opener = null, pushed = false;
 
   function deliverable(p, x){
@@ -2546,7 +2613,7 @@ const dossier = (() => {
       <div class="ctas"><a class="btn solid" href="${f.href}" target="_blank" rel="noopener">${f.label} ↗</a></div></div>`;
   }
   function render(slug){
-    const n = order.length, i = order.indexOf(slug), x = EXHIBITS[i], p = PROJECTS[slug];
+    const order = EXHIBITS.map(x => x.slug), n = order.length, i = order.indexOf(slug), x = EXHIBITS[i], p = PROJECTS[slug];
     const prev = EXHIBITS[(i + n - 1) % n], next = EXHIBITS[(i + 1) % n];
     $('#caseCount').textContent = `Exhibit ${pad(i + 1)} of ${pad(n)}`;
     sheet.style.setProperty('--bc', BRANCHES[x.br].color);
@@ -2613,7 +2680,7 @@ const dossier = (() => {
   });
   sheet.addEventListener('click', e => {
     const b = e.target.closest('[data-step]');
-    if(b){ const n = order.length; open(order[(order.indexOf(current) + +b.dataset.step + n) % n], 'replace'); }
+    if(b){ const order = EXHIBITS.map(x => x.slug), n = order.length; open(order[(order.indexOf(current) + +b.dataset.step + n) % n], 'replace'); }
   });
   $('#caseClose').onclick = close;
   box.addEventListener('keydown', e => { if(e.key === 'Escape') close(); });
@@ -2761,7 +2828,7 @@ function addBooking(){
 }
 
 /* ---------- start ---------- */
-selectBranch('think', false);
+selectBranch(MODES[MODE].br[0], false);
 // the "who's across the table?" folder always waits for an answer
 const begin = () => runIntro(true).then(() => $('#who button').focus());
 // a tab opened in the background shouldn't play the intro to nobody: wait until it's on screen
