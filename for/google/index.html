@@ -168,6 +168,18 @@ kbd{padding:1px 6px;border:1px solid #CCC;border-bottom-width:2px;border-radius:
 .mbtn.on{background:var(--link);color:#fff}
 .scale{font-size:.72rem;color:var(--muted);background:rgba(255,255,255,.85);padding:5px 9px;border-radius:8px;display:flex;align-items:center;gap:8px}
 .scale i{display:inline-block;width:46px;height:6px;border:2px solid var(--muted);border-top:0}
+.lightb{display:none}
+#maps.atlast .lightb{display:inline-flex;background:#FFF3E0;color:#B45309}
+.nyc{font-size:.8rem;font-weight:600;color:#fff;background:linear-gradient(90deg,#1A73E8,#A142F4);padding:9px 13px;border-radius:99px;box-shadow:0 1px 6px rgba(0,0,0,.18)}
+.pframe,.pbar{display:none}
+#maps.photo .pframe{display:block;position:absolute;inset:14px;z-index:4;pointer-events:none;border:10px solid #fff;border-radius:6px;box-shadow:0 2px 18px rgba(0,0,0,.25)}
+.pcap{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:2px;background:rgba(255,255,255,.93);padding:9px 15px;border-radius:10px;font-family:Poppins,Arial,sans-serif;color:#202124}
+.pcap b{font-size:1rem;font-weight:600}.pcap span{font-size:.74rem;color:#5F6368}
+.pstamp{position:absolute;right:12px;top:12px;width:66px;height:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#fff;outline:2px dashed #C4C9CF;outline-offset:-6px;border-radius:3px;transform:rotate(4deg);box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.pstamp i{font-style:normal;font-size:1.9rem;line-height:1}.pstamp small{font-size:.5rem;letter-spacing:.08em;color:#5F6368;font-weight:600}
+#maps.photo .pbar{display:flex;position:absolute;right:40px;bottom:40px;z-index:5;gap:8px;align-items:center;background:rgba(32,33,36,.85);color:#fff;padding:6px 6px 6px 16px;border-radius:99px;font-size:.8rem;white-space:nowrap}
+#maps.photo .mbar,#maps.photo .mtools,#maps.photo .place,#maps.photo .labels,#maps.photo .shint,#maps.photo .dreamcap{opacity:0!important;pointer-events:none!important}
+@media (max-width:700px){ #maps.photo .pbar{top:22px;bottom:auto;right:50%;transform:translateX(50%)} #maps.photo .pbar span{display:none} #maps.photo .pframe{inset:8px;border-width:7px} .pstamp{width:52px;height:64px} .pstamp i{font-size:1.5rem} .pcap b{font-size:.86rem} }
 
 .place{position:absolute;right:60px;top:16px;z-index:3;width:390px;max-height:calc(100% - 32px);overflow:auto;background:#fff;border-radius:18px;box-shadow:0 6px 30px rgba(0,0,0,.22);transform:translateX(40px) scale(.98);opacity:0;pointer-events:none;transition:transform .55s var(--ease),opacity .4s}
 .place.on{transform:none;opacity:1;pointer-events:auto}
@@ -381,6 +393,7 @@ footer a:hover{text-decoration:underline}
   .mbar .status{border-bottom:0}
   .mtools{left:10px;bottom:calc(50% + 10px)}
   .mtools .scale{display:none}
+  .mtools .mt{display:none}
   .mbtn{height:34px;padding:0 12px;font-size:.8rem}
   .place{left:0;right:0;top:auto;bottom:0;width:auto;max-height:50%;border-radius:20px 20px 0 0;transform:translateY(60px)}
   .place.on{transform:none}
@@ -481,7 +494,7 @@ footer a:hover{text-decoration:underline}
 .shoot.s2{top:6%;left:38%;width:90px;animation-duration:17s;animation-delay:11s}
 @keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(-22deg)}1.5%{opacity:1}7%{opacity:0;transform:translate(-340px,138px) rotate(-22deg)}100%{opacity:0;transform:translate(-340px,138px) rotate(-22deg)}}
 @media (prefers-reduced-motion:reduce){.shoot{display:none}}
-@media (max-width:1000px){ .peek{width:calc(100% - 90px);max-width:330px;margin-right:90px} .peek .pk small{font-size:.72rem} }
+@media (max-width:1000px){ .peek{width:calc(100% - 114px);max-width:330px;margin-right:114px} .peek .pk small{font-size:.72rem} }
 @media (max-width:700px){ .peek{margin-top:12px} .peek .pv{width:96px;height:56px} .nums{gap:6px;margin:-10px 0 14px} .nums button{padding:5px 10px;font-size:12px} .nums button b{font-size:13px} }
 @media (max-height:760px) and (min-width:701px){ .btns{margin:16px 0 12px} .cap{margin:6px 0 16px} }
 
@@ -579,13 +592,88 @@ footer a:hover{text-decoration:underline}
 .shat.off{opacity:0}
 @media (max-width:700px){ .sleigh{width:200px;height:60px;top:11%} .drift .sman{width:38px;height:54px;bottom:14px} .drift .sman.r{display:none} .garland{height:38px} }
 @media (prefers-reduced-motion:reduce){ .sleigh,.snowfx::before,.snowfx::after{animation:none} .sleigh{display:none!important} }
+/* ---------- the scene panel: time, a season dial and the weather ---------- */
+@media (min-width:1281px){ .todp{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%)} }
+.todp{display:none!important;flex-direction:column;align-items:stretch;gap:12px;background:#fff;border-radius:18px;box-shadow:0 6px 28px rgba(0,0,0,.22);padding:14px 16px;width:318px;color:#202124}
+.tod.open .todp{display:flex!important}
+.tprow{display:grid;grid-template-columns:60px 1fr;align-items:center;gap:8px}
+.tpk{font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5F6368}
+.tpin{display:flex;align-items:center;gap:6px;min-width:0}
+.tpin #todR{width:100%;min-width:0;flex:1}
+#todF:empty{display:none}
+.dialw{display:flex;align-items:center;gap:12px}
+.dial{position:relative;width:118px;height:118px;flex:none;border-radius:50%;background:radial-gradient(circle at 50% 38%,#fff,#EEF2F7 68%,#DDE3EA);box-shadow:inset 0 2px 7px rgba(0,0,0,.14),0 1px 0 #fff;touch-action:none;cursor:grab}
+.dial::before{content:"";position:absolute;inset:26px;border-radius:50%;border:1px dashed #C4CCD6}
+.dial .needle{position:absolute;left:50%;top:50%;width:4px;height:22px;margin-left:-2px;border-radius:2px;background:#1A73E8;transform-origin:50% 0;transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
+.dial .hub{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:#1A73E8;box-shadow:0 0 0 3px #fff,0 1px 4px rgba(0,0,0,.3)}
+.dial button{position:absolute;width:30px;height:30px;margin:-15px;padding:0;border:0;border-radius:50%;background:transparent;font-size:1.05rem;line-height:30px;cursor:pointer;transition:transform .2s,background .2s}
+.dial button:hover{background:rgba(26,115,232,.1)}
+.dial button[aria-checked="true"]{background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.28);transform:scale(1.2)}
+.dialt{margin:0;font-size:.78rem;color:#5F6368;line-height:1.35}
+.dialt b{display:block;color:#202124;font-size:.92rem;margin-bottom:2px}
+.wxr{display:flex;gap:4px;flex-wrap:wrap}
+.wxr button{border:1px solid #DADCE0;background:#fff;color:#3C4043;border-radius:99px;padding:4px 9px;font-size:.76rem;cursor:pointer}
+.wxr button[aria-checked="true"]{background:#E8F0FE;border-color:#1A73E8;color:#1A73E8}
+@media (max-width:1000px){ .todp{width:300px} }
+/* ---------- weather on the Doodle ---------- */
+.wxfx,.fx{display:none}
+.wx-snow .snowfx,.wx-rain .rainfx,.wx-fog .fogfx{display:block}
+.rainfx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.rainfx::before,.rainfx::after{content:"";position:absolute;left:-60px;right:-60px;top:-180px;bottom:-180px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg stroke='%237E9CC8' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M10 5l-3 16M47 30l-3 16M88 12l-3 16M30 70l-3 16M70 58l-3 16M108 80l-3 16M15 100l-3 16M58 98l-3 16M95 45l-3 16'/%3E%3C/g%3E%3C/svg%3E");background-size:120px 120px;animation:rainf .42s linear infinite;opacity:.75}
+.rainfx::after{background-size:180px 180px;animation-duration:.66s;opacity:.45}
+@keyframes rainf{from{transform:translate3d(0,0,0)}to{transform:translate3d(-22.5px,120px,0)}}
+.rainfx::after{animation-name:rainf2}
+@keyframes rainf2{from{transform:translate3d(0,0,0)}to{transform:translate3d(-33.75px,180px,0)}}
+.fogfx{position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(180deg,rgba(236,240,245,.15),rgba(236,240,245,.55) 55%,rgba(236,240,245,.82))}
+.fogfx::before{content:"";position:absolute;inset:0 -30%;background:radial-gradient(40% 30% at 20% 40%,rgba(255,255,255,.75),transparent 70%),radial-gradient(35% 25% at 70% 60%,rgba(255,255,255,.7),transparent 70%),radial-gradient(30% 22% at 45% 85%,rgba(255,255,255,.8),transparent 70%);animation:fogd 26s ease-in-out infinite alternate}
+@keyframes fogd{to{transform:translateX(18%)}}
+.tod-night .fogfx{background:linear-gradient(180deg,rgba(90,100,125,.1),rgba(90,100,125,.4) 55%,rgba(90,100,125,.6))}
+.tod-night .fogfx::before{opacity:.35}
+/* ---------- festivals on the Doodle: the garland changes, and each has its own extras ---------- */
+.fest-xmas .garland,.fest-diwali .garland,.fest-newyear .garland{display:block}
+.garland .flw{position:absolute;width:13px;height:13px;margin:-4px 0 0 -6.5px;border-radius:50%;background:radial-gradient(circle at 45% 40%,#FFE082 0 18%,var(--c) 40%,color-mix(in srgb,var(--c) 70%,#8A3B00) 100%);box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.garland .lf{position:absolute;width:9px;height:16px;margin:0 0 0 -4.5px;border-radius:0 0 50% 50%/0 0 90% 90%;background:#2E7D32}
+.garland .flag{position:absolute;width:16px;height:20px;margin:-1px 0 0 -8px;background:var(--c);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;animation:flap 1.8s ease-in-out infinite alternate}
+@keyframes flap{to{transform:rotate(var(--r,0deg)) skewX(6deg)}}
+.fest-newyear .fwfx,.fest-diwali .fwfx,.fest-newyear .confetti,.fest-diwali .diyas,.fest-diwali .kandil,.fest-holi .holifx,.fest-holi .splash{display:block}
+.fwfx,.holifx,.confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.fwb{position:absolute;width:0;height:0}
+.fwb i{position:absolute;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:var(--c);box-shadow:0 0 7px 1px var(--c);animation:fwp 1.35s cubic-bezier(.12,.75,.3,1) forwards}
+@keyframes fwp{from{transform:translate(0,0);opacity:1}75%{opacity:.9}to{transform:translate(var(--x),var(--y)) scale(.4);opacity:0}}
+.confetti i{position:absolute;top:0;width:8px;height:12px;border-radius:2px;background:var(--c);opacity:.85;animation:cf var(--t) linear var(--d) infinite}
+@keyframes cf{from{transform:translate3d(0,-30px,0) rotate(0)}to{transform:translate3d(var(--x),120vh,0) rotate(800deg)}}
+.diyas{position:absolute;left:0;right:0;bottom:6px;height:64px;pointer-events:none;z-index:0}
+.diyas .row{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:flex-end;padding:0 2.5%}
+.diya{position:relative;width:46px;height:52px}
+.diya svg{position:absolute;left:0;bottom:0;width:46px;height:30px}
+.diya .gl{position:absolute;left:50%;bottom:6px;width:80px;height:80px;margin-left:-40px;border-radius:50%;background:radial-gradient(circle,rgba(255,193,7,.38),rgba(255,193,7,0) 62%)}
+.tod-night .diya .gl{background:radial-gradient(circle,rgba(255,183,77,.75),rgba(255,152,0,0) 64%)}
+.diya .fl{position:absolute;left:50%;bottom:22px;width:10px;height:19px;margin-left:-5px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(ellipse at 50% 72%,#FFFDE7 0 22%,#FFCA28 46%,#FF6F00 82%);transform-origin:50% 100%;animation:flick .16s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scale(.9,1.1) rotate(4deg)}}
+.kandil{position:absolute;top:40px;width:40px;height:116px;pointer-events:none;z-index:1;transform-origin:50% 0;animation:swing 3.2s ease-in-out infinite alternate}
+.kandil svg{display:block;width:100%;height:100%}
+.kandil.l{left:1.5%}.kandil.r{right:1.5%;animation-delay:-1.6s}
+@media (min-width:701px){ .kandil{top:66px} }
+@keyframes swing{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.tod-night .kandil svg{filter:drop-shadow(0 0 12px rgba(255,150,0,.85))}
+.puff{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border-radius:50%;background:radial-gradient(circle,var(--c) 0 28%,color-mix(in srgb,var(--c) 50%,transparent) 48%,transparent 70%);opacity:0;animation:puff 2.6s ease-out forwards}
+@keyframes puff{0%{transform:scale(.12);opacity:.95}55%{opacity:.6}100%{transform:scale(1.5);opacity:0}}
+.splash{position:absolute;inset:0;pointer-events:none;z-index:0}
+.splash svg{position:absolute;width:clamp(110px,16vw,210px);opacity:.5}
+.tod-night .splash svg{opacity:.32}
+@media (max-width:700px){ .kandil{width:30px;height:88px;top:52px} .diya{transform:scale(.8);transform-origin:50% 100%} }
+@media (prefers-reduced-motion:reduce){ .confetti,.fwfx,.holifx,.rainfx::before,.rainfx::after{animation:none!important;display:none!important} }
 </style>
 </head>
 <body>
 <div class="tod" id="tod" role="group" aria-label="Time of day">
   <button class="sndb" type="button" id="sndBtn" aria-pressed="false" title="Sound is off: tap to turn it on"><span aria-hidden="true">🔇</span><span class="vh">Sound</span></button>
-  <button class="todb" type="button" id="todBtn" aria-expanded="false" aria-controls="todP" title="Time of day: follows your clock"><span id="todE" aria-hidden="true">☀️</span><span class="todt" id="todT">12:00 pm</span></button>
-  <div class="todp" id="todP"><span class="todl" aria-hidden="true">🌙</span><input type="range" id="todR" min="0" max="23.95" step="0.05" aria-label="Drag to change the time of day"><span class="todl" aria-hidden="true">🌙</span><button type="button" id="todNow" hidden>Now</button></div>
+  <button class="todb" type="button" id="todBtn" aria-expanded="false" aria-controls="todP" title="Time, season and weather"><span id="todE" aria-hidden="true">☀️</span><span class="todt" id="todT">12:00 pm</span><span id="todF" aria-hidden="true"></span></button>
+  <div class="todp" id="todP">
+    <div class="tprow"><span class="tpk">Time</span><div class="tpin"><span class="todl" aria-hidden="true">🌙</span><input type="range" id="todR" min="0" max="23.95" step="0.05" aria-label="Drag to change the time of day"><span class="todl" aria-hidden="true">🌙</span><button type="button" id="todNow" hidden>Now</button></div></div>
+    <div class="tprow"><span class="tpk">Season</span><div class="dialw"><div class="dial" id="dial" role="radiogroup" aria-label="Season: turn the dial"><i class="needle" id="needle"></i><span class="hub"></span></div><p class="dialt" id="dialT"></p></div></div>
+    <div class="tprow"><span class="tpk">Weather</span><div class="wxr" id="wxr" role="radiogroup" aria-label="Weather"></div></div>
+  </div>
 </div>
 <div class="note">An independent concept by Aditya Jain · not affiliated with Google · scroll: a Doodle, a drive, a game, a history</div>
 
@@ -600,8 +688,17 @@ footer a:hover{text-decoration:underline}
 <section id="doodle" aria-label="Today's Doodle">
   <div class="blobs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="hstars" aria-hidden="true"><i class="shoot"></i><i class="shoot s2"></i></div>
-  <div class="xm garland" id="garland" aria-hidden="true"></div>
-  <div class="xm snowfx" aria-hidden="true"></div>
+  <div class="fx garland" id="garland" aria-hidden="true"></div>
+  <div class="wxfx snowfx" aria-hidden="true"></div>
+  <div class="wxfx rainfx" aria-hidden="true"></div>
+  <div class="wxfx fogfx" aria-hidden="true"></div>
+  <div class="fx fwfx" id="fwfx" aria-hidden="true"></div>
+  <div class="fx confetti" id="confetti" aria-hidden="true"></div>
+  <div class="fx holifx" id="holifx" aria-hidden="true"></div>
+  <div class="fx splash" aria-hidden="true"><svg style="left:-40px;top:22%" viewBox="0 0 200 200"><path d="M100 20c22 0 18 30 40 34s44-8 44 18-26 22-22 44 30 40 4 56-34-16-58-8-40 34-60 14 8-38-6-58-44-20-34-44 34-4 50-22-8-34 42-34z" fill="#F06292"/><circle cx="170" cy="30" r="9" fill="#F06292"/><circle cx="20" cy="170" r="7" fill="#F06292"/></svg><svg style="right:-30px;top:12%" viewBox="0 0 200 200"><path d="M96 26c26-6 24 26 46 26s40-6 38 22-30 20-24 44 26 38 0 52-30-18-56-12-38 30-58 10 10-36-6-56-42-18-30-42 36-2 50-20-6-30 40-24z" fill="#FFCA28"/><circle cx="30" cy="40" r="8" fill="#FFCA28"/></svg><svg style="left:6%;bottom:-50px" viewBox="0 0 200 200"><path d="M100 24c24 2 20 28 42 34s40-4 40 22-28 18-22 42 28 38 2 54-32-16-58-10-38 32-58 12 8-36-8-56-42-20-32-44 34-4 50-22-10-34 44-32z" fill="#66BB6A"/></svg><svg style="right:8%;bottom:-40px" viewBox="0 0 200 200"><path d="M100 22c22 4 20 30 42 34s42-6 42 20-28 20-24 44 28 38 0 54-32-16-58-10-40 32-58 12 10-36-6-56-44-20-32-44 34-4 50-22-8-34 44-32z" fill="#42A5F5"/><circle cx="180" cy="160" r="8" fill="#42A5F5"/></svg><svg style="left:44%;top:-60px" viewBox="0 0 200 200"><path d="M100 22c22 4 20 30 42 34s42-6 42 20-28 20-24 44 28 38 0 54-32-16-58-10-40 32-58 12 10-36-6-56-44-20-32-44 34-4 50-22-8-34 44-32z" fill="#AB47BC"/></svg></div>
+  <div class="fx diyas" id="diyas" aria-hidden="true"></div>
+  <div class="fx kandil l" aria-hidden="true"><svg viewBox="0 0 40 116"><path d="M20 0V34" stroke="#8D6E63" stroke-width="1.5"/><path d="M6 44L20 34L34 44V72L20 82L6 72Z" fill="#E65100"/><path d="M6 44L20 52L34 44M20 52V82M6 58L20 66L34 58" stroke="#FFD54F" stroke-width="1.4" fill="none"/><path d="M12 82V108M20 82V114M28 82V108" stroke="#FFB300" stroke-width="2"/></svg></div>
+  <div class="fx kandil r" aria-hidden="true"><svg viewBox="0 0 40 116"><path d="M20 0V34" stroke="#8D6E63" stroke-width="1.5"/><path d="M6 44L20 34L34 44V72L20 82L6 72Z" fill="#C2185B"/><path d="M6 44L20 52L34 44M20 52V82M6 58L20 66L34 58" stroke="#FFD54F" stroke-width="1.4" fill="none"/><path d="M12 82V108M20 82V114M28 82V108" stroke="#FFB300" stroke-width="2"/></svg></div>
   <div class="xm sleigh" aria-hidden="true"><svg viewBox="0 0 300 90" width="300" height="90">
     <g fill="#FFD54F" opacity=".9"><circle cx="8" cy="58" r="2"/><circle cx="22" cy="52" r="1.5"/><circle cx="34" cy="60" r="2.2"/><circle cx="48" cy="54" r="1.4"/></g>
     <path d="M60 56 L150 40" stroke="#C9A227" stroke-width="1.6"/><path d="M60 62 L215 44" stroke="#C9A227" stroke-width="1.6"/>
@@ -673,6 +770,10 @@ footer a:hover{text-decoration:underline}
   <div class="mtools">
     <button class="mbtn" type="button" id="autoBtn">▶ Auto-drive</button>
     <button class="mbtn" type="button" id="ovBtn">⤢ Overview</button>
+    <button class="mbtn" type="button" id="honkBtn" title="Honk (or tap the car)" aria-label="Honk">📣<span class="mt"> Honk</span></button>
+    <button class="mbtn" type="button" id="photoBtn" title="Hide the panels and make a postcard" aria-label="Postcard">📷<span class="mt"> Postcard</span></button>
+    <button class="mbtn lightb" type="button" id="lightBtn" title="Your light stays for this visit only">🏮 Leave a light</button>
+    <span class="nyc" id="nyc" hidden></span>
     <span class="scale"><i></i>Not to scale: the route is his career</span>
   </div>
   <article class="place" id="place" aria-live="polite"></article>
@@ -683,6 +784,8 @@ footer a:hover{text-decoration:underline}
     <p class="big">Google, Gurugram<small>Coming soon · People Operations · Program Management</small></p>
     <button type="button" id="dreamSkip">Skip ›</button>
   </div>
+  <div class="pframe" id="pframe" aria-hidden="true"><div class="pcap"><b id="pcT">Greetings from Aditya Maps</b><span id="pcS"></span></div><span class="pstamp"><i id="pcE">📍</i><small>ADITYA MAPS</small></span></div>
+  <div class="pbar" id="pbar"><span>Drag to frame it. The season dial works too.</span><button class="mbtn on" type="button" id="pSave">⬇ Save postcard</button><button class="mbtn" type="button" id="pClose">✕ Close</button></div>
   <div class="signal" aria-hidden="true"><div>📶 <span><b>Signal lost.</b> You drove out of coverage.</span></div></div>
   <div class="shint" id="shint" aria-hidden="true"><i></i><span>Scroll to drive</span></div>
 </section>
@@ -946,19 +1049,58 @@ const TOD = (() => {
 TOD.apply();
 
 
-/* ---------- festivals: the page dresses up for the season (real date, not the slider) ---------- */
-const FEST = (() => {
-  const q = new URLSearchParams(location.search).get('fest');
-  if(q === 'none') return '';
-  if(q === 'xmas') return 'xmas';
-  const d = new Date(), m = d.getMonth(), day = d.getDate();
-  return (m === 11) || (m === 0 && day <= 6) ? 'xmas' : '';
+/* ---------- seasons: the page dresses up by the real date, or by the dial in the time panel ---------- */
+const FESTS = [['auto', '✨', 'Auto', 'Follows the date'], ['xmas', '🎄', 'Christmas', 'Snow, fairy lights, a sleigh, snowmen'], ['newyear', '🎆', 'New Year', 'A countdown, confetti, fireworks'],
+  ['diwali', '🪔', 'Diwali', 'Diyas, lanterns, rangoli, fireworks'], ['holi', '🎨', 'Holi', 'Colour everywhere: tap the sky'], ['none', '🏙️', 'Plain', 'Just the city']];
+const FDAY = {diwali: {2026: [10, 8], 2027: [9, 29], 2028: [9, 17]}, holi: {2026: [2, 4], 2027: [2, 22], 2028: [2, 11]}};
+const festDay = (f, y) => { const d = FDAY[f][y]; return d ? new Date(y, d[0], d[1]) : null; };
+function festAuto(){
+  const d = new Date(), m = d.getMonth(), day = d.getDate(), y = d.getFullYear(), today = new Date(y, m, day);
+  if((m === 11 && day === 31) || (m === 0 && day === 1)) return 'newyear';
+  if(m === 11 || (m === 0 && day <= 6)) return 'xmas';
+  for(const [f, a, b] of [['diwali', -4, 2], ['holi', -3, 1]]){ const fd = festDay(f, y); if(fd){ const k = Math.round((today - fd)/864e5); if(k >= a && k <= b) return f; } }
+  return '';
+}
+let FEST = '', festPick = 'auto', WX = 'auto';
+const festSubs = [], onFest = fn => { festSubs.push(fn); fn(FEST); };
+const wxEff = () => WX !== 'auto' ? WX : FEST === 'xmas' ? 'snow' : 'auto';
+function applyWx(){ const w = wxEff(), root = document.documentElement; ['snow', 'rain', 'fog'].forEach(k => root.classList.toggle('wx-' + k, w === k)); }
+function setFest(p){
+  festPick = p; const f = p === 'auto' ? festAuto() : p === 'none' ? '' : p, root = document.documentElement;
+  ['xmas', 'newyear', 'diwali', 'holi'].forEach(k => root.classList.toggle('fest-' + k, f === k));
+  const ch = f !== FEST; FEST = f; applyWx(); if(ch) festSubs.forEach(fn => fn(f));
+}
+{ const q = new URLSearchParams(location.search).get('fest'); setFest(FESTS.some(x => x[0] === q) ? q : 'auto'); }
+// the dial and the weather buttons
+(() => {
+  const dial = $('#dial'), nd = $('#needle'), wxr = $('#wxr'), ang = k => -90 + k*60;
+  FESTS.forEach(([id, em, name], k) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.dataset.f = id; b.title = name; b.setAttribute('aria-label', name); b.textContent = em;
+    const a = ang(k)*Math.PI/180; b.style.left = (59 + Math.cos(a)*40).toFixed(1) + 'px'; b.style.top = (59 + Math.sin(a)*40).toFixed(1) + 'px'; dial.appendChild(b); });
+  [['auto', 'Auto'], ['clear', '☀️ Clear'], ['rain', '🌧️ Rain'], ['snow', '❄️ Snow'], ['fog', '🌫️ Fog']].forEach(([id, l]) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.dataset.w = id; b.textContent = l; wxr.appendChild(b); });
+  function show(){
+    const k = FESTS.findIndex(x => x[0] === festPick), it = FESTS[k], eff = FESTS.find(x => x[0] === (FEST || 'none'));
+    nd.style.transform = `rotate(${ang(k) - 90}deg)`;
+    dial.querySelectorAll('button').forEach(b => { const on = b.dataset.f === festPick; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
+    $('#dialT').innerHTML = festPick === 'auto' ? `<b>✨ Auto</b>Follows the date: ${FEST ? eff[2] + ' right now' : 'no festival today'}. Turn the dial to visit another season.` : `<b>${it[1]} ${it[2]}</b>${it[3]}`;
+    wxr.querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', b.dataset.w === WX));
+    $('#todF').textContent = FEST ? eff[1] : '';
+  }
+  const pick = id => { setFest(id); show(); };
+  dial.addEventListener('click', e => { const b = e.target.closest('button'); if(b) pick(b.dataset.f); });
+  dial.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0; if(!d) return; e.preventDefault();
+    const k = (FESTS.findIndex(x => x[0] === festPick) + d + 6) % 6; pick(FESTS[k][0]); dial.querySelector(`[data-f="${FESTS[k][0]}"]`).focus(); });
+  let drag = false;   // or turn it like a knob
+  const turn = e => { const r = dial.getBoundingClientRect(), a = Math.atan2(e.clientY - r.top - r.height/2, e.clientX - r.left - r.width/2)*180/Math.PI, k = ((Math.round((a + 90)/60) % 6) + 6) % 6; if(FESTS[k][0] !== festPick) pick(FESTS[k][0]); };
+  dial.addEventListener('pointerdown', e => { if(e.target.closest('button')) return; drag = true; dial.setPointerCapture(e.pointerId); turn(e); });
+  dial.addEventListener('pointermove', e => { if(drag) turn(e); });
+  dial.addEventListener('pointerup', () => { drag = false; }); dial.addEventListener('pointercancel', () => { drag = false; });
+  wxr.addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; WX = b.dataset.w; applyWx(); show(); });
+  show();
 })();
-if(FEST) document.documentElement.classList.add('fest-' + FEST);
 
 /* ---------- sound: made in the browser, off until the visitor turns it on ---------- */
 const SND = (() => {
-  let ac = null, on = false, master = null, noise = null, wind = null, eng = null, timer = 0, nextBird = 0, nextBug = 0, nextBell = 0, played = false;
+  let ac = null, on = false, master = null, noise = null, wind = null, rainG = null, eng = null, timer = 0, nextBird = 0, nextBug = 0, nextBell = 0, nextPop = 0, nextDhol = 0, played = false, mapRain = 0;
   const btn = $('#sndBtn');
   function init(){
     const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return false;
@@ -966,6 +1108,8 @@ const SND = (() => {
     const len = ac.sampleRate*2; noise = ac.createBuffer(1, len, ac.sampleRate); const d = noise.getChannelData(0); for(let i = 0; i < len; i++) d[i] = Math.random()*2 - 1;
     const n = ac.createBufferSource(); n.buffer = noise; n.loop = true; const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 450; bp.Q.value = .5;
     wind = ac.createGain(); wind.gain.value = 0; n.connect(bp).connect(wind).connect(master); n.start();
+    const n2 = ac.createBufferSource(); n2.buffer = noise; n2.loop = true; n2.playbackRate.value = .9; const hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1400;
+    rainG = ac.createGain(); rainG.gain.value = 0; n2.connect(hp).connect(rainG).connect(master); n2.start();
     const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = 46; const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 240;
     const g = ac.createGain(); g.gain.value = 0; o.connect(lp).connect(g).connect(master); o.start(); eng = {o, lp, g};
     return true;
@@ -985,23 +1129,36 @@ const SND = (() => {
     if(!ok()) return; const E = 1318.5, G = 1568, C = 1046.5, D = 1174.7, b = .2, t0 = ac.currentTime + .1;
     [[E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1.5],[D,.5],[E,4]].reduce((t, [f, l]) => { tone(f, t, .6, 'triangle', .045); tone(f*2, t, .25, 'sine', .012); return t + l*b; }, t0);
   }
+  function pops(t, n = 6, v = .07){ for(let i = 0; i < n; i++) hiss(t + Math.random()*.6, .03 + Math.random()*.03, 1800 + Math.random()*3000, v*(.4 + Math.random()*.6)); }
+  function dhol(t){ [[0, 1], [.24, .6], [.48, 1], [.6, .5], [.72, .8]].forEach(([d, v]) => { tone(95, t + d, .28, 'sine', .14*v, 55); hiss(t + d, .05, 900, .03*v); }); }
   function tick(){
-    if(!ok()) return; const t = ac.currentTime, night = TOD.night(), now = performance.now();
-    wind.gain.setTargetAtTime(FEST === 'xmas' ? .028 : night ? .012 : .018, t, 1.5);
-    if(!night && now > nextBird){ nextBird = now + 2500 + Math.random()*5000; const f = 2600 + Math.random()*1300, n = 2 + (Math.random()*3 | 0); for(let i = 0; i < n; i++) tone(f, t + i*.12, .09, 'sine', .022, f*1.3); }
-    if(night && FEST !== 'xmas' && now > nextBug){ nextBug = now + 700 + Math.random()*900; const f = 4300 + Math.random()*400; for(let i = 0; i < 3; i++) tone(f, t + i*.06, .045, 'sine', .008); }
+    if(!ok()) return; const t = ac.currentTime, night = TOD.night(), now = performance.now(), w = wxEff(), r = Math.max(mapRain, w === 'rain' ? 1 : 0);
+    wind.gain.setTargetAtTime(w === 'snow' ? .028 : w === 'fog' ? .022 : night ? .012 : .018, t, 1.5);
+    rainG.gain.setTargetAtTime(.05*r, t, .8);
+    if((FEST === 'diwali' || FEST === 'newyear') && night && now > nextPop){ nextPop = now + 2500 + Math.random()*5000; pops(t, 4 + (Math.random()*6 | 0), .05); }
+    if(FEST === 'holi' && now > nextDhol){ nextDhol = now + 12000 + Math.random()*10000; dhol(t); }
+    if(!night && r < .5 && now > nextBird){ nextBird = now + 2500 + Math.random()*5000; const f = 2600 + Math.random()*1300, n = 2 + (Math.random()*3 | 0); for(let i = 0; i < n; i++) tone(f, t + i*.12, .09, 'sine', .022, f*1.3); }
+    if(night && w !== 'snow' && r < .5 && now > nextBug){ nextBug = now + 700 + Math.random()*900; const f = 4300 + Math.random()*400; for(let i = 0; i < 3; i++) tone(f, t + i*.06, .045, 'sine', .008); }
     if(FEST === 'xmas' && now > nextBell){ nextBell = now + 22000 + Math.random()*20000; bells(.02); }
   }
   function set(v){
     on = v; btn.setAttribute('aria-pressed', on); btn.title = on ? 'Sound is on: tap to mute' : 'Sound is off: tap to turn it on'; btn.firstElementChild.textContent = on ? '🔊' : '🔇';
     if(on){ if(!ac && !init()){ on = false; return; } ac.resume(); master.gain.setTargetAtTime(.8, ac.currentTime, .2); clearInterval(timer); timer = setInterval(tick, 250);
-      nextBird = nextBug = performance.now() + 800; nextBell = performance.now() + 15000; if(FEST === 'xmas' && !played){ played = true; setTimeout(musicBox, 300); } }
+      nextBird = nextBug = performance.now() + 800; nextBell = nextDhol = performance.now() + 15000; if(FEST === 'xmas' && !played){ played = true; setTimeout(musicBox, 300); } }
     else if(ac){ master.gain.setTargetAtTime(0, ac.currentTime, .08); clearInterval(timer); setTimeout(() => { if(!on) ac.suspend(); }, 400); }
   }
   btn.addEventListener('click', e => { e.stopPropagation(); set(!on); });
   document.addEventListener('visibilitychange', () => { if(!ac) return; if(document.hidden) ac.suspend(); else if(on) ac.resume(); });
   const notes = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];
   return {
+    rain(v){ mapRain = v; },
+    horn(){ if(!ok()) return; const t = ac.currentTime; [0, .24].forEach(d => { tone(392, t + d, .17, 'square', .03); tone(494, t + d, .17, 'square', .024); }); },
+    chime(){ if(!ok()) return; const t = ac.currentTime; tone(1568, t, .9, 'sine', .04); tone(2093, t + .09, 1.1, 'sine', .03); tone(2637, t + .2, 1.2, 'sine', .018); },
+    pop(){ if(!ok()) return; pops(ac.currentTime, 3, .05); },
+    splash(){ if(!ok()) return; const t = ac.currentTime; hiss(t, .5, 700, .08); tone(220, t, .3, 'sine', .04, 110); },
+    fest(f){ if(!ok()) return; const t = ac.currentTime;
+      if(f === 'xmas') musicBox(); else if(f === 'holi') dhol(t + .05); else if(f === 'diwali') pops(t, 10, .07);
+      else if(f === 'newyear'){ tone(500, t, .9, 'sine', .025, 1900); hiss(t + .9, .6, 160, .16, 'lowpass'); pops(t + 1, 9, .06); } },
     pluck(i){ if(!ok()) return; const t = ac.currentTime, f = notes[i % 6]; tone(f, t, .45, 'triangle', .05); tone(f*2, t, .2, 'sine', .012); },
     chord(i){ if(!ok()) return; const t = ac.currentTime, f = notes[i % 6]; [1, 1.25, 1.5, 2].forEach((m, k) => tone(f*m, t + k*.05, .7, 'triangle', .035)); },
     jump(){ if(!ok()) return; tone(480, ac.currentTime, .12, 'square', .018, 760); },
@@ -1411,6 +1568,23 @@ const MapUI = (() => {
   $('#dreamSkip').addEventListener('click', endDream);
   $('#ovBtn').addEventListener('click', () => { if(!api) return; const on = !$('#ovBtn').classList.contains('on'); $('#ovBtn').classList.toggle('on', on); setTour(false); api.overview(on); if(on){ clearTimeout(dreamT); $('#maps').classList.remove('dream', 'dreamtext'); place.classList.remove('on'); api.card(false); status('Overview: the whole route', false); } else if(cur >= 0) arrive(cur); });
   $('#tg').addEventListener('click', () => { const o = $('#mbar').classList.toggle('open'); $('#tg').setAttribute('aria-expanded', o); });
+  // honk, postcards, a light for the last stop, and a New Year countdown
+  $('#honkBtn').addEventListener('click', () => { if(api) api.honk(); });
+  window.addEventListener('keydown', e => { if((e.key === 'h' || e.key === 'H') && document.body.classList.contains('inmap') && !e.target.closest('input, textarea') && api) api.honk(); });
+  const lightB = $('#lightBtn');
+  lightB.addEventListener('click', () => { if(!api) return; const n = api.light(); lightB.textContent = `🏮 Leave another (${n} lit)`; });
+  function photoCap(){
+    const s = STOPS[Math.max(0, cur)], fe = FEST && FESTS.find(x => x[0] === FEST), d = new Date();
+    $('#pcT').textContent = s.team ? 'Someday: Google, Gurugram' : 'Greetings from ' + s.name;
+    $('#pcS').textContent = 'Aditya Maps · ' + d.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}) + (fe ? ' · ' + fe[2] : '');
+    $('#pcE').textContent = fe ? fe[1] : s.em;
+  }
+  onFest(() => { if($('#maps').classList.contains('photo')) photoCap(); });
+  $('#photoBtn').addEventListener('click', () => { if(!api) return; setTour(false); photoCap(); $('#maps').classList.add('photo'); });
+  $('#pClose').addEventListener('click', () => $('#maps').classList.remove('photo'));
+  $('#pSave').addEventListener('click', () => { if(api) api.postcard($('#pcT').textContent, $('#pcS').textContent, $('#pcE').textContent); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') $('#maps').classList.remove('photo'); });
+  setInterval(() => { const on = FEST === 'newyear', el = $('#nyc'); el.hidden = !on; if(on) el.textContent = '🎆 ' + festNote('newyear'); }, 1000);
   steps();
 
   // load three.js; if it can't load (old browser, no WebGL), the list and cards still work
@@ -1487,7 +1661,7 @@ function buildMap(THREE, cb, X = {}){
     pmrem = new THREE.PMREMGenerator(renderer); envScene = new THREE.Scene(); envSky = patchSky(new X.Sky()); envSky.scale.setScalar(900); envScene.add(envSky);
     if('environmentIntensity' in scene) scene.environmentIntensity = .45;
   }
-  const uNight = {value: 0}, XMAS = FEST === 'xmas', uSnow = {value: XMAS ? 1 : 0};
+  const uNight = {value: 0}, uSnow = {value: 0};
   let hourT = TOD.get(), hourS = hourT, rain = 0, nightNow = 0, goldNow = 0, elNow = 30;
   const SUNP = new V3(1, .5, 0), MOONP = new V3(-.35, .82, .45).normalize(), LDIR = new V3();
   const C = s => new THREE.Color(s);
@@ -1859,7 +2033,7 @@ function buildMap(THREE, cb, X = {}){
     g.userData = {a: fi*2.1, sp: .22 + fi*.05, rad: 38 + fi*14, h: 16 + fi*6, birds, pos: new V3(0, 40, 0), prev: new V3()}; scene.add(g); return g; });
 
   /* --- people out for a walk, some with their dogs --- */
-  const NW = MOB ? 44 : 96, walkers = [];
+  const NW = MOB ? 44 : 96, walkers = []; let honkT = -99;
   for(let k = 0; k < NW; k++){
     const near = k % 5 < 3, u0 = near ? stopU[k % stopU.length] + (Math.random() - .5)*.06 : Math.random();
     walkers.push({u: (u0 + 1) % 1, side: (Math.random() < .5 ? -1 : 1)*(6 + Math.random()*1.3), sp: (.9 + Math.random()*.7)/LEN*(Math.random() < .5 ? -1 : 1), ph: Math.random()*6.28, dog: k % 4 === 1, x: 0, z: 0, hx: 1, hz: 0});
@@ -1890,7 +2064,8 @@ function buildMap(THREE, cb, X = {}){
       const f = w.u*N, i0 = Math.min(N - 1, Math.floor(f)), fr = f - i0, a = SP[i0], b = SP[i0 + 1], t = TAN[i0];
       const x = a.x + (b.x - a.x)*fr - t.z*w.side, z = a.z + (b.z - a.z)*fr + t.x*w.side, dir = w.sp > 0 ? 1 : -1, hx = t.x*dir, hz = t.z*dir, ang = Math.atan2(-hz, hx);
       const st = Math.sin(tNow*6.5 + w.ph);
-      dum.position.set(x, Math.abs(st)*.1, z); dum.rotation.set(0, ang, st*.06); dum.scale.setScalar(.72); dum.updateMatrix();
+      w.x = x; w.z = z; const hk = tNow - honkT < 2.4 && (x - car.position.x)**2 + (z - car.position.z)**2 < 900 ? Math.abs(Math.sin((tNow - honkT)*8 + w.ph))*.55 : 0;
+      dum.position.set(x, Math.abs(st)*.1 + hk, z); dum.rotation.set(0, ang, st*.06); dum.scale.setScalar(.72); dum.updateMatrix();
       people.setMatrixAt(i, dum.matrix); heads.setMatrixAt(i, dum.matrix);
       if(w.dog){
         const dx = x + hx*1.9, dz = z + hz*1.9, ds = Math.sin(tNow*12 + w.ph);
@@ -2025,11 +2200,16 @@ function buildMap(THREE, cb, X = {}){
   sparks.frustumCulled = false; scene.add(sparks);
   const FWC = ['#4285F4', '#EA4335', '#FBBC05', '#34A853', '#FFFFFF', '#FFD27A'].map(c => new THREE.Color(c));
   let fNext = 0, fI = 0;
-  function burst(){ const L = LM[LM.length - 1], sh = MOB ? 0 : -22, cx = L.pos.x + rH.x*sh + (Math.random() - .5)*56, cy = 22 + Math.random()*16, cz = L.pos.z + rH.z*sh + (Math.random() - .5)*56, c = FWC[Math.floor(Math.random()*FWC.length)], sp = 11 + Math.random()*5;
+  let fAmb = 0; const fwdA = new V3();
+  function burst(px, py, pz){ const L = LM[LM.length - 1], sh = MOB ? 0 : -22, amb = px !== undefined, cx = amb ? px : L.pos.x + rH.x*sh + (Math.random() - .5)*56, cy = amb ? py : 22 + Math.random()*16, cz = amb ? pz : L.pos.z + rH.z*sh + (Math.random() - .5)*56, c = FWC[Math.floor(Math.random()*FWC.length)], sp = 11 + Math.random()*5;
     for(let k = 0; k < (MOB ? 70 : 110); k++){ const i = fI; fI = (fI + 1) % NF; const u1 = Math.random()*2 - 1, th = Math.random()*6.283, r = Math.sqrt(1 - u1*u1), s = sp*(.85 + Math.random()*.3);
-      fP.set([cx, cy, cz], i*3); fV.set([Math.cos(th)*r*s, u1*s, Math.sin(th)*r*s], i*3); fB.set([c.r, c.g, c.b], i*3); fL[i] = 1; } SND.boom(.5); }
+      fP.set([cx, cy, cz], i*3); fV.set([Math.cos(th)*r*s, u1*s, Math.sin(th)*r*s], i*3); fB.set([c.r, c.g, c.b], i*3); fL[i] = 1; } SND.boom(amb ? .22 : .5); }
   function fireworks(dt){
-    if(cur === LM.length - 1 && mode === 'stop' && dream > .6 && !wrap.classList.contains('dreamtext') && tNow > fNext){ fNext = tNow + .45 + Math.random()*.7; burst(); }
+    if(cur === LM.length - 1 && mode === 'stop' && dream > .6 && !wrap.classList.contains('dreamtext') && tNow > fNext){ fNext = tNow + (FEST === 'newyear' ? .18 : .45) + Math.random()*.7; burst(); }
+    // Diwali and New Year: fireworks over the city after dark, wherever you are
+    if((FEST === 'diwali' || FEST === 'newyear') && nightNow > .4 && mode !== 'intro' && vis && tNow > fAmb){ fAmb = tNow + (FEST === 'newyear' ? .5 : 1.1) + Math.random()*.9;
+      camera.getWorldDirection(fwdA); fwdA.y = 0; fwdA.normalize(); const d = 45 + Math.random()*55, sx = (Math.random() - .5)*90;
+      burst(camLook.x + fwdA.x*d - fwdA.z*sx, 20 + Math.random()*22, camLook.z + fwdA.z*d + fwdA.x*sx); }
     for(let i = 0; i < NF; i++){ if(fL[i] <= 0) continue; fL[i] -= dt*.55; const j = i*3;
       fV[j + 1] -= 8*dt; const dr = 1 - 1.3*dt; fV[j] *= dr; fV[j + 1] *= dr; fV[j + 2] *= dr;
       fP[j] += fV[j]*dt; fP[j + 1] += fV[j + 1]*dt; fP[j + 2] += fV[j + 2]*dt;
@@ -2046,15 +2226,20 @@ function buildMap(THREE, cb, X = {}){
   const NLf = MOB ? 18 : 34, leaves = new THREE.InstancedMesh(new THREE.PlaneGeometry(.55, .36), new THREE.MeshStandardMaterial({color: '#fff', side: THREE.DoubleSide, roughness: .8}), NLf);
   const LV = []; for(let i = 0; i < NLf; i++){ LV.push({x: (Math.random() - .5)*90, y: Math.random()*24, z: (Math.random() - .5)*90, ph: Math.random()*6.28, sp: .6 + Math.random()*.8}); leaves.setColorAt(i, col.set(['#7CB342', '#F9A825', '#EF6C00', '#9CCC65'][i % 4])); }
   scene.add(leaves);
+  let snowAmt = 0, fogAmt = 0, snowSys = null;
   function weather(dt){
-    const rc = (tNow + 40) % 150, want = !XMAS && rc > 110 && rc < 140 ? 1 : 0;
-    rain += (want - rain)*(1 - Math.exp(-dt*.6));
+    const W = wxEff(), rc = (tNow + 40) % 150, want = W === 'rain' ? 1 : W === 'auto' && rc > 110 && rc < 140 ? 1 : 0;
+    rain += (want - rain)*(1 - Math.exp(-dt*.6)); if(vis) SND.rain(rain);
+    snowAmt += ((W === 'snow' ? 1 : 0) - snowAmt)*(1 - Math.exp(-dt*.9)); fogAmt += ((W === 'fog' ? 1 : 0) - fogAmt)*(1 - Math.exp(-dt*.9));
+    if(snowAmt < .002) snowAmt = 0; uSnow.value = snowAmt;
+    if(snowAmt > 0 && !snowSys) snowSys = buildSnow();
+    if(snowSys) snowSys(dt);
     rainL.visible = rain > .02; rainL.material.opacity = .55*rain;
     if(rainL.visible){ const cp = camera.position;
       for(let i = 0; i < NRn; i++){ const j = i*3; rX[j + 1] -= 42*dt; rX[j] -= 6*dt; if(rX[j + 1] < 0){ rX[j + 1] += 55; rX[j] = (Math.random() - .5)*90; } if(rX[j] < -45) rX[j] += 90;
         const x = cp.x + rX[j], y = Math.max(0, cp.y - 20) + rX[j + 1], z = cp.z + rX[j + 2], k = i*6; rP[k] = x; rP[k + 1] = y; rP[k + 2] = z; rP[k + 3] = x + .16; rP[k + 4] = y + 1.15; rP[k + 5] = z; }
       rG.attributes.position.needsUpdate = true; }
-    const showLeaves = !XMAS && rain < .3 && nightNow < .6 && mode !== 'overview' && mode !== 'intro';
+    const showLeaves = snowAmt < .1 && W !== 'clear' && rain < .3 && nightNow < .6 && mode !== 'overview' && mode !== 'intro';
     leaves.visible = showLeaves;
     if(showLeaves){ LV.forEach((l, i) => { l.y -= l.sp*dt; l.x += Math.sin(tNow*.8 + l.ph)*dt*1.4 + dt*1.2; if(l.y < 0){ l.y = 18 + Math.random()*8; l.x = (Math.random() - .5)*90; l.z = (Math.random() - .5)*90; }
       dmy.position.set(camLook.x + l.x, l.y + .2, camLook.z + l.z); dmy.rotation.set(tNow*l.sp + l.ph, tNow*.7 + l.ph, Math.sin(tNow + l.ph)); dmy.scale.setScalar(1); dmy.updateMatrix(); leaves.setMatrixAt(i, dmy.matrix); });
@@ -2062,14 +2247,203 @@ function buildMap(THREE, cb, X = {}){
   }
 
   /* --- Christmas: snow, fairy lights on every stop, trees, snowmen and a sleigh overhead --- */
-  let xmas = () => {};
-  if(XMAS){
-    ground.material.color.set('#F2F6FA');
-    [lake, lake2].forEach(l => { l.material.color.set('#CFE3F3'); l.material.roughness = .2; l.material.metalness = .1; });
-    // snow on the trees
+  const fogMist = new THREE.Color('#DDE3EA');
+  // where each stop's building sits (its main block), so every season can dress it
+  let SB = null;
+  const unscaled = L => new THREE.Matrix4().compose(L.g.position, L.g.quaternion, new V3(1, 1, 1));
+  function stopBoxes(){
+    if(SB) return SB; const inv = new THREE.Matrix4(), bb = new THREE.Box3();
+    SB = LM.map(L => { L.g.updateMatrixWorld(true); inv.copy(L.g.matrixWorld).invert(); const core = new THREE.Box3();
+      L.g.traverse(o => { if(!o.isMesh || !o.geometry || o.material.transparent) return; o.geometry.computeBoundingBox(); bb.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld).applyMatrix4(inv);
+        if(bb.max.y - bb.min.y > 1.5 && bb.max.y > 2.5 && bb.max.y < 40) core.union(bb); });
+      return core.isEmpty() ? null : {W: unscaled(L), c: core}; });
+    return SB;
+  }
+  // strings of bulbs that twinkle in two sets, with a soft halo after dark
+  const bulbTex = tex((x, w) => { const g = x.createRadialGradient(w/2, w/2, 0, w/2, w/2, w/2); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.3, 'rgba(255,255,255,.5)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, w, w); }, 64, 64);
+  function bulbSets(bulbs, G, r = .2){
+    return [0, 1].map(k => {
+      const list = bulbs.filter((_, i) => i % 2 === k), bm = new THREE.MeshBasicMaterial({color: '#fff', toneMapped: false});
+      const im = new THREE.InstancedMesh(new THREE.SphereGeometry(r, 8, 6), bm, Math.max(1, list.length));
+      const pos = new Float32Array(list.length*3), cs = new Float32Array(list.length*3);
+      list.forEach(([v, c], i) => { dmy.position.copy(v); dmy.rotation.set(0, 0, 0); dmy.scale.setScalar(1); dmy.updateMatrix(); im.setMatrixAt(i, dmy.matrix); im.setColorAt(i, c); pos.set([v.x, v.y, v.z], i*3); cs.set([c.r, c.g, c.b], i*3); });
+      const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pos, 3)); pg.setAttribute('color', new THREE.BufferAttribute(cs, 3));
+      const halo = new THREE.Points(pg, new THREE.PointsMaterial({size: MOB ? 2.4 : 2, map: bulbTex, vertexColors: true, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false}));
+      G.add(im, halo); return {bm, halo};
+    });
+  }
+  const twinkle = (sets, sp = 2.4) => { const base = .75 + nightNow*1.9; sets.forEach((st, k) => { const tw = .55 + .45*Math.sin(tNow*sp + k*Math.PI); st.bm.color.setScalar(base*(.6 + .4*tw)); st.halo.material.opacity = nightNow*(.45 + .5*tw); }); };
+  // a roofline of bulbs around a stop's building
+  function roofline(S, add, wire){
+    const {W, c} = S, hG = Math.min(Math.max(3.2, c.max.y*.5), 8.5), x0 = c.min.x - .3, x1 = c.max.x + .3, z0 = c.min.z - .3, z1 = c.max.z + .3;
+    [[x0, z1, x1, z1], [x1, z1, x1, z0], [x1, z0, x0, z0], [x0, z0, x0, z1]].forEach(([ax, az, bx, bz], e) => {
+      const len = Math.hypot(bx - ax, bz - az), n = Math.max(3, Math.round(len/1.15)); let prev = null;
+      for(let j = 0; j <= n; j++){ const t = j/n, v = new V3(ax + (bx - ax)*t, hG - Math.sin(Math.PI*t)*Math.min(1.4, len*.06), az + (bz - az)*t).applyMatrix4(W);
+        if(j < n) add(v, j + e*2); if(prev && wire) wire.push(prev, v); prev = v; } });
+  }
+
+  /* --- snow: flakes, white roofs and ground, frozen lakes, snow on the trees (any season, when the weather says so) --- */
+  function buildSnow(){
     const capG = new THREE.ConeGeometry(.86, 2.3, 6); capG.translate(0, 3.95, 0);
     const caps = new THREE.InstancedMesh(capG, new THREE.MeshStandardMaterial({color: '#F7FAFD', roughness: .95, flatShading: true}), trees.length);
     for(let i = 0; i < trees.length; i++){ forest.getMatrixAt(i, m4); caps.setMatrixAt(i, m4); } scene.add(caps);
+    const NSn = MOB ? 700 : 1700, sP = new Float32Array(NSn*3), sO = new Float32Array(NSn*3);
+    for(let i = 0; i < NSn; i++) sO.set([(Math.random() - .5)*110, Math.random()*50, (Math.random() - .5)*110], i*3);
+    const sG = new THREE.BufferGeometry(); sG.setAttribute('position', new THREE.BufferAttribute(sP, 3));
+    const flakeTex = tex((x, w) => { const g = x.createRadialGradient(w/2, w/2, 0, w/2, w/2, w/2); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.55, 'rgba(255,255,255,.9)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, w, w); }, 32, 32);
+    const snow = new THREE.Points(sG, new THREE.PointsMaterial({size: MOB ? .55 : .42, map: flakeTex, color: '#FFFFFF', transparent: true, opacity: .95, depthWrite: false}));
+    snow.frustumCulled = false; scene.add(snow);
+    const GR0 = ground.material.color.clone(), GRS = new THREE.Color('#F2F6FA'), LKS = new THREE.Color('#CFE3F3'), LK0 = [lake, lake2].map(l => [l.material.color.clone(), l.material.roughness, l.material.metalness]);
+    let last = -1;
+    return dt => {
+      const a = snowAmt;
+      if(Math.abs(a - last) > .002){ last = a; caps.visible = a > .35; ground.material.color.copy(GR0).lerp(GRS, a);
+        [lake, lake2].forEach((l, k) => { l.material.color.copy(LK0[k][0]).lerp(LKS, a); l.material.roughness = LK0[k][1] + (.2 - LK0[k][1])*a; l.material.metalness = LK0[k][2] + (.1 - LK0[k][2])*a; }); }
+      snow.visible = a > .01 && mode !== 'intro'; if(!snow.visible) return;
+      const heavy = .55 + .45*clamp01(Math.sin(tNow*.05)*2), cnt = Math.floor(NSn*heavy*a), cp = camera.position;
+      sG.setDrawRange(0, cnt);
+      for(let i = 0; i < cnt; i++){ const j = i*3; sO[j + 1] -= (3 + (i % 5)*.5)*dt; sO[j] += Math.sin(tNow*.7 + i)*dt*.8; if(sO[j + 1] < 0){ sO[j + 1] += 50; sO[j] = (Math.random() - .5)*110; sO[j + 2] = (Math.random() - .5)*110; }
+        sP[j] = cp.x + sO[j]; sP[j + 1] = Math.max(0, cp.y - 24) + sO[j + 1]; sP[j + 2] = cp.z + sO[j + 2];
+        const qx = sP[j] - cp.x, qy = sP[j + 1] - cp.y, qz = sP[j + 2] - cp.z; if(qx*qx + qy*qy + qz*qz < 81) sP[j + 1] = -50; }
+      sG.attributes.position.needsUpdate = true;
+    };
+  }
+
+  /* --- the festival sets: each is built the first time the season (or the dial) asks for it --- */
+  const FX = {}; let mapFest = null;
+  function festFx(dt){
+    const f = FEST;
+    if(f && !(f in FX)){ const b = {xmas: buildXmas, diwali: buildDiwali, holi: buildHoli, newyear: buildNewYear}[f]; FX[f] = b ? b() : null; }
+    for(const k in FX){ const o = FX[k]; if(!o) continue; const on = k === f && mode !== 'intro'; if(o.on !== on){ o.on = on; o.vis(on); } if(on) o.u(dt); }
+    if(f !== mapFest){ mapFest = f; holiShirts(f === 'holi'); }
+  }
+  const HOLI = ['#FF3EA5', '#00C853', '#FFD600', '#00B0FF', '#D500F9', '#FF6D00'];
+  function holiShirts(on){ walkers.forEach((w, i) => people.setColorAt(i, col.set(on ? HOLI[(i*5) % HOLI.length] : SHIRT[i % SHIRT.length]))); people.instanceColor.needsUpdate = true; }
+
+  /* --- Diwali: diyas on every doorstep, a rangoli, warm lights, sky lanterns --- */
+  function buildDiwali(){
+    const G = new THREE.Group(); scene.add(G);
+    const WARM = ['#FFB300', '#FF8F00', '#FFD54F', '#FF7043', '#FFF3C4'].map(c => new THREE.Color(c)), bulbs = [], lamps = [];
+    const rTex = tex((x, w) => { const c = w/2, ring = (r, n, col2, rr, off = 0) => { x.fillStyle = col2; for(let k = 0; k < n; k++){ const a = (k + off)/n*6.283; x.beginPath(); x.ellipse(c + Math.cos(a)*r, c + Math.sin(a)*r, rr, rr*.5, a, 0, 6.283); x.fill(); } };
+      x.fillStyle = '#FBF3E4'; x.beginPath(); x.arc(c, c, w*.49, 0, 6.283); x.fill();
+      ring(w*.41, 18, '#E91E63', w*.075); ring(w*.41, 18, '#FFC107', w*.035, .5); ring(w*.29, 12, '#FF6D00', w*.07); ring(w*.17, 8, '#1E88E5', w*.06, .5);
+      x.fillStyle = '#FDD835'; x.beginPath(); x.arc(c, c, w*.085, 0, 6.283); x.fill(); x.fillStyle = '#C62828'; x.beginPath(); x.arc(c, c, w*.04, 0, 6.283); x.fill();
+      x.strokeStyle = '#2E7D32'; x.lineWidth = w*.022; x.beginPath(); x.arc(c, c, w*.475, 0, 6.283); x.stroke(); }, 256, 256);
+    const rMat = new THREE.MeshStandardMaterial({map: rTex, transparent: true, roughness: .9, polygonOffset: true, polygonOffsetFactor: -2});
+    stopBoxes().forEach(S => { if(!S) return; const {W, c} = S;
+      roofline(S, (v, k) => bulbs.push([v, WARM[k % WARM.length]]));
+      const fz = Math.min(c.max.z + 1.5, 14.5), n = Math.max(4, Math.round((c.max.x - c.min.x)/1.6));
+      for(let j = 0; j <= n; j++) lamps.push(new V3(c.min.x + (c.max.x - c.min.x)*j/n, 0, fz).applyMatrix4(W));
+      const rg = new THREE.Mesh(new THREE.CircleGeometry(2.4, 40), rMat); rg.rotation.x = -Math.PI/2; rg.rotation.z = Math.atan2(W.elements[8], W.elements[0]);
+      rg.position.copy(new V3((c.min.x + c.max.x)/2, .2, Math.min(c.max.z + 4.3, 15)).applyMatrix4(W)); rg.receiveShadow = true; G.add(rg);
+    });
+    const sets = bulbSets(bulbs, G);
+    // diyas: a clay bowl and a flame
+    const bowl = new THREE.InstancedMesh(new THREE.SphereGeometry(.34, 10, 5, 0, 6.283, Math.PI/2, Math.PI/2), new THREE.MeshStandardMaterial({color: '#B5531C', roughness: .8}), lamps.length);
+    const flame = new THREE.InstancedMesh(new THREE.ConeGeometry(.1, .34, 7), new THREE.MeshBasicMaterial({color: '#FFC24A', toneMapped: false}), lamps.length);
+    lamps.forEach((v, i) => { dmy.position.set(v.x, .34, v.z); dmy.rotation.set(0, 0, 0); dmy.scale.set(1, .7, 1); dmy.updateMatrix(); bowl.setMatrixAt(i, dmy.matrix);
+      dmy.position.set(v.x, .52, v.z); dmy.scale.setScalar(1); dmy.updateMatrix(); flame.setMatrixAt(i, dmy.matrix); });
+    const fpos = new Float32Array(lamps.length*3); lamps.forEach((v, i) => fpos.set([v.x, .55, v.z], i*3));
+    const fg = new THREE.BufferGeometry(); fg.setAttribute('position', new THREE.BufferAttribute(fpos, 3));
+    const fglow = new THREE.Points(fg, new THREE.PointsMaterial({size: 1.5, map: bulbTex, color: '#FFB347', transparent: true, opacity: .5, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false}));
+    G.add(bowl, flame, fglow);
+    // sky lanterns drifting up wherever you are
+    const NLn = MOB ? 22 : 40, LN = [], lan = new THREE.InstancedMesh(new THREE.CylinderGeometry(.62, .42, 1.25, 8), new THREE.MeshBasicMaterial({color: '#FFB15C', toneMapped: false}), NLn);
+    const lpos = new Float32Array(NLn*3), lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.BufferAttribute(lpos, 3));
+    const lglow = new THREE.Points(lg, new THREE.PointsMaterial({size: 5, map: bulbTex, color: '#FF9A3C', transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false}));
+    lglow.frustumCulled = lan.frustumCulled = false; G.add(lan, lglow);
+    const spawn = (l, y) => { const a = Math.random()*6.283, r = 10 + Math.random()*70; l.x = camLook.x + Math.cos(a)*r; l.z = camLook.z + Math.sin(a)*r; l.y = y; l.sp = .9 + Math.random()*.9; l.ph = Math.random()*6.28; };
+    for(let i = 0; i < NLn; i++){ const l = {}; spawn(l, 4 + Math.random()*60); LN.push(l); }
+    return {vis: on => { G.visible = on; }, u: dt => {
+      twinkle(sets, 1.6);
+      const fl = .85 + Math.random()*.3; fglow.material.size = 1.2 + 1.2*fl*(.4 + nightNow); fglow.material.opacity = .25 + .6*nightNow;
+      flame.material.color.setRGB(1, .72 + .12*fl, .3);
+      LN.forEach((l, i) => { l.y += l.sp*dt; l.x += Math.sin(tNow*.6 + l.ph)*dt*.6; if(l.y > 70) spawn(l, 2 + Math.random()*4);
+        dmy.position.set(l.x, l.y, l.z); dmy.rotation.set(0, l.ph, Math.sin(tNow + l.ph)*.08); dmy.scale.setScalar(1); dmy.updateMatrix(); lan.setMatrixAt(i, dmy.matrix); lpos.set([l.x, l.y, l.z], i*3); });
+      lan.instanceMatrix.needsUpdate = true; lg.attributes.position.needsUpdate = true;
+      lan.material.color.setRGB(1, .62 + .1*nightNow, .3).multiplyScalar(.9 + 1.2*nightNow); lglow.material.opacity = .15 + .75*nightNow;
+    }};
+  }
+
+  /* --- Holi: colour on the ground, colour in the air, and everyone's shirt is a different colour --- */
+  function buildHoli(){
+    const G = new THREE.Group(); scene.add(G);
+    const spots = [];
+    stopBoxes().forEach(S => { if(!S) return; const {W, c} = S;
+      for(let k = 0; k < 16; k++) spots.push(new V3(c.min.x - 3 + Math.random()*(c.max.x - c.min.x + 6), 0, Math.min(15, c.max.z + .8 + Math.random()*6)).applyMatrix4(W)); });
+    for(let k = 0; k < 90; k++){ const i = Math.floor(Math.random()*N), a = SP[i], t = TAN[i], sd = (Math.random() < .5 ? -1 : 1)*(5.5 + Math.random()*3); spots.push(new V3(a.x - t.z*sd, 0, a.z + t.x*sd)); }
+    const splat = new THREE.InstancedMesh(new THREE.CircleGeometry(1, 18), new THREE.MeshStandardMaterial({color: '#fff', roughness: 1, transparent: true, opacity: .88, polygonOffset: true, polygonOffsetFactor: -3}), spots.length);
+    spots.forEach((v, i) => { const sc2 = .5 + Math.random()*1.5; dmy.position.set(v.x, .06 + (i % 7)*.004, v.z); dmy.rotation.set(-Math.PI/2, 0, Math.random()*6); dmy.scale.set(sc2, sc2*(.6 + Math.random()*.5), 1); dmy.updateMatrix(); splat.setMatrixAt(i, dmy.matrix); splat.setColorAt(i, col.set(HOLI[i % HOLI.length])); });
+    splat.receiveShadow = true; G.add(splat);
+    // powder clouds: soft points that grow and fade
+    const NP = MOB ? 420 : 900, pP = new Float32Array(NP*3).fill(-999), pV = new Float32Array(NP*3), pC = new Float32Array(NP*4), pL = new Float32Array(NP);
+    const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pP, 3)); pg.setAttribute('cA', new THREE.BufferAttribute(pC, 4));
+    const uS = {value: 400};
+    const pm = new THREE.ShaderMaterial({uniforms: {map: {value: bulbTex}, uS}, transparent: true, depthWrite: false,
+      vertexShader: 'attribute vec4 cA; varying vec4 vC; uniform float uS; void main(){ vC = cA; vec4 mv = modelViewMatrix*vec4(position, 1.0); gl_PointSize = uS*(3.0 + 7.0*(1.0 - cA.a))/-mv.z; gl_Position = projectionMatrix*mv; }',
+      fragmentShader: 'uniform sampler2D map; varying vec4 vC; void main(){ float a = texture2D(map, gl_PointCoord).a; gl_FragColor = vec4(vC.rgb, min(1.0, a*1.3)*vC.a*0.8); }'});
+    const puffs = new THREE.Points(pg, pm); puffs.frustumCulled = false; G.add(puffs);
+    let pI = 0, next = 0; const hc = HOLI.map(h => new THREE.Color(h)), fw = new V3();
+    function throwAt(x, y, z){ const c = hc[Math.random()*hc.length | 0];
+      for(let k = 0; k < 34; k++){ const i = pI; pI = (pI + 1) % NP; const a = Math.random()*6.283, sp = 1.5 + Math.random()*4.5;
+        pP.set([x, y, z], i*3); pV.set([Math.cos(a)*sp, 1.5 + Math.random()*3.5, Math.sin(a)*sp], i*3); pC.set([c.r, c.g, c.b, 1], i*4); pL[i] = 1; } }
+    return {vis: on => { G.visible = on; }, u: dt => {
+      uS.value = canvas.height*.5;
+      if(tNow > next && vis){ next = tNow + .45 + Math.random()*.6;
+        const near = walkers.filter(w => (w.x - camLook.x)**2 + (w.z - camLook.z)**2 < 3600);
+        if(near.length && Math.random() < .7){ const w = near[Math.random()*near.length | 0]; throwAt(w.x, 1.6, w.z); }
+        else { camera.getWorldDirection(fw); const d = 12 + Math.random()*30, sx = (Math.random() - .5)*40; throwAt(camLook.x + fw.x*d - fw.z*sx, 1.2, camLook.z + fw.z*d + fw.x*sx); } }
+      for(let i = 0; i < NP; i++){ if(pL[i] <= 0) continue; pL[i] -= dt*.42; const j = i*3; const dr = 1 - 2.2*dt; pV[j] *= dr; pV[j + 1] = pV[j + 1]*dr - .6*dt; pV[j + 2] *= dr;
+        pP[j] += pV[j]*dt; pP[j + 1] = Math.max(.3, pP[j + 1] + pV[j + 1]*dt); pP[j + 2] += pV[j + 2]*dt; pC[i*4 + 3] = Math.max(0, pL[i]); if(pL[i] <= 0) pP[j + 1] = -999; }
+      pg.attributes.position.needsUpdate = pg.attributes.cA.needsUpdate = true;
+    }};
+  }
+
+  /* --- New Year: balloons by day, fireworks after dark (see fireworks), a countdown on the map --- */
+  function buildNewYear(){
+    const G = new THREE.Group(); scene.add(G);
+    const NB = MOB ? 26 : 50, BL = [], bal = new THREE.InstancedMesh(new THREE.SphereGeometry(.75, 14, 10), new THREE.MeshStandardMaterial({color: '#fff', roughness: .35, metalness: .05}), NB);
+    const BC2 = ['#4285F4', '#EA4335', '#FBBC05', '#34A853', '#A142F4', '#F06292', '#FFFFFF'];
+    const spawn = (b, y) => { const a = Math.random()*6.283, r = 8 + Math.random()*70; b.x = camLook.x + Math.cos(a)*r; b.z = camLook.z + Math.sin(a)*r; b.y = y; b.sp = 1.6 + Math.random()*1.6; b.ph = Math.random()*6.28; };
+    for(let i = 0; i < NB; i++){ const b = {}; spawn(b, 2 + Math.random()*60); BL.push(b); bal.setColorAt(i, col.set(BC2[i % BC2.length])); }
+    const sP2 = new Float32Array(NB*6), sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sP2, 3));
+    const strings = new THREE.LineSegments(sg, new THREE.LineBasicMaterial({color: '#9AA0A6'})); bal.frustumCulled = strings.frustumCulled = false; G.add(bal, strings);
+    return {vis: on => { G.visible = on; }, u: dt => {
+      BL.forEach((b, i) => { b.y += b.sp*dt; const sw = Math.sin(tNow*.9 + b.ph)*.5; if(b.y > 70) spawn(b, 1);
+        dmy.position.set(b.x + sw, b.y, b.z); dmy.rotation.set(0, 0, sw*.1); dmy.scale.set(1, 1.18, 1); dmy.updateMatrix(); bal.setMatrixAt(i, dmy.matrix);
+        sP2.set([b.x + sw, b.y - .85, b.z, b.x + sw*.2, b.y - 3, b.z], i*6); });
+      bal.instanceMatrix.needsUpdate = true; sg.attributes.position.needsUpdate = true;
+    }};
+  }
+
+  /* --- honk: the people nearby hop and wave --- */
+  const waveTex = tex((x, w) => { x.font = `${Math.round(w*.72)}px serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('👋', w/2, w/2 + 3); }, 64, 64);
+  const waveS = Array.from({length: 6}, () => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: waveTex, transparent: true, depthWrite: false})); sp.scale.set(1.8, 1.8, 1); sp.visible = false; scene.add(sp); return sp; });
+  let waveOn = false, waveW = [];
+  function honk(){ honkT = tNow; SND.horn(); const cp = car.position;
+    waveW = walkers.map(w => [w, (w.x - cp.x)**2 + (w.z - cp.z)**2]).filter(a => a[1] < 900).sort((a, b) => a[1] - b[1]).slice(0, 6).map(a => a[0]); }
+  function waves(){ waveOn = true; const t = tNow - honkT;
+    waveS.forEach((sp, k) => { const w = waveW[k]; sp.visible = !!w && t < 2.4; if(!sp.visible) return; sp.position.set(w.x, 2.9 + Math.abs(Math.sin(t*8 + w.ph))*.55, w.z); sp.material.rotation = Math.sin(t*10 + k)*.35; sp.material.opacity = Math.min(1, (2.4 - t)*2); }); }
+
+  /* --- leave a light: a lantern rises over the last stop and stays for this visit --- */
+  const LL = [], NLL = 40; let llG = null, llM = null, llP = null, llPos = null, atLastS = false;
+  function leaveLight(){
+    if(!llG){ llG = new THREE.InstancedMesh(new THREE.CylinderGeometry(.75, .5, 1.5, 8), new THREE.MeshBasicMaterial({color: '#FFB15C', toneMapped: false}), NLL); llG.count = 0; llG.frustumCulled = false;
+      llPos = new Float32Array(NLL*3).fill(-999); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(llPos, 3));
+      llP = new THREE.Points(g, new THREE.PointsMaterial({size: 6, map: bulbTex, color: '#FF9A3C', transparent: true, opacity: .6, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false})); llP.frustumCulled = false; scene.add(llG, llP); }
+    if(LL.length >= NLL) LL.shift();
+    const L = LM[LM.length - 1], a = Math.random()*6.283, r = 2 + Math.random()*9;
+    LL.push({t0: tNow, x: L.pos.x + Math.cos(a)*r, z: L.pos.z + Math.sin(a)*r, yT: 12 + Math.random()*16, ph: Math.random()*6.28}); SND.chime(); return LL.length;
+  }
+  function lights(){
+    if(!llG) return; llG.count = LL.length;
+    LL.forEach((l, i) => { const e = 1 - Math.pow(1 - Math.min(1, (tNow - l.t0)/7), 3), y = 1.5 + (l.yT - 1.5)*e + Math.sin(tNow*.8 + l.ph)*.4*e;
+      dmy.position.set(l.x + Math.sin(tNow*.5 + l.ph)*.6*e, y, l.z); dmy.rotation.set(0, l.ph, 0); dmy.scale.setScalar(1); dmy.updateMatrix(); llG.setMatrixAt(i, dmy.matrix); llPos.set([dmy.position.x, y, l.z], i*3); });
+    llG.instanceMatrix.needsUpdate = true; llP.geometry.attributes.position.needsUpdate = true; llP.material.opacity = .3 + .6*nightNow;
+  }
+
+  /* --- Christmas: fairy lights on every stop, trees, snowmen and a sleigh overhead --- */
+  function buildXmas(){
     const xmat = {}, xm = (c, o = {}) => xmat[c + JSON.stringify(o)] || (xmat[c + JSON.stringify(o)] = new THREE.MeshStandardMaterial(Object.assign({color: c, roughness: .7}, o)));
     const M = (x, y, z, ry = 0, sx = 1, sy = sx, sz = sx, rx = 0, rz = 0) => new THREE.Matrix4().compose(new V3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), new V3(sx, sy, sz));
     const parts = {};  // name -> {geo, mat, list: [Matrix4]}
@@ -2108,7 +2482,7 @@ function buildMap(THREE, cb, X = {}){
       L.g.traverse(o => { if(!o.isMesh || !o.geometry || o.material.transparent) return; o.geometry.computeBoundingBox(); bb.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld).applyMatrix4(inv);
         if(bb.max.y - bb.min.y > 1.5 && bb.max.y > 2.5 && bb.max.y < 40) core.union(bb); });
       if(core.isEmpty()) return;
-      const W2 = L.g.matrixWorld, hG = Math.min(Math.max(3.2, core.max.y*.5), 8.5), x0 = core.min.x - .3, x1 = core.max.x + .3, z0 = core.min.z - .3, z1 = core.max.z + .3;
+      const W2 = unscaled(L), hG = Math.min(Math.max(3.2, core.max.y*.5), 8.5), x0 = core.min.x - .3, x1 = core.max.x + .3, z0 = core.min.z - .3, z1 = core.max.z + .3;
       [[x0, z1, x1, z1], [x1, z1, x1, z0], [x1, z0, x0, z0], [x0, z0, x0, z1]].forEach(([ax, az, bx, bz], e) => {
         const len = Math.hypot(bx - ax, bz - az), n = Math.max(3, Math.round(len/1.15)); let prev = null;
         for(let j = 0; j <= n; j++){ const t = j/n, v = new V3(ax + (bx - ax)*t, hG - Math.sin(Math.PI*t)*Math.min(1.4, len*.06), az + (bz - az)*t).applyMatrix4(W2);
@@ -2122,25 +2496,8 @@ function buildMap(THREE, cb, X = {}){
     const xmasG = new THREE.Group(); scene.add(xmasG);
     Object.values(parts).forEach(pt => { if(!pt.list.length) return; const im = new THREE.InstancedMesh(pt.geo, pt.mat, pt.list.length);
       pt.list.forEach((m, i) => { im.setMatrixAt(i, m); if(pt.cols) im.setColorAt(i, col.set(pt.cols[i % pt.cols.length])); }); im.castShadow = !MOB; xmasG.add(im); });
-    // the bulbs: two sets that twinkle in turn, each with a soft halo for the night
-    const bulbTex = tex((x, w) => { const g = x.createRadialGradient(w/2, w/2, 0, w/2, w/2, w/2); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.3, 'rgba(255,255,255,.5)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, w, w); }, 64, 64);
-    const sets = [0, 1].map(k => {
-      const list = bulbs.filter((_, i) => i % 2 === k), bm = new THREE.MeshBasicMaterial({color: '#fff', toneMapped: false});
-      const im = new THREE.InstancedMesh(new THREE.SphereGeometry(.2, 8, 6), bm, list.length);
-      const pos = new Float32Array(list.length*3), cs = new Float32Array(list.length*3);
-      list.forEach(([v, c], i) => { dmy.position.copy(v); dmy.rotation.set(0, 0, 0); dmy.scale.setScalar(1); dmy.updateMatrix(); im.setMatrixAt(i, dmy.matrix); im.setColorAt(i, c); pos.set([v.x, v.y, v.z], i*3); cs.set([c.r, c.g, c.b], i*3); });
-      const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pos, 3)); pg.setAttribute('color', new THREE.BufferAttribute(cs, 3));
-      const halo = new THREE.Points(pg, new THREE.PointsMaterial({size: MOB ? 2.4 : 2, map: bulbTex, vertexColors: true, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false}));
-      xmasG.add(im, halo); return {bm, halo};
-    });
+    const sets = bulbSets(bulbs, xmasG);
     const wg = new THREE.BufferGeometry().setFromPoints(wire); xmasG.add(new THREE.LineSegments(wg, new THREE.LineBasicMaterial({color: '#2E3B31'})));
-    // falling snow around the camera
-    const NSn = MOB ? 700 : 1700, sP = new Float32Array(NSn*3), sO = new Float32Array(NSn*3);
-    for(let i = 0; i < NSn; i++) sO.set([(Math.random() - .5)*110, Math.random()*50, (Math.random() - .5)*110], i*3);
-    const sG = new THREE.BufferGeometry(); sG.setAttribute('position', new THREE.BufferAttribute(sP, 3));
-    const flakeTex = tex((x, w) => { const g = x.createRadialGradient(w/2, w/2, 0, w/2, w/2, w/2); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.55, 'rgba(255,255,255,.9)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, w, w); }, 32, 32);
-    const snow = new THREE.Points(sG, new THREE.PointsMaterial({size: MOB ? .55 : .42, map: flakeTex, color: '#FFFFFF', transparent: true, opacity: .95, depthWrite: false}));
-    snow.frustumCulled = false; scene.add(snow);
     // Santa's sleigh, flying circles over wherever the car is
     const sl = new THREE.Group(), red = xm('#C62828'), gold = xm('#FFD54F', {metalness: .4, roughness: .35}), fur = xm('#FFFFFF', {roughness: 1}), deer = xm('#8D5A3B'), skin = xm('#F2C9A0');
     const sm = (geo, m, x, y, z, s = 1) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); if(s !== 1) o.scale.setScalar(s); sl.add(o); return o; };
@@ -2160,19 +2517,10 @@ function buildMap(THREE, cb, X = {}){
     const lantern = new THREE.Sprite(new THREE.SpriteMaterial({map: glowTex, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false})); lantern.position.set(2.1, 2.4, 0); lantern.scale.set(3, 3, 1); sl.add(lantern);
     sl.scale.setScalar(MOB ? 1.9 : 1.6); scene.add(sl);
     let sa = 1.2, bellAt = -99; const vS = new V3(), fwdC = new V3();
-    xmas = dt => {
-      const show = mode !== 'intro'; xmasG.visible = show; sl.visible = show;
-      // twinkle: alternate the two sets; brighter after dark
-      const base = .75 + nightNow*1.9;
-      sets.forEach((st, k) => { const tw = .55 + .45*Math.sin(tNow*2.4 + k*Math.PI); st.bm.color.setScalar(base*(.6 + .4*tw)); st.halo.material.opacity = nightNow*(.45 + .5*tw); });
+    return {vis: on => { xmasG.visible = sl.visible = on; }, u: dt => {
+      twinkle(sets);
+      const cp = camera.position;
       parts.star && (xmat['#FFD54F' + JSON.stringify({emissive: '#FFC400', emissiveIntensity: 1.4, roughness: .3})].emissiveIntensity = .6 + nightNow*2 + Math.sin(tNow*3)*.2);
-      // snow: always falling, heavier now and then
-      const heavy = .55 + .45*clamp01(Math.sin(tNow*.05)*2), cnt = Math.floor(NSn*heavy), cp = camera.position;
-      sG.setDrawRange(0, cnt);
-      for(let i = 0; i < cnt; i++){ const j = i*3; sO[j + 1] -= (3 + (i % 5)*.5)*dt; sO[j] += Math.sin(tNow*.7 + i)*dt*.8; if(sO[j + 1] < 0){ sO[j + 1] += 50; sO[j] = (Math.random() - .5)*110; sO[j + 2] = (Math.random() - .5)*110; }
-        sP[j] = cp.x + sO[j]; sP[j + 1] = Math.max(0, cp.y - 24) + sO[j + 1]; sP[j + 2] = cp.z + sO[j + 2];
-        const qx = sP[j] - cp.x, qy = sP[j + 1] - cp.y, qz = sP[j + 2] - cp.z; if(qx*qx + qy*qy + qz*qz < 81) sP[j + 1] = -50; }
-      sG.attributes.position.needsUpdate = true;
       // the sleigh
       camera.getWorldDirection(fwdC); fwdC.y = 0; fwdC.normalize();
       sa += dt*.2; const R = MOB ? 40 : 48, ccx = camLook.x + fwdC.x*24, ccz = camLook.z + fwdC.z*24, x = ccx + Math.cos(sa)*R, z = ccz + Math.sin(sa)*R, y = 15 + Math.sin(sa*3)*2;
@@ -2182,7 +2530,7 @@ function buildMap(THREE, cb, X = {}){
       // sleigh bells when it crosses in front of you
       vS.copy(sl.position).sub(cp); const dist = vS.length(); camera.getWorldDirection(fwdC);
       if(vis && dist < 140 && vS.normalize().dot(fwdC) > .8 && tNow - bellAt > 14){ bellAt = tNow; SND.bells(.04); }
-    };
+    }};
   }
 
   /* --- the mapping car (original: a white car with a four-colour camera ball on a mast) --- */
@@ -2231,6 +2579,7 @@ function buildMap(THREE, cb, X = {}){
   function pick(e){
     const r = canvas.getBoundingClientRect(); ndc.set((e.clientX - r.left)/r.width*2 - 1, -(e.clientY - r.top)/r.height*2 + 1);
     ray.setFromCamera(ndc, camera);
+    if(ray.intersectObject(car, true).length){ honk(); return; }
     const hit = ray.intersectObjects(pickables, true)[0]; if(!hit) return;
     if(hit.object.userData.proj) cb.pickProj(hit.object.userData.proj); else if(hit.object.userData.stop !== undefined) cb.pick(hit.object.userData.stop);
   }
@@ -2273,7 +2622,7 @@ function buildMap(THREE, cb, X = {}){
     nightNow = n; goldNow = gold; elNow = el;
     const er = el*Math.PI/180, ar = S.az*Math.PI/180;
     SUNP.set(Math.sin(ar)*Math.cos(er), Math.sin(er), -Math.cos(ar)*Math.cos(er));
-    if(sky){ const su = sky.material.uniforms; su.sunPosition.value.copy(SUNP); su.turbidity.value = 3 + 5*gold + 7*rain; su.rayleigh.value = 1.9 + 1.4*gold - .8*rain; su.mieCoefficient.value = .004 + .012*gold + .01*rain; su.mieDirectionalG.value = .8; su.uNight.value = Math.min(1, n*1.15); su.uDim.value = (.5 + .35*gold)*(1 - .45*rain); }
+    if(sky){ const su = sky.material.uniforms; su.sunPosition.value.copy(SUNP); su.turbidity.value = 3 + 5*gold + 7*rain + 12*fogAmt; su.rayleigh.value = Math.max(.3, 1.9 + 1.4*gold - .8*rain - 1.2*fogAmt); su.mieCoefficient.value = .004 + .012*gold + .01*rain; su.mieDirectionalG.value = .8; su.uNight.value = Math.min(1, n*1.15); su.uDim.value = (.5 + .35*gold)*(1 - .45*rain); }
     else { skyU.top.value.copy(SKYTOP).lerp(NTOP, n); skyU.bot.value.copy(SKY).lerp(NBOT, n); }
     skyDome.visible = !sky;
     LDIR.copy(el > -3 ? SUNP : MOONP);
@@ -2282,7 +2631,8 @@ function buildMap(THREE, cb, X = {}){
     hemi.color.copy(hSkyDay).lerp(hSkyNight, n); hemi.groundColor.copy(hGrDay).lerp(hGrNight, n);
     hemi.intensity = ((sky ? .8 : 1.9)*(1 - n) + .5*n)*(1 - .25*rain)*(1 - .25*gold);
     tmpC.copy(fogDay).lerp(fogGold, gold).lerp(fogNight, n).lerp(fogRain, rain*(1 - n)*.7);
-    scene.fog.color.copy(tmpC); scene.background.copy(tmpC); scene.fog.near = 240 - 120*rain; scene.fog.far = 640 - 300*rain;
+    tmpC.lerp(fogMist, fogAmt*(1 - n*.75));
+    scene.fog.color.copy(tmpC); scene.background.copy(tmpC); scene.fog.near = (240 - 120*rain)*(1 - .86*fogAmt); scene.fog.far = (640 - 300*rain)*(1 - .74*fogAmt);
     renderer.toneMappingExposure = .9 + .1*n - .06*rain;
     uNight.value = n;
     starM.opacity = n*(.75 + Math.sin(tNow*2)*.1)*(1 - rain); stars.rotation.y = tNow*.004;
@@ -2294,7 +2644,9 @@ function buildMap(THREE, cb, X = {}){
       if(key !== envKey){ envKey = key; envAt = tNow; const a = sky.material.uniforms, b = envSky.material.uniforms;
         ['sunPosition', 'turbidity', 'rayleigh', 'mieCoefficient', 'mieDirectionalG', 'uNight', 'uDim'].forEach(k => { if(b[k].value && b[k].value.copy) b[k].value.copy(a[k].value); else b[k].value = a[k].value; });
         const old = envRT; envRT = pmrem.fromScene(envScene, 0, 1, 1000); scene.environment = envRT.texture; if(old) old.dispose(); } }
-    traffic(dt); fireworks(dt); weather(dt); if(XMAS) xmas(dt);
+    traffic(dt); fireworks(dt); weather(dt); festFx(dt); lights(dt);
+    if(honkT > -99 && tNow - honkT < 2.6) waves(); else if(waveOn){ waveOn = false; waveS.forEach(w => { w.visible = false; }); }
+    const atLast = cur === LM.length - 1 && mode === 'stop'; if(atLast !== atLastS){ atLastS = atLast; wrap.classList.toggle('atlast', atLast); }
     LM[LM.length - 1].dream(dream, tNow, dt);
     LM[5].orbit.visible = dream < .15;
     clouds.forEach(c => { c.position.x += dt*2.2; if(c.position.x > 300) c.position.x = -300; });
@@ -2380,7 +2732,7 @@ function buildMap(THREE, cb, X = {}){
     if(vis){ if(composer && nightNow > .3) composer.render(dt); else renderer.render(scene, camera); }
     else if(pkOn && pk && !hero.classList.contains('picked') && (pkN++ % 3 === 0)) renderPeek(); }
   function loop(){ const want = vis || (pkOn && pk); if(want && !raf){ last = performance.now(); raf = requestAnimationFrame(frame); } else if(!want && raf){ cancelAnimationFrame(raf); raf = 0; } }
-  new IntersectionObserver(([e]) => { vis = e.isIntersecting; if(!vis) SND.engine(0); loop(); }).observe(wrap);
+  new IntersectionObserver(([e]) => { vis = e.isIntersecting; if(!vis){ SND.engine(0); SND.rain(0); } loop(); }).observe(wrap);
   update(.016); renderer.render(scene, camera);
 
   return {
@@ -2396,6 +2748,21 @@ function buildMap(THREE, cb, X = {}){
       else mode = 'drive';
     },
     spotlight(id){ LM[5].spotlight(id); },
+    honk,
+    light: leaveLight,
+    postcard(title, sub, em){
+      if(composer && nightNow > .3) composer.render(0); else renderer.render(scene, camera);
+      const src = renderer.domElement, B = 36, W = 1600, H = Math.round(W*src.height/src.width), c = document.createElement('canvas'); c.width = W + B*2; c.height = H + B*2;
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(src, B, B, W, H);
+      const rr = (a, b, w, h, r) => { x.beginPath(); if(x.roundRect) x.roundRect(a, b, w, h, r); else x.rect(a, b, w, h); x.fill(); };
+      x.font = '600 42px Poppins, Arial, sans-serif'; const tw = x.measureText(title).width; x.font = '24px Poppins, Arial, sans-serif'; const sw = x.measureText(sub).width;
+      x.fillStyle = 'rgba(255,255,255,.93)'; rr(B + 28, B + H - 150, Math.max(tw, sw) + 56, 122, 18);
+      x.fillStyle = '#202124'; x.font = '600 42px Poppins, Arial, sans-serif'; x.fillText(title, B + 56, B + H - 88); x.fillStyle = '#5F6368'; x.font = '24px Poppins, Arial, sans-serif'; x.fillText(sub, B + 56, B + H - 50);
+      x.save(); x.translate(B + W - 100, B + 110); x.rotate(.07); x.shadowColor = 'rgba(0,0,0,.25)'; x.shadowBlur = 10; x.fillStyle = '#fff'; x.fillRect(-64, -78, 128, 156); x.shadowBlur = 0;
+      x.setLineDash([8, 6]); x.strokeStyle = '#BDC1C6'; x.lineWidth = 3; x.strokeRect(-54, -68, 108, 136); x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '62px serif'; x.fillText(em, 0, -8);
+      x.font = '600 15px Arial, sans-serif'; x.fillStyle = '#5F6368'; x.fillText('ADITYA MAPS', 0, 50); x.restore();
+      c.toBlob(b => { if(!b) return; const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'aditya-maps-postcard.png'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 3000); }, 'image/png');
+    },
     setHour(h){ hourT = h; },
     peek(c){ pk = c; const fit = () => { const pr = 1; c.width = Math.round(c.clientWidth*pr); c.height = Math.round(c.clientHeight*pr); }; fit(); new ResizeObserver(fit).observe(c); },
     peekOn(on){ pkOn = on; if(on && introT < 0) introT = tNow; loop(); }
@@ -2680,23 +3047,59 @@ $('#driveBtn').addEventListener('click', () => MapUI.tour());
   document.addEventListener('click', e => { if(!e.target.closest('#sForm')) hide(); });
   box.addEventListener('submit', hide, true);
 })();
-// a greeting that follows the visitor's clock (and the slider)
-TOD.on(h => {
-  $('#greet').textContent = h < 5 ? 'Up late, Google?' : h < 12 ? 'Good morning, Google.' : h < 17 ? 'Good afternoon, Google.' : h < 22 ? 'Good evening, Google.' : 'Up late, Google?';
-  $('#greetE').textContent = FEST === 'xmas' ? '🎄' : h < 5 || h >= 21 ? '🌙' : h < 8 ? '🌅' : h < 17 ? '☀️' : '🌆';
-});
-if(FEST === 'xmas'){
-  const d = new Date(), y = d.getMonth() === 0 ? d.getFullYear() - 1 : d.getFullYear(), xm = new Date(y, 11, 25), days = Math.ceil((xm - new Date(d.getFullYear(), d.getMonth(), d.getDate()))/864e5);
-  const n = $('#festNote'); n.hidden = false;
-  n.textContent = days > 1 ? `${days} days to Christmas` : days === 1 ? 'Christmas Eve' : days === 0 ? 'Merry Christmas 🎁' : 'Happy holidays ✨';
-  // a string of lights across the top of the Doodle
-  const g = $('#garland'), sw = 4, per = 7, C = ['#EA4335', '#34A853', '#FBBC05', '#4285F4', '#FF7043', '#AB47BC'];
-  let path = '', bulbs = '';
-  for(let k = 0; k < sw; k++){ const x0 = k*1000/sw, x1 = (k + 1)*1000/sw; path += `M${x0} 4 Q${(x0 + x1)/2} 52 ${x1} 4 `;
-    for(let j = 1; j <= per; j++){ const t = j/(per + 1), x = x0 + (x1 - x0)*t, yy = 4 + 2*(1 - t)*t*48, sl = (1 - 2*t)*48*2/((x1 - x0)/10);
-      bulbs += `<i class="bulb" style="left:${x/10}%;top:${yy*.92}px;--c:${C[(k*per + j) % C.length]};animation-delay:${-(Math.random()*1.6).toFixed(2)}s;transform:rotate(${(Math.atan(sl/10)*57).toFixed(0)}deg)"></i>`; } }
-  g.innerHTML = `<svg viewBox="0 0 1000 48" preserveAspectRatio="none"><path d="${path}" stroke="#3C4A3E" stroke-width="1.4" fill="none" vector-effect="non-scaling-stroke"/></svg>` + bulbs;
+// a greeting that follows the visitor's clock (and the slider), with a note for the season
+function festNote(f){
+  const d = new Date(), y = d.getFullYear(), today = new Date(y, d.getMonth(), d.getDate()), days = t => Math.round((t - today)/864e5);
+  if(f === 'xmas'){ const n = days(new Date(d.getMonth() === 0 ? y - 1 : y, 11, 25)); return n > 1 ? `${n} days to Christmas` : n === 1 ? 'Christmas Eve' : n === 0 ? 'Merry Christmas 🎁' : 'Happy holidays ✨'; }
+  if(f === 'newyear'){ if(d.getMonth() === 0 && d.getDate() === 1) return `Happy New Year ${y} 🎉`; const ny = new Date(y + 1, 0, 1), n = days(ny), ms = ny - d;
+    if(n > 1) return `${n} days to ${y + 1}`; const hh = Math.floor(ms/36e5), mm = Math.floor(ms/6e4) % 60; return hh ? `${hh}h ${mm}m to ${y + 1}` : `${mm} min to ${y + 1}!`; }
+  if(f === 'diwali' || f === 'holi'){ const nm = f === 'diwali' ? 'Diwali' : 'Holi'; let fd = festDay(f, y); if(fd && days(fd) < -3) fd = festDay(f, y + 1); const n = fd ? days(fd) : 0;
+    return n > 1 && n < 60 ? `${n} days to ${nm}` : n === 1 ? `${nm} is tomorrow` : `Happy ${nm} ${f === 'diwali' ? '✨' : '🌈'}`; }
+  return '';
 }
+function greetUpd(){
+  const h = TOD.get();
+  $('#greet').textContent = h < 5 ? 'Up late, Google?' : h < 12 ? 'Good morning, Google.' : h < 17 ? 'Good afternoon, Google.' : h < 22 ? 'Good evening, Google.' : 'Up late, Google?';
+  const fe = FEST && FESTS.find(x => x[0] === FEST);
+  $('#greetE').textContent = fe ? fe[1] : h < 5 || h >= 21 ? '🌙' : h < 8 ? '🌅' : h < 17 ? '☀️' : '🌆';
+  const n = $('#festNote'), t = festNote(FEST); n.hidden = !t; n.textContent = t;
+}
+TOD.on(greetUpd); onFest(greetUpd); setInterval(greetUpd, 30000);
+onFest(f => SND.fest(f));
+(() => {
+  const hero = $('#doodle'), fw = $('#fwfx'), hol = $('#holifx'), COLS = ['#EA4335', '#FBBC05', '#34A853', '#4285F4', '#FF7043', '#AB47BC', '#F06292'];
+  let heroOn = true; new IntersectionObserver(([e]) => { heroOn = e.isIntersecting; }).observe(hero);
+  // the string across the top: fairy lights, a marigold toran, or New Year bunting
+  function garland(f){
+    const g = $('#garland'), sw = 4, per = f === 'diwali' ? 10 : 7, L = ['#EA4335', '#34A853', '#FBBC05', '#4285F4', '#FF7043', '#AB47BC'];
+    if(!['xmas', 'diwali', 'newyear'].includes(f)){ g.innerHTML = ''; return; }
+    let path = '', items = '';
+    for(let k = 0; k < sw; k++){ const x0 = k*1000/sw, x1 = (k + 1)*1000/sw; path += `M${x0} 4 Q${(x0 + x1)/2} 52 ${x1} 4 `;
+      for(let j = 1; j <= per; j++){ const t = j/(per + 1), x = x0 + (x1 - x0)*t, yy = (4 + 2*(1 - t)*t*48)*.92, sl = (1 - 2*t)*48*2/((x1 - x0)/10), rot = (Math.atan(sl/10)*57).toFixed(0), n = k*per + j;
+        if(f === 'xmas') items += `<i class="bulb" style="left:${x/10}%;top:${yy}px;--c:${L[n % L.length]};animation-delay:${-(Math.random()*1.6).toFixed(2)}s;transform:rotate(${rot}deg)"></i>`;
+        else if(f === 'diwali') items += j % 3 === 2 ? `<i class="lf" style="left:${x/10}%;top:${yy}px;transform:rotate(${rot}deg)"></i>` : `<i class="flw" style="left:${x/10}%;top:${yy}px;--c:${n % 2 ? '#FB8C00' : '#FFC107'}"></i>`;
+        else items += `<i class="flag" style="left:${x/10}%;top:${yy}px;--c:${L[n % 4]};--r:${rot}deg;transform:rotate(${rot}deg);animation-delay:${-(Math.random()*1.8).toFixed(2)}s"></i>`; } }
+    g.innerHTML = `<svg viewBox="0 0 1000 48" preserveAspectRatio="none"><path d="${path}" stroke="${f === 'diwali' ? '#9C6B2F' : '#3C4A3E'}" stroke-width="1.4" fill="none" vector-effect="non-scaling-stroke"/></svg>` + items;
+  }
+  onFest(garland);
+  // confetti and diyas are built once; CSS shows them only in their season
+  const cf = $('#confetti'), nC = innerWidth < 700 ? 22 : 42;
+  for(let i = 0; i < nC; i++){ const c = document.createElement('i'); c.style.cssText = `left:${(Math.random()*100).toFixed(1)}%;--c:${COLS[i % COLS.length]};--t:${(6 + Math.random()*6).toFixed(1)}s;--d:${(-Math.random()*12).toFixed(1)}s;--x:${(Math.random()*90 - 45).toFixed(0)}px;width:${5 + (Math.random()*5 | 0)}px`; cf.appendChild(c); }
+  const nD = innerWidth < 700 ? 6 : 12, DIYA = '<i class="gl"></i><svg viewBox="0 0 46 30"><path d="M3 10 Q23 36 43 10 Q23 17 3 10Z" fill="#C2571A"/><path d="M3 10 Q23 17 43 10" stroke="#7A2E0E" stroke-width="1.5" fill="none"/><path d="M11 17q3 3 6 0M20 20q3 3 6 0M29 17q3 3 6 0" stroke="#FFD54F" stroke-width="1.4" fill="none"/></svg><b class="fl"></b>';
+  $('#diyas').innerHTML = '<div class="row">' + Array.from({length: nD}, (_, i) => `<span class="diya" style="--k:${i}">${DIYA}</span>`).join('') + '</div>';
+  $$('#diyas .fl').forEach(f => { f.style.animationDelay = -(Math.random()*.3).toFixed(2) + 's'; f.style.animationDuration = (.13 + Math.random()*.08).toFixed(2) + 's'; });
+  function fwBurst(){
+    const b = document.createElement('span'); b.className = 'fwb'; b.style.left = (8 + Math.random()*84).toFixed(1) + '%'; b.style.top = (10 + Math.random()*28).toFixed(1) + '%';
+    const c = COLS[Math.random()*COLS.length | 0], n = 20, r0 = 46 + Math.random()*34; let h = '';
+    for(let k = 0; k < n; k++){ const a = k/n*6.283, r = r0*(.8 + Math.random()*.3); h += `<i style="--c:${c};--x:${(Math.cos(a)*r).toFixed(0)}px;--y:${(Math.sin(a)*r + 30).toFixed(0)}px"></i>`; }
+    b.innerHTML = h; fw.appendChild(b); setTimeout(() => b.remove(), 1500); if(Math.random() < .5) SND.pop();
+  }
+  function puff(x, y, sz){ const p = document.createElement('i'); p.className = 'puff'; p.style.cssText = `left:${x}px;top:${y}px;--s:${sz}px;--c:${COLS[Math.random()*COLS.length | 0]}`; hol.appendChild(p); setTimeout(() => p.remove(), 2700); }
+  setInterval(() => { if(RM || !heroOn || document.hidden) return;
+    if(FEST === 'newyear' || (FEST === 'diwali' && TOD.night())) fwBurst();
+    if(FEST === 'holi'){ const r = hero.getBoundingClientRect(); puff(Math.random()*r.width, Math.random()*r.height*.9, 140 + Math.random()*180); } }, 950);
+  hero.addEventListener('pointerdown', e => { if(FEST !== 'holi' || e.target.closest('button, a, input')) return; const r = hero.getBoundingClientRect(); puff(e.clientX - r.left, e.clientY - r.top, 230); SND.splash(); });
+})();
 $$('.nums button').forEach(b => b.addEventListener('click', () => { if(b.dataset.letter) Doodle.open(+b.dataset.letter); else Doodle.openItem(+b.dataset.stop, null); }));
 // the search box types real questions by itself until someone uses it
 (() => {
