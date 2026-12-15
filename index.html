@@ -277,8 +277,8 @@ h1 em{color:var(--stamp)}
 .log{border-top:2px solid var(--ink)}
 .row{display:grid;grid-template-columns:150px 1fr 120px 230px;gap:20px;padding:20px 0;border-bottom:1px solid var(--rule);align-items:baseline}
 .row.hide{display:none}
-.row.flash{animation:rowflash 1.8s}
-@keyframes rowflash{0%,60%{background:rgba(246,218,90,.5)}100%{background:transparent}}
+.row.flash{animation:rowflash 2.6s ease}
+@keyframes rowflash{0%,35%{background:rgba(255,214,0,.4)}100%{background:transparent}}
 .row .d{font:500 .78rem var(--mono);color:var(--muted)}
 .row h4{margin:0;font-size:1.05rem;font-weight:600}
 .row .org{color:var(--muted);font-size:.9rem}
@@ -937,7 +937,7 @@ body[data-tod="night"] .daylight{opacity:1;background:rgba(20,25,80,.6)}
               <h4>The fine print:</h4>
               <ul>
                 <li>Psychology &amp; English grad</li>
-                <li>School football, 2nd at zonals</li>
+                <li>Football captain, Haryana player</li>
                 <li>Ran FIFA cups, 300+ players</li>
                 <li>Won a startup weekend in 24h</li>
                 <li>Pankaj Bansal Scholar</li>
@@ -1311,7 +1311,7 @@ const LOG = [
   {id:'ba', d:"Aug '22 – May '25", t:'BA, Psychology & English', o:'CHRIST University, Bengaluru', type:'Education', fig:'Research at ICCH · 150+ participants',
    n:'Presented sleep and smartphone-addiction research (150+ participants) at the International Conference on Community Health.'},
   {id:'school', d:'2020 – 22', t:'ISC XII (84.8%) · ICSE X (76.83%)', o:'Shikshantar Senior Secondary, Gurugram', type:'Education', fig:'2nd, ASSISC zonal football',
-   n:'Represented the school in football, also placing 2nd in an inter-school tournament.'}
+   n:'Captained the school football team and played for Haryana, also placing 2nd in an inter-school tournament.'}
 ];
 
 const TOOLKIT = {
@@ -2562,7 +2562,7 @@ const PROJECTS = {
           `Designed the three-layer engine: Monsoon Collective (product formats), #RainCheckIn (acquisition/commitment), and Monsoon Maker (experience & loyalty).`,
           `Built a 4P implementation plan across product, price, place and promotion, including perceived-value pricing and a direct-first distribution system.`,
           `Created a campaign blueprint and pilot decision gates to validate demand before any commercial rollout.`],
-    outcome:`A 15-slide strategy deck that proposes a controlled pilot, defines occupancy and RevPAB targets, and maps the path from lean MVP to validated scale across 70+ properties.`,
+    outcome:`A 16-slide strategy deck that proposes a controlled pilot, defines occupancy and RevPAB targets, and maps the path from lean MVP to validated scale across 70+ properties.`,
     learned:`The best growth strategies do not start with channels or campaigns; they start with a precise answer to why a customer should act differently. In this case, the job was to replace monsoon uncertainty with proof, community and flexibility.`,
     file:{kind:'pdf', href:'files/goSTOPS_JAS_Demand_Engine.pdf', label:'deck'}
   },
@@ -2845,6 +2845,13 @@ if(deepCase && PROJECTS[deepCase[1]]){
   $('#intro').hidden = true; introDone = true;
   setReader('curious'); closeIntake();
   dossier.open(deepCase[1], 'none');
+}
+else if(/^#log-[\w-]+$/.test(location.hash) && document.getElementById(location.hash.slice(1))){
+  // a link to one line of the case log (from the Google edition, say) skips the intro and lands on that row
+  const row = document.getElementById(location.hash.slice(1));
+  $('#intro').hidden = true; introRunning = false; introDone = true;
+  setReader('hiring'); closeIntake(); filterLog('All');
+  requestAnimationFrame(() => { row.scrollIntoView({block: 'center'}); row.classList.add('flash'); });
 }
 else if(/[?&]quick\b/.test(location.search)) quickLook();
 else if(document.hidden) document.addEventListener('visibilitychange', function wait(){
