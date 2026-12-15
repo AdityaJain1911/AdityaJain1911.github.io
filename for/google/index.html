@@ -1180,7 +1180,7 @@ const SND = (() => {
 })();
 const Doodle = (() => {
   const stage = $('#stage'), cv = $('#pc'), cx = cv.getContext('2d'), tipEl = $('#ptip'), hero = $('#doodle');
-  const WORD = 'Aditya', COL = ['#4285F4','#EA4335','#FBBC05','#4285F4','#34A853','#EA4335'];
+  const WORD = 'Aditya', COL = ['#1A66E0','#E0251B','#F7A600','#1A66E0','#0F9D3A','#E0251B'];
   let W = 0, H = 0, P = [], byL = [[],[],[],[],[],[]], boxes = [], hov = -1, sel = -1, auto = -1, mx = -9999, my = -9999;
   let raf = 0, visible = true, t0 = 0, R = 1.6, built = false, idleAt = 0, autoNext = 0, autoK = 0, hatOff = false; const hatEl = $('#shat');
   const seen = new Set();
@@ -1374,14 +1374,14 @@ const Doodle = (() => {
       const cv3 = document.createElement('canvas'); cv3.className = 'pc3'; cv3.setAttribute('aria-hidden', 'true'); stage.insertBefore(cv3, $('#lbs'));
       const r = new THREE.WebGLRenderer({canvas: cv3, antialias: true, alpha: true, powerPreference: 'high-performance'});
       r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5)); r.outputColorSpace = THREE.SRGBColorSpace;
-      r.toneMapping = THREE.NeutralToneMapping !== undefined ? THREE.NeutralToneMapping : THREE.ACESFilmicToneMapping;
+      r.toneMapping = THREE.NoToneMapping; // true colours: tone mapping was washing the letters out
       const scene = new THREE.Scene();
       if(RoomEnvironment){ const pm = new THREE.PMREMGenerator(r); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; }
-      const key = new THREE.DirectionalLight('#FFFFFF', 1.5); key.position.set(-.4, .7, 1); scene.add(key, new THREE.AmbientLight('#FFFFFF', RoomEnvironment ? .25 : .9));
+      const key = new THREE.DirectionalLight('#FFFFFF', 1.2); key.position.set(-.4, .7, 1); scene.add(key, new THREE.AmbientLight('#FFFFFF', RoomEnvironment ? .2 : .8));
       const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, -3000, 3000); cam.position.z = 1000;
       const root = new THREE.Group(), inner = new THREE.Group(); root.add(inner); scene.add(root);
       const geo = new THREE.SphereGeometry(1, 9, 6);
-      const matl = new THREE.MeshPhysicalMaterial({roughness: .26, metalness: .04, clearcoat: 1, clearcoatRoughness: .12});
+      const matl = new THREE.MeshPhysicalMaterial({roughness: .34, metalness: 0, clearcoat: .45, clearcoatRoughness: .2, envMapIntensity: .55});
       // after dark the beads glow in their own colour, like little lanterns
       const glowU = {value: 0};
       matl.onBeforeCompile = sh => { sh.uniforms.uGlow = glowU;
@@ -1400,12 +1400,12 @@ const Doodle = (() => {
           if(!mesh) return;
           const on = mx > -999, wx = on ? (my/H - .5)*.32 : Math.sin(now*.00045)*.07, wy = on ? (mx/W - .5)*.42 : Math.sin(now*.0003)*.13;
           tX += (wx - tX)*.06; tY += (wy - tY)*.06; root.rotation.set(tX, tY, 0);
-          for(let k = 0; k < P.length; k++){ const p = P[k], s = (!p.a || el < p.d) ? .0001 : R*p.a*1.08;
+          for(let k = 0; k < P.length; k++){ const p = P[k], s = (!p.a || el < p.d) ? .0001 : R*p.a*1.2;
             const pop = p.li === focus ? R*4 : p.li === glow ? R*5 : 0, ss = p.li === glow ? s*1.14 : s;
             m4.makeScale(ss, ss, ss); m4.setPosition(p.x, -p.y, p.z + pop); mesh.setMatrixAt(k, m4); }
           mesh.instanceMatrix.needsUpdate = true;
           const night = document.documentElement.classList.contains('tod-night');
-          glowU.value += ((night ? .5 + Math.sin(now*.0023)*.06 : 0) - glowU.value)*.05;
+          glowU.value += ((night ? .5 + Math.sin(now*.0023)*.06 : .38) - glowU.value)*.05;
           const k2 = focus + ':' + sel + ':' + hov + ':' + night;
           if(k2 !== lastKey){ lastKey = k2; const dim = night ? dimNight : dimDay;
             P.forEach((p, k) => { const lit = focus < 0 || p.li === focus || p.li === sel || p.li === hov; c.set(COL[p.li]); if(!lit) c.lerp(dim, .8); mesh.setColorAt(k, c); });
