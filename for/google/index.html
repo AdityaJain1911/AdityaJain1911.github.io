@@ -795,6 +795,7 @@ dialog.drive{width:min(980px,calc(100vw - 24px));max-height:calc(100vh - 32px);m
 .sp-tabs button{border:0;background:none;padding:10px 12px;font:.86rem var(--sans);color:#5F6368;cursor:pointer;border-bottom:3px solid transparent}
 .sp-tabs button[aria-selected="true"]{color:#1A73E8;border-bottom-color:#1A73E8}
 .sp-tabs button:hover{color:#202124}
+.sp-tabs button:focus-visible{outline-offset:-3px}
 .sp-main{max-width:652px;padding:12px 24px 60px 172px;box-sizing:content-box}
 .sp-stat{font-size:.84rem;color:#70757A;margin:4px 0 14px}
 .sp-dym{font-size:1.05rem;color:#D93025;margin:0 0 16px}
@@ -837,6 +838,8 @@ dialog.drive{width:min(980px,calc(100vw - 24px));max-height:calc(100vh - 32px);m
 }
 .tod-night .serp{background:#202124;color:#E8EAED;--muted:#9AA0A6}
 .tod-night .sp-tabs button{color:#BDC1C6}
+.tod-night .sp-dym{color:#F28B82}
+.tod-night .sp-dym small{color:#9AA0A6}
 .tod-night .sp-none ul{color:#BDC1C6}
 .tod-night .sp-stat,.tod-night .sp-note{color:#9AA0A6}
 .tod-night .sp-box{border-color:#5F6368;background:#303134;box-shadow:none}
@@ -869,7 +872,9 @@ dialog.drive{width:min(980px,calc(100vw - 24px));max-height:calc(100vh - 32px);m
   .skh .lg{display:none} .skh .sm{display:inline}
   .note .nl{display:none}
   body.inmap .tod{bottom:calc(50% + 22px + var(--mtH, 34px))}
-  body.inmap .tod .todp{top:calc(100% + 8px);bottom:auto}
+  body.inmap .tod{bottom:calc(100dvh - max(50svh, 280px) + 22px + var(--mtH, 34px))}
+  body.inmap .tod .todp{top:calc(100% + 8px);bottom:auto;max-height:calc(50vh + 40px);max-height:calc(100dvh - max(50svh, 280px) + var(--mtH, 34px) + 6px);overflow:auto}
+  body.inmap.stopsopen .tod{visibility:hidden}
 }
 .hhead .pill .sm{display:none}
 #place:focus,#history .ttl:focus,#offline h2:focus,.sp-main:focus{outline:none}
@@ -1050,7 +1055,7 @@ dialog.drive{width:min(980px,calc(100vw - 24px));max-height:calc(100vh - 32px);m
     <main>
       <span class="back">✓ Connected</span>
       <p class="intro"><b>The internet's back.</b> Here's what Aditya has been looking up: the question behind each piece of his work, and what he did about it. <span id="hstat"></span>
-        <small>The questions are written from each project's own problem statement. Every number is from his CV and case files.</small></p>
+        <small>The questions are written from each project's own problem statement. Every figure about his work is from his CV and case files.</small></p>
       <div class="hacts"><a class="pill blue" href="https://calendar.app.google/HAD9A9zRqpmHirF78" target="_blank" rel="noopener">📅 Book 15 min</a><a class="pill" href="mailto:aditya.jain2027@mastersunion.org">✉ Email</a><a class="pill" href="https://www.linkedin.com/in/aditya-jain-6394b4210" target="_blank" rel="noopener">LinkedIn</a><a class="pill" id="hCv" href="../../files/Aditya_Jain_CV_HR_Org_Strategy.pdf" target="_blank" rel="noopener">📄 CV</a></div>
       <div id="hlist"></div>
       <div id="paaH"></div>
@@ -1087,7 +1092,7 @@ dialog.drive{width:min(980px,calc(100vw - 24px));max-height:calc(100vh - 32px);m
   <div class="r1">Gurugram, India</div>
   <div class="r2">
     <nav><a href="mailto:aditya.jain2027@mastersunion.org">Email</a><a href="https://www.linkedin.com/in/aditya-jain-6394b4210" target="_blank" rel="noopener">LinkedIn</a><a href="../../files/Aditya_Jain_CV_HR_Org_Strategy.pdf" target="_blank" rel="noopener" id="footCv">CV</a><a href="https://calendar.app.google/HAD9A9zRqpmHirF78" target="_blank" rel="noopener">Book 15 min</a><a href="https://adityajain1911.github.io/?quick">Full portfolio</a></nav>
-    <span>An independent concept by Aditya Jain · not affiliated with Google. Every number is from his CV and case files.</span>
+    <span>An independent concept by Aditya Jain · not affiliated with Google. Every figure about his work is from his CV and case files.</span>
   </div>
 </footer>
 
@@ -1167,7 +1172,7 @@ const STOPS = [
   {key:'next', name:'Google, Gurugram', city:'Gurugram', kind:'Coming soon', when:'Coming soon', role:'People Operations', em:'✨', c:'#4285F4', team:true,
    q:'what if the next stop is here?',
    did:'This one isn’t on his CV yet. It’s the stop Aditya is driving toward: a <b>People Operations</b> role, here in Gurugram. When it’s real, he’ll add it to the map. Until then the road runs out here, so if you can help build it, book 15 minutes.',
-   words:'google gurugram next coming soon dream contact email book call linkedin cv hire people operations program management programs chief of staff team role'}
+   words:'google gurugram next coming soon dream contact email book call linkedin cv hire people operations program management programs chief of staff fo team role'}
 ];
 const PROJ = [
   {id:'caseforge', em:'⏱️', name:'CaseForge', sub:'Founder · 2026 – now', q:'how do you practise a case interview against a real clock?', body:'He built a timed case-interview simulator for product, HR, sales and marketing roles: a real case, a real clock and a clear score on what to fix. It’s live at <a href="https://caseforge.in" target="_blank" rel="noopener">caseforge.in</a>.', stats:[['4','timed phases'],['5','scored dimensions']], d:'How do you practise a case interview against a real clock? He built a timed case-interview simulator for product, HR, sales and marketing roles: a real case, a real clock and a clear score. <b>4 timed phases, 5 scored dimensions.</b> Live at <a href="https://caseforge.in" target="_blank" rel="noopener">caseforge.in</a>.', href:CASE('caseforge'), words:'caseforge case interview product founder build launch simulator clock'},
@@ -1232,7 +1237,7 @@ const HISTORY = [
 /* his files: sizes and page counts are the real PDFs in /files */
 const FILES = [
   {f:'Aditya_Jain_CV_HR_Org_Strategy.pdf', n:'CV · People & HR', k:'cv', mode:'hr', pages:1, size:'86 KB', words:'cv resume hr people operations human resources'},
-  {f:'Aditya_Jain_CV_Founders_Office.pdf', n:'CV · Programs & Founder’s Office', k:'cv', mode:'fo', pages:1, size:'86 KB', words:'cv resume founders office chief of staff programs program management'},
+  {f:'Aditya_Jain_CV_Founders_Office.pdf', n:'CV · Programs & Founder’s Office', k:'cv', mode:'fo', pages:1, size:'86 KB', words:'cv resume fo founders office chief of staff programs program management'},
   {f:'goSTOPS_JAS_Demand_Engine.pdf', n:'goSTOPS Demand Engine', k:'deck', pages:16, size:'3.5 MB', c:'gostops-jas-demand-engine', words:'gostops monsoon rain hostel demand occupancy deck strategy growth'},
   {f:'Creator_CFO_Deck.pdf', n:'Creator CFO', k:'deck', pages:10, size:'664 KB', c:'creator-cfo', words:'creator cfo pricing income tiers deck strategy'},
   {f:'Startup_Success_Myth_vs_Reality.pdf', n:'Startup Success: myth vs reality', k:'deck', pages:10, size:'587 KB', c:'startup-success-myth-vs-reality', words:'startup success metrics analysis data revenue followers deck'}
@@ -1732,7 +1737,9 @@ const Doodle = (() => {
     $$('.lb').forEach(b => b.setAttribute('aria-expanded', 'false'));
     $('#dsheet').innerHTML = html; hero.classList.add('picked'); $('#dsheet').hidden = false;
   }
-  return {open, openItem, close, sheet, seen};
+  // re-render the 'next stop' card if it is showing (its wording follows the pitch)
+  function refreshNext(){ if($('#dsheet').hidden || !hero.classList.contains('picked') || !curL || curL.proj || !STOPS[curL.stop].team || $('#dsheet .ovc')) return; if(sel >= 0) open(sel); else open(-1, curL); }
+  return {open, openItem, close, sheet, seen, refreshNext};
 })();
 
 /* =====================================================================
@@ -1847,7 +1854,7 @@ const MapUI = (() => {
     tw = requestAnimationFrame(step);
   }
   const stopX = i => sAt(i) + (i === NS - 1 ? .3 : D*.45);
-  ['wheel', 'touchstart'].forEach(ev => addEventListener(ev, () => { if(tw){ cancelAnimationFrame(tw); tw = 0; twTo = -1; state = ''; } if(tour) setTour(false); }, {passive: true}));
+  ['wheel', 'touchstart'].forEach(ev => addEventListener(ev, () => { pendingGo = null; if(tw){ cancelAnimationFrame(tw); tw = 0; twTo = -1; state = ''; } if(tour) setTour(false); }, {passive: true}));
   function go(i, p, fromTour){
     if(!fromTour) setTour(false);
     proj = p || (STOPS[i].mu ? proj : null);
@@ -1880,17 +1887,17 @@ const MapUI = (() => {
   new IntersectionObserver(([e]) => { if(e.isIntersecting) begin(); }, {threshold: .35}).observe($('#maps'));
 
   // wiring
-  $('#steps').addEventListener('click', e => { const b = e.target.closest('[data-stop]'); if(b){ go(+b.dataset.stop); $('#mbar').classList.remove('open'); } });
+  $('#steps').addEventListener('click', e => { const b = e.target.closest('[data-stop]'); if(b){ go(+b.dataset.stop); $('#mbar').classList.remove('open'); document.body.classList.remove('stopsopen'); } });
   place.addEventListener('click', e => {
     const n = e.target.closest('[data-nav]'); if(n){ go(+n.dataset.nav); return; }
     const pr = e.target.closest('[data-proj]'); if(pr){ proj = pr.dataset.proj; card(cur); if(api) api.spotlight(proj); return; }
     if(e.target.closest('[data-lost]')){ setTour(false); lost(); return; }
     if(e.target.closest('.x')){ place.classList.toggle('min'); if(api) api.card(!place.classList.contains('min')); }
   });
-  $('#autoBtn').addEventListener('click', () => setTour(!tour));
+  $('#autoBtn').addEventListener('click', () => tour ? setTour(false) : MapUI.tour());
   $('#dreamSkip').addEventListener('click', endDream);
   $('#ovBtn').addEventListener('click', () => { if(!api) return; const on = !$('#ovBtn').classList.contains('on'); $('#ovBtn').classList.toggle('on', on); setTour(false); api.overview(on); if(on){ clearTimeout(dreamT); $('#maps').classList.remove('dream', 'dreamtext'); place.classList.remove('on'); api.card(false); status('Overview: the whole route', false); } else if(cur >= 0) arrive(cur); });
-  $('#tg').addEventListener('click', () => { const o = $('#mbar').classList.toggle('open'); $('#tg').setAttribute('aria-expanded', o); });
+  $('#tg').addEventListener('click', () => { const o = $('#mbar').classList.toggle('open'); $('#tg').setAttribute('aria-expanded', o); document.body.classList.toggle('stopsopen', o); });
   // honk, postcards, a light for the last stop, and a New Year countdown
   $('#honkBtn').addEventListener('click', () => { if(api) api.honk(); });
   window.addEventListener('keydown', e => { if((e.key === 'h' || e.key === 'H') && document.body.classList.contains('inmap') && !e.target.closest('input, textarea') && api) api.honk(); });
@@ -1938,7 +1945,7 @@ const MapUI = (() => {
       else setTour(true);
     },
     // [code 6] stop the car mid-drive too, so a scroll elsewhere isn't fought by the drive animation
-    stop(){ setTour(false); if(tw){ cancelAnimationFrame(tw); tw = 0; twTo = -1; state = ''; } },
+    stop(){ pendingGo = null; setTour(false); if(tw){ cancelAnimationFrame(tw); tw = 0; twTo = -1; state = ''; } },
     // jump into the map and open postcard mode once the city is ready
     photo(){
       if(failed) return false;
@@ -1949,6 +1956,7 @@ const MapUI = (() => {
     focusCard(){
       let n = 0; const t = setInterval(() => { if(++n > 80){ clearInterval(t); return; } if(!tw && place.classList.contains('on') && document.body.classList.contains('inmap')){ clearInterval(t); place.focus({preventScroll: true}); } }, 250);
     },
+    refresh(){ if(cur === STOPS.length - 1 && place.classList.contains('on')) card(cur); },
     get failed(){ return failed; }
   };
 })();
@@ -3402,10 +3410,11 @@ const Apps = (() => {
   }
   function place(){
     const r = btn.getBoundingClientRect(), w = panel.offsetWidth;
-    panel.style.top = Math.round(r.bottom + 8) + 'px';
     panel.style.left = Math.round(Math.max(12, Math.min(innerWidth - w - 12, r.right - w + 4))) + 'px';
-    const vh = window.visualViewport ? visualViewport.height : innerHeight;
-    panel.style.maxHeight = Math.round(Math.min(560, vh - r.bottom - 20)) + 'px';
+    const vv = window.visualViewport, vTop = vv ? vv.offsetTop : 0, vBot = vv ? vv.offsetTop + vv.height : innerHeight;
+    const below = vBot - r.bottom - 20, above = r.top - vTop - 20;
+    if(below >= 240 || below >= above){ panel.style.maxHeight = Math.round(Math.max(160, Math.min(560, below))) + 'px'; panel.style.top = Math.round(r.bottom + 8) + 'px'; }
+    else { const mh = Math.round(Math.max(160, Math.min(560, above))); panel.style.maxHeight = mh + 'px'; panel.style.top = Math.round(Math.max(vTop + 12, r.top - 8 - Math.min(panel.scrollHeight, mh))) + 'px'; }
   }
   function open(b){
     btn = b; render(); panel.hidden = false; place(); y0 = scrollY;
@@ -3446,6 +3455,7 @@ const Apps = (() => {
   });
   document.addEventListener('click', e => { if(!panel.hidden && !e.target.closest('#apps')) close(false); });
   addEventListener('resize', () => { if(!panel.hidden) place(); });
+  if(window.visualViewport) visualViewport.addEventListener('resize', () => { if(!panel.hidden) place(); });
   addEventListener('scroll', () => { if(!panel.hidden && Math.abs(scrollY - y0) > 80) close(false); }, {passive: true});
   return {open, close};
 })();
@@ -3465,7 +3475,7 @@ const Serp = (() => {
   HISTORY.forEach(g => { if(g.stop === undefined) return; g.items.forEach(i => {
     const pr = g.stop === 5 ? PROJ.find(p => p.id === i.u) : null, st = STOPS[g.stop];
     ENTRIES.push({ic: i.ic, title: i.q, snip: i.did, href: i.href, l: i.l, stop: g.stop, proj: pr ? pr.id : null, u: i.u, site: g.g,
-      hay: [i.q, strip(i.did), g.g, pr ? pr.name + ' ' + pr.words : st.name + ' ' + st.words].join(' ').toLowerCase().replace(/&amp;/g, '&')});
+      hay: [i.q, strip(i.did), g.g, g.stop === 5 ? (pr ? pr.sub : '') + ' pgp 2026–27' : g.s, pr ? pr.name + ' ' + pr.words : st.name + ' ' + st.words].join(' ').toLowerCase().replace(/&amp;/g, '&')});
   }); });
   const FHAY = FILES.map(x => (x.n + ' ' + x.words + ' pdf file deck').toLowerCase());
   // the map: every stop, plus each project at the Masters' Union stop
@@ -3508,13 +3518,17 @@ const Serp = (() => {
     });
     return changed ? out.join(' ') : null;
   }
-  let tab = 'all', lastQ = '', after = null;
+  let tab = 'all', lastQ = '', lastExact = false, after = null;
   const esc = t => t.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   function mark(html, terms){
     const ts = terms.filter(t => t.length > 1);
     if(!ts.length) return html;
-    const rx = new RegExp('(' + ts.map(escRe).join('|') + ')', 'ig');
-    return html.split(/(<[^>]+>)/).map(p => p.startsWith('<') ? p : p.replace(rx, '<mark>$1</mark>')).join('');
+    const sh = ts.filter(t => t.length <= 3).map(escRe), lg = ts.filter(t => t.length > 3).map(escRe), parts = [];
+    if(sh.length) parts.push('(^|[^a-z0-9])(' + sh.join('|') + ')(?![a-z0-9])');
+    if(lg.length) parts.push('()(' + lg.join('|') + ')');
+    const rx = new RegExp(parts.join('|'), 'ig');
+    const wrap = (...a) => { const c = a.slice(1, -2); for(let k = 0; k < c.length; k += 2) if(c[k + 1] !== undefined) return (c[k] || '') + '<mark>' + c[k + 1] + '</mark>'; return a[0]; };
+    return html.split(/(<[^>]+>)/).map(p => p.startsWith('<') ? p : p.replace(rx, wrap)).join('');
   }
   function result(e, terms){
     const chips = (visited.has(e.stop) ? '<span class="chip drove">🚗 YOU DROVE PAST THIS</span>' : '') + (e.u && unlocked.has(e.u) ? '<span class="chip">✓ YOU JUMPED THIS ONE</span>' : '');
@@ -3537,7 +3551,7 @@ const Serp = (() => {
       <div class="sr-m"><button type="button" data-drive="${m.i}" data-proj="${m.proj || ''}">🚗 Drive there</button></div></div>`;
   }
   function run(q, t, exact){
-    lastQ = q; if(t) tab = t;
+    lastQ = q; lastExact = !!exact; if(t) tab = t;
     $$('.sp-tabs [data-tab]').forEach(b => { const on = b.dataset.tab === tab; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
     main.setAttribute('aria-labelledby', 'spT-' + tab);
     const t0 = performance.now();
@@ -3565,7 +3579,7 @@ const Serp = (() => {
       h += r.stops.length ? r.stops.map(m => stopRes(m, terms)).join('') : none(orig);
     }
     $('#spLive').textContent = `About ${n} result${n === 1 ? '' : 's'}` + (auto ? `. Showing results for ${fix}` : fix ? `. Did you mean ${fix}?` : '');
-    main.innerHTML = h + '<p class="sp-af">An independent concept by Aditya Jain · not affiliated with Google. Every number is from his CV and case files.</p>';
+    main.innerHTML = h + '<p class="sp-af">An independent concept by Aditya Jain · not affiliated with Google. Every figure about his work is from his CV and case files.</p>';
     box.scrollTop = 0;
   }
   function none(q){
@@ -3592,7 +3606,7 @@ const Serp = (() => {
   box.addEventListener('click', e => {
     const c = e.target.closest('[data-spclose]'); if(c){ e.preventDefault(); close(); return; }
     if(e.target.closest('.sp-clr')){ inp.value = ''; inp.focus(); return; }
-    const tb = e.target.closest('[data-tab]'); if(tb){ run(lastQ, tb.dataset.tab); $(`.sp-tabs [data-tab="${tb.dataset.tab}"]`).focus(); return; }
+    const tb = e.target.closest('[data-tab]'); if(tb){ run(lastQ, tb.dataset.tab, lastExact); $(`.sp-tabs [data-tab="${tb.dataset.tab}"]`).focus(); return; }
     const dq = e.target.closest('[data-q]'); if(dq){ inp.value = dq.dataset.q; run(dq.dataset.q, undefined, 'exact' in dq.dataset); if(matchMedia('(pointer:fine)').matches) inp.focus({preventScroll: true}); return; }
     const o = e.target.closest('[data-open]'); if(o){ const st = +o.dataset.open, pr = o.dataset.proj || null; close(() => { $('#doodle').scrollIntoView({behavior: 'auto'}); Doodle.openItem(st, pr); focusEl($('#dsheet .dx')); }); return; }
     const dv = e.target.closest('[data-drive]'); if(dv){ const st = +dv.dataset.drive, pr = dv.dataset.proj || null; close(() => { MapUI.goFromAbove(st, pr); MapUI.focusCard(); }); return; }
@@ -3601,7 +3615,7 @@ const Serp = (() => {
   $('.sp-tabs').addEventListener('keydown', e => {
     const tabs = $$('.sp-tabs [data-tab]'), i = tabs.indexOf(document.activeElement); if(i < 0) return;
     const j = {ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1}[e.key];
-    if(j === undefined) return; e.preventDefault(); run(lastQ, tabs[j].dataset.tab); tabs[j].focus();
+    if(j === undefined) return; e.preventDefault(); run(lastQ, tabs[j].dataset.tab, lastExact); tabs[j].focus();
   });
   box.addEventListener('keydown', e => {
     if(e.key === 'Tab'){ const f = $$('#serp a[href], #serp button, #serp input, #serp summary').filter(x => x.offsetParent !== null); if(!f.length) return;
@@ -3753,6 +3767,7 @@ function applyGMode(m, user){
   const cv = $('#cvs'); if(cv && cv.children.length === 2){ const [a, b] = cv.children; const hrFirst = a.href.includes('HR_Org'); if((m === 'fo') === hrFirst) cv.appendChild(a); }
   const nums = $('.nums'); if(nums){ const by = k => nums.querySelector(`[data-k="${k}"]`); (m === 'fo' ? ['b', 'p', 'f', 's'] : ['s', 'f', 'b', 'p']).forEach(k => { const el = by(k); if(el) nums.appendChild(el); }); }
   renderPAA(); if(!$('#dsheet').hidden && $('#doodle').classList.contains('picked') && $('#dsheet .ovc')) openOverview();
+  Doodle.refreshNext(); MapUI.refresh();
   if(user){ renderResults(); const u = new URL(location.href); if(m === 'fo') u.searchParams.set('mode', 'fo'); else u.searchParams.delete('mode'); history.replaceState(history.state, '', u); }
 }
 (() => { const nums = $$('.nums button'), keys = ['s', 'b', 'p', 'f']; nums.forEach((b, i) => { if(keys[i]) b.dataset.k = keys[i]; }); })();
