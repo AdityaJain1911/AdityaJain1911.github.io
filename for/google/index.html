@@ -7,6 +7,18 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Aditya Jain: a Doodle, a drive, a game and a history (an independent concept)</title>
 <meta name="description" content="An independent concept by Aditya Jain: a Doodle made of coloured beads, a 3D drive through his career, an offline game and his search history. Not affiliated with Google.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='18' cy='18' r='13' fill='%231A66E0'/%3E%3Ccircle cx='46' cy='18' r='13' fill='%23E0251B'/%3E%3Ccircle cx='18' cy='46' r='13' fill='%23F7B500'/%3E%3Ccircle cx='46' cy='46' r='13' fill='%231E8E3E'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aditya Jain, portfolio">
+<meta property="og:title" content="Should Google hire Aditya Jain? The 30-second answer">
+<meta property="og:description" content="People Operations pitch from an HR MBA, class of 2027: a 600+ employee survey that changed a review policy, ~100 exit interviews analysed, a live product. An independent concept, not affiliated with Google.">
+<meta property="og:url" content="https://adityajain1911.github.io/for/google/">
+<meta property="og:image" content="https://adityajain1911.github.io/for/google/og-hr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aditya Jain's name in coloured beads, with the line: should Google hire Aditya Jain?">
+<meta name="twitter:card" content="summary_large_image">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +34,8 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 html,body{margin:0}
-body{background:#fff;color:var(--ink);font:14px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html,body{overflow-x:clip}
+body{background:#fff;color:var(--ink);font:14px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:var(--link)}
 button{font:inherit}
 [hidden]{display:none!important}
@@ -42,9 +55,9 @@ kbd{padding:1px 6px;border:1px solid #CCC;border-bottom-width:2px;border-radius:
 /* ---------- the rail: where you are in the story ---------- */
 .rail{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:14px}
 .rail a{display:flex;align-items:center;justify-content:flex-end;gap:10px;text-decoration:none;color:var(--ink);font-size:.76rem}
-.rail a span{opacity:0;transform:translateX(6px);transition:.25s var(--ease);background:#fff;padding:3px 9px;border-radius:99px;box-shadow:0 1px 5px rgba(0,0,0,.18);white-space:nowrap}
+.rail a span{opacity:0;transform:translateX(6px);transition:opacity .2s var(--ease),transform .2s var(--ease);background:#fff;padding:3px 9px;border-radius:99px;box-shadow:0 1px 5px rgba(0,0,0,.18);white-space:nowrap}
 .rail a:hover span,.rail a:focus-visible span{opacity:1;transform:none}
-.rail i{width:11px;height:11px;border-radius:50%;border:2px solid #BDC1C6;background:#fff;transition:.3s var(--ease);box-shadow:0 0 0 2px rgba(255,255,255,.8)}
+.rail i{width:11px;height:11px;border-radius:50%;border:2px solid #BDC1C6;background:#fff;transition:transform .25s var(--ease),background-color .25s,border-color .25s;box-shadow:0 0 0 2px rgba(255,255,255,.8)}
 .rail a.on i{background:var(--c);border-color:var(--c);transform:scale(1.35)}
 
 /* ---------- 1. the Doodle ---------- */
@@ -64,10 +77,14 @@ kbd{padding:1px 6px;border:1px solid #CCC;border-bottom-width:2px;border-radius:
 .cap b{color:var(--ink);font-weight:normal}
 .box{width:min(584px,100%);height:48px;display:flex;align-items:center;gap:12px;padding:0 18px;border:1px solid var(--line);border-radius:99px;background:#fff;transition:box-shadow .2s}
 .box:hover,.box:focus-within{box-shadow:0 1px 6px rgba(32,33,36,.28);border-color:transparent}
+.box:focus-within,.hsearch:focus-within{outline:2px solid #1A73E8;outline-offset:2px}
+.tod-night .box:focus-within,.tod-night .hsearch:focus-within{outline-color:#8AB4F8}
 .box input{flex:1;min-width:0;border:0;outline:none;font:16px var(--sans);color:var(--ink);background:none}
 .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:24px 0 18px}
 .btns button{background:#F8F9FA;border:1px solid #F8F9FA;border-radius:6px;color:#3C4043;font-size:14px;padding:0 16px;height:36px;cursor:pointer}
 .btns button:hover{border-color:var(--line);box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.via{margin:0 auto 8px;max-width:560px;font-size:14px;color:var(--muted);text-align:center}
+.via b{color:var(--ink)}
 .offered{font-size:.84rem;color:#4D5156;text-align:center;margin:0}
 .offered a{margin:0 4px}
 .mode-fo .m-hr,html:not(.mode-fo) .m-fo{display:none!important}
@@ -76,15 +93,13 @@ kbd{padding:1px 6px;border:1px solid #CCC;border-bottom-width:2px;border-radius:
 .offered button[aria-pressed="true"]::before{content:"✓ ";color:#188038}
 /* the Doodle comes alive */
 .blobs{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-.blobs i{position:absolute;width:56vmax;height:56vmax;border-radius:50%;opacity:.16;animation:drift 22s ease-in-out infinite alternate;will-change:transform}
+.blobs i{position:absolute;width:56vmax;height:56vmax;border-radius:50%;opacity:.16}
 .blobs i:nth-child(1){background:radial-gradient(closest-side,var(--blue),transparent);left:-14vmax;top:-12vmax}
 .blobs i:nth-child(2){background:radial-gradient(closest-side,var(--red),transparent);right:-16vmax;top:6vmax;animation-delay:-6s;animation-duration:26s}
 .blobs i:nth-child(3){background:radial-gradient(closest-side,var(--yellow),transparent);left:18vmax;bottom:-24vmax;animation-delay:-11s;opacity:.15}
 .blobs i:nth-child(4){background:radial-gradient(closest-side,var(--green),transparent);right:8vmax;bottom:-20vmax;animation-delay:-3s;animation-duration:30s}
 @keyframes drift{50%{transform:translate(6vmax,4vmax) scale(1.12)}100%{transform:translate(-4vmax,7vmax) scale(.95)}}
-.heroin,.cue{position:relative;z-index:1}
-#doodle.picked .cue{opacity:0;pointer-events:none}
-.cue{transition:opacity .3s}
+.heroin{position:relative;z-index:1}
 .ripple{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:3px solid var(--c);pointer-events:none;animation:rip .85s var(--ease) forwards}
 @keyframes rip{from{transform:scale(.4);opacity:.9}to{transform:scale(11);opacity:0}}
 .below{display:grid;width:min(600px,100%);justify-items:center}
@@ -110,12 +125,9 @@ kbd{padding:1px 6px;border:1px solid #CCC;border-bottom-width:2px;border-radius:
 .dnav>button{border:0;background:none;color:var(--link);font-size:1.1rem;cursor:pointer;padding:4px 10px;border-radius:99px}
 .dnav>button:hover{background:#E8F0FE}
 .dts{display:flex;gap:6px}
-.dt{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font:600 .8rem var(--word);color:var(--muted);cursor:pointer;transition:.2s}
+.dt{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font:600 .8rem var(--word);color:var(--muted);cursor:pointer;transition:transform .15s cubic-bezier(.2,0,0,1),background-color .15s,border-color .15s,color .15s}
 .dt.seen{border-color:var(--c);color:var(--c)}
 .dt.on{background:var(--c);border-color:var(--c);color:#fff;transform:scale(1.1)}
-.cue{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--muted);font-size:.8rem;text-decoration:none;white-space:nowrap}
-.cue i{width:22px;height:34px;border:2px solid #BDC1C6;border-radius:12px;position:relative}
-.cue i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--blue);animation:wheel 1.6s infinite}
 @keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
 
 /* ---------- 2. the drive ---------- */
@@ -174,7 +186,7 @@ kbd{padding:1px 6px;border:1px solid #CCC;border-bottom-width:2px;border-radius:
 .scale i{display:inline-block;width:46px;height:6px;border:2px solid var(--muted);border-top:0}
 .lightb{display:none}
 #maps.atlast .lightb{display:inline-flex;background:#FFF3E0;color:#B45309}
-.nyc{font-size:.8rem;font-weight:600;color:#fff;background:linear-gradient(90deg,#1A73E8,#A142F4);padding:9px 13px;border-radius:99px;box-shadow:0 1px 6px rgba(0,0,0,.18)}
+.nyc{font-size:.8rem;font-weight:600;color:#fff;background:#1A73E8;padding:9px 13px;border-radius:99px;box-shadow:0 1px 6px rgba(0,0,0,.18)}
 .pframe,.pbar{display:none}
 #maps.photo .pframe{display:block;position:absolute;inset:14px;z-index:4;pointer-events:none;border:10px solid #fff;border-radius:6px;box-shadow:0 2px 18px rgba(0,0,0,.25)}
 .pcap{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:2px;background:rgba(255,255,255,.93);padding:9px 15px;border-radius:10px;font-family:Poppins,Arial,sans-serif;color:#202124}
@@ -192,13 +204,13 @@ kbd{padding:1px 6px;border:1px solid #CCC;border-bottom-width:2px;border-radius:
 .band::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.35),transparent 45%),repeating-linear-gradient(135deg,rgba(255,255,255,.08) 0 10px,transparent 10px 20px)}
 .band .em{position:absolute;right:16px;top:12px;font-size:46px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.2));animation:float 3.5s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-6px) rotate(-4deg)}}
-.band .k{position:relative;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.band .k{position:relative;font-size:.78rem;opacity:.92}
 .band h3{position:relative;font:600 1.5rem/1.15 var(--word);margin:2px 0 2px}
 .band span{position:relative;font-size:.84rem;opacity:.95}
 .band .x{position:absolute;left:12px;top:10px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.25);color:inherit;cursor:pointer;display:none}
 .pbody{padding:14px 18px 16px}
 .q{font-size:1.04rem;margin:0 0 8px;color:var(--ink)}
-.q small{display:block;font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.q small{display:block;font-size:.78rem;color:var(--muted);margin-bottom:2px}
 .pbody p{margin:0 0 12px;color:#3C4043;font-size:.92rem}
 .stats{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
 .stats div{flex:1 1 90px;background:#F8F9FA;border-radius:12px;padding:10px 12px;animation:rise .6s var(--ease) both}
@@ -213,7 +225,7 @@ kbd{padding:1px 6px;border:1px solid #CCC;border-bottom-width:2px;border-radius:
 .pnav button.go{background:var(--link);color:#fff;border-radius:99px;padding:8px 14px}
 .pnav button:disabled{visibility:hidden}
 .projs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:0 0 10px}
-.proj{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 4px;cursor:pointer;font-size:.74rem;color:var(--ink);transition:.2s}
+.proj{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 4px;cursor:pointer;font-size:.74rem;color:var(--ink);transition:background-color .15s,border-color .15s,box-shadow .15s}
 .proj span{font-size:20px}
 .proj:hover{background:#F8F9FA}
 .proj.on{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c);background:#FEF7E0}
@@ -230,14 +242,14 @@ kbd{padding:1px 6px;border:1px solid #CCC;border-bottom-width:2px;border-radius:
 .signal{position:absolute;inset:0;z-index:6;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .35s}
 .signal div{background:#202124;color:#fff;padding:14px 20px;border-radius:14px;font-size:1rem;display:flex;gap:12px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.35)}
 .mbar,.mtools,.labels{transition:opacity .8s}
-.lbx{position:absolute;left:0;right:0;height:0;background:#04060D;z-index:5;transition:height 1.4s var(--ease);pointer-events:none}
-.lbx.t{top:0} .lbx.b{bottom:0}
+.lbx{position:absolute;left:0;right:0;height:10vh;background:#04060D;z-index:5;transform:scaleY(0);transition:transform 1.2s var(--ease);pointer-events:none}
+.lbx.t{top:0;transform-origin:top} .lbx.b{bottom:0;transform-origin:bottom}
 .dreamcap{position:absolute;left:0;right:0;top:50%;transform:translateY(-62%);z-index:6;text-align:center;color:#fff;pointer-events:none;opacity:0;transition:opacity .9s;padding:0 20px}
 .dreamcap p{margin:0 0 10px;font:500 clamp(1.05rem,2.4vw,1.6rem)/1.25 var(--word);opacity:0;transform:translateY(12px);transition:opacity 1.2s, transform 1.2s var(--ease);text-shadow:0 2px 24px rgba(66,133,244,.7)}
-.dreamcap p.big{font:600 clamp(1.8rem,5vw,3.4rem)/1.1 var(--word);margin-top:18px;background:linear-gradient(90deg,#8AB4F8,#F28B82,#FDD663,#81C995);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 18px rgba(138,180,248,.45))}
+.dreamcap p.big{font:600 clamp(1.8rem,5vw,3.4rem)/1.1 var(--word);margin-top:18px;color:#fff;text-shadow:none;filter:drop-shadow(0 2px 18px rgba(138,180,248,.45))}
 .dreamcap p.big small{display:block;font:400 .9rem var(--sans);color:rgba(255,255,255,.75);margin-top:10px;letter-spacing:.04em}
 .dreamcap button{pointer-events:auto;margin-top:18px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:6px 14px;font-size:.8rem;cursor:pointer;opacity:0;transition:opacity .8s 1.5s}
-#maps.dreamtext .lbx{height:10vh}
+#maps.dreamtext .lbx{transform:none}
 #maps.dreamtext .dreamcap{opacity:1}
 #maps.dreamtext .dreamcap p:nth-child(1){opacity:1;transform:none;transition-delay:1.2s}
 #maps.dreamtext .dreamcap p:nth-child(2){opacity:1;transform:none;transition-delay:2.6s}
@@ -277,7 +289,8 @@ kbd{padding:1px 6px;border:1px solid #CCC;border-bottom-width:2px;border-radius:
 .unlocks h3{font:500 1rem var(--sans);color:#202124;margin:20px 0 10px}
 .unlocks h3 span{color:var(--muted);font-weight:400}
 .ugrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.uc{padding:12px;border-radius:12px;border:1px dashed #CFCFCF;font-size:.82rem;color:#9AA0A6;min-height:92px}
+.uc{padding:12px;border-radius:12px;border:1px dashed #BDC1C6;font-size:.82rem;color:#5F6368;min-height:92px}
+.uc:not(.on) small{display:block;margin-top:4px;font-size:.75rem;color:#70757A}
 .uc.on{border:1px solid var(--line);color:var(--ink);background:#fff;box-shadow:0 1px 3px rgba(60,64,67,.12);animation:pop .45s var(--ease)}
 .uc s{display:block;color:var(--muted);font-size:.76rem;margin-bottom:4px}
 .uc b{display:block;font-size:.88rem;margin-bottom:2px}
@@ -296,7 +309,7 @@ kbd{padding:1px 6px;border:1px solid #CCC;border-bottom-width:2px;border-radius:
 .hbody{display:grid;grid-template-columns:minmax(0,740px) 300px;gap:28px;justify-content:center;padding:22px 24px 40px}
 .intro{margin:0 0 16px;font-size:1.02rem}
 .intro small{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}
-.back{display:inline-block;font:600 .74rem var(--word);letter-spacing:.06em;text-transform:uppercase;color:#137333;background:#E6F4EA;border-radius:99px;padding:3px 10px;margin-bottom:8px}
+.back{display:inline-block;font:600 .8rem var(--word);color:#137333;background:#E6F4EA;border-radius:99px;padding:3px 10px;margin-bottom:8px}
 .day{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:16px;overflow:hidden;opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 #history.in .day{opacity:1;transform:none}
 .day h2{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin:0;padding:14px 20px 10px;font:bold .92rem var(--sans)}
@@ -333,7 +346,7 @@ kbd{padding:1px 6px;border:1px solid #CCC;border-bottom-width:2px;border-radius:
 .f{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;padding:8px 6px;border-radius:12px;transition:background .2s}
 .f:hover{background:#F8F9FA}
 .f i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-style:normal;font-size:16px}
-.f small{display:block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:1px}
+.f small{display:block;font-size:.75rem;color:var(--muted);margin-bottom:1px}
 .f b{display:block;font-size:.9rem;line-height:1.3;color:var(--ink)}
 .f span{display:block;font-size:.8rem;line-height:1.35;color:var(--muted);margin-bottom:4px}
 .f .row{position:relative;padding-left:12px;margin:2px 0 6px}
@@ -345,13 +358,13 @@ kbd{padding:1px 6px;border:1px solid #CCC;border-bottom-width:2px;border-radius:
 .cvs a{display:flex;gap:8px;align-items:center;padding:9px 10px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);font-size:.8rem;line-height:1.25;transition:border-color .2s, box-shadow .2s}
 .cvs a:hover{border-color:#AECBFA;box-shadow:0 1px 6px rgba(26,115,232,.18)}
 .cvs i{font-style:normal}
-.cvs small{display:block;color:var(--link);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase}
+.cvs small{display:block;color:var(--link);font-size:.75rem}
 .pc dt{display:inline;font-weight:bold}
 .pc dd{display:inline;margin:0}
 .cbd{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-size:.86rem;color:var(--muted)}
 .cbd b{display:block;color:var(--ink);font-size:.92rem;margin-bottom:4px}
 .cbd .linkbtn{margin-top:10px}
-dialog{border:0;border-radius:16px;padding:0;width:min(440px,calc(100vw - 32px));box-shadow:0 8px 30px rgba(0,0,0,.25)}
+dialog{border:0;border-radius:16px;padding:0;width:min(440px,calc(100% - 32px));box-shadow:0 8px 30px rgba(0,0,0,.25)}
 dialog::backdrop{background:rgba(32,33,36,.45)}
 .dlg{padding:22px 24px}
 .dlg h3{font:400 1.3rem var(--sans);margin:0 0 6px}
@@ -361,11 +374,11 @@ dialog::backdrop{background:rgba(32,33,36,.45)}
 .dlg .row{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;flex-wrap:wrap}
 .dlg .row a,.dlg .row button{padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:#fff;color:#1A73E8;font:.9rem var(--sans);text-decoration:none;cursor:pointer}
 .dlg .row .primary{background:#1A73E8;border-color:#1A73E8;color:#fff}
-footer{background:#F2F2F2;color:#70757A;font-size:.84rem}
+footer{background:#F2F2F2;color:#5F6368;font-size:.84rem}
 footer .r1{padding:12px 24px;border-bottom:1px solid var(--line)}
 footer .r2{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;padding:12px 24px}
 footer nav{display:flex;gap:20px;flex-wrap:wrap}
-footer a{color:#70757A;text-decoration:none}
+footer a{color:#4D5156;text-decoration:none}
 footer a:hover{text-decoration:underline}
 
 @media (max-width:1000px){
@@ -475,23 +488,23 @@ footer a:hover{text-decoration:underline}
 /* the map card under the Doodle: small, and always fully on screen */
 .heroin{padding-bottom:5vh}
 .peek{display:flex;align-items:center;gap:12px;margin-top:16px;width:min(330px,100%);padding:6px 12px 6px 6px;text-decoration:none;color:var(--ink);background:#fff;border-radius:14px;box-shadow:0 2px 12px rgba(60,64,67,.16),0 0 0 1px rgba(60,64,67,.08);transition:transform .3s var(--ease),box-shadow .3s,opacity .3s;text-align:left}
-.peek:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(60,64,67,.24)}
+.peek:hover{box-shadow:0 10px 28px rgba(60,64,67,.24)}
 .peek .pv{position:relative;flex:none;width:118px;height:66px;border-radius:9px;overflow:hidden;background:linear-gradient(180deg,#9CC8FF,#E3EEF9 70%,#E9EDE2 70%)}
 .peek canvas{display:block;width:100%;height:100%}
 .peek .pk{display:flex;flex-direction:column;gap:2px;font-size:.86rem;line-height:1.25}
 .peek .pk b{font-weight:600}
 .peek .pk small{color:#5F6368;font-size:.76rem}
-.peek>i{margin-left:auto;width:28px;height:28px;flex:none;border-radius:50%;background:#1A73E8;color:#fff;display:grid;place-items:center;font-style:normal;font-size:.85rem;animation:nudge 1.6s ease-in-out infinite}
+.peek>i{margin-left:auto;width:28px;height:28px;flex:none;border-radius:50%;background:#1A73E8;color:#fff;display:grid;place-items:center;font-style:normal;font-size:.85rem}
 @keyframes nudge{50%{transform:translateY(3px)}}
 .peek .live{position:absolute;top:5px;left:5px;background:rgba(32,33,36,.72);color:#fff;font-size:.6rem;padding:1px 6px;border-radius:99px;display:flex;align-items:center;gap:4px}
-.peek .live::before{content:"";width:5px;height:5px;border-radius:50%;background:#EA4335;animation:blink 1.2s infinite}
+.peek .live::before{content:"";width:5px;height:5px;border-radius:50%;background:#EA4335}
 @keyframes blink{50%{opacity:.25}}
 .tod-night .peek{--ink:#202124}
 /* real numbers, one tap from the story behind each */
 .nums{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:-8px 0 18px;width:max-content;max-width:calc(100vw - 40px)}
 .nums button{display:inline-flex;align-items:baseline;gap:5px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.75);color:var(--muted);font:13px var(--sans);cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}
 .nums button b{color:var(--ink);font-weight:600;font-size:14px}
-.nums button:hover{border-color:#AECBFA;box-shadow:0 1px 6px rgba(26,115,232,.18);transform:translateY(-1px)}
+.nums button:hover{border-color:#AECBFA;box-shadow:0 1px 6px rgba(26,115,232,.18)}
 .tod-night #doodle .nums button{background:rgba(48,49,52,.8);border-color:#5F6368;color:#BDC1C6}
 .tod-night #doodle .nums button b{color:#E8EAED}
 /* shooting stars, only visible after dark */
@@ -500,15 +513,35 @@ footer a:hover{text-decoration:underline}
 @keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(-22deg)}1.5%{opacity:1}7%{opacity:0;transform:translate(-340px,138px) rotate(-22deg)}100%{opacity:0;transform:translate(-340px,138px) rotate(-22deg)}}
 @media (prefers-reduced-motion:reduce){.shoot{display:none}}
 @media (max-width:1000px){ .peek{width:calc(100% - 114px);max-width:330px;margin-right:114px} .peek .pk small{font-size:.72rem} }
+@media (max-width:700px){ .peek{width:100%;max-width:360px;margin-right:0} body:not(.inmap) .tod{right:auto;left:12px} body:not(.inmap) .tod .todp{right:auto;left:0} }
 @media (max-width:700px){ .peek{margin-top:12px} .peek .pv{width:96px;height:56px} .nums{gap:6px;margin:-10px 0 14px} .nums button{padding:5px 10px;font-size:12px} .nums button b{font-size:13px} }
 @media (max-height:760px) and (min-width:701px){ .btns{margin:16px 0 12px} .cap{margin:6px 0 16px} }
 
-/* once past the Doodle, the time pill tucks into the corner so it never covers text */
+/* the time pill never sits on text: in the corner while a card is open (desktop), hidden once past the Doodle */
+.tod{transition:opacity .2s,visibility .2s}
+body.pastdoodle:not(.inmap) .tod{opacity:0;visibility:hidden;pointer-events:none}
 @media (min-width:1001px){
-  .tod{transition:top .4s var(--ease),left .4s var(--ease),transform .4s var(--ease)}
-  body.pastdoodle:not(.inmap) .tod{top:calc(100% - 58px);left:16px;transform:none}
-  body.pastdoodle:not(.inmap) .tod .todp{top:auto;bottom:calc(100% + 8px);left:0;transform:none}
+  body:has(#doodle.picked):not(.inmap) .tod{top:auto;bottom:16px;left:auto;right:16px;transform:none}
+  body:has(#doodle.picked):not(.inmap) .tod .todp{top:auto;bottom:calc(100% + 8px);left:auto;right:0;transform:none}
 }
+@media (max-width:1000px){ body:has(#doodle.picked):not(.inmap) .tod{opacity:0;visibility:hidden;pointer-events:none} }
+
+/* ---------- polish from the unslop / Hallmark / genjutsu reviews ---------- */
+svg.ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;margin-right:6px} .pill svg.ic{margin-right:0}
+.pill:active,.btns button:active,.mbtn:active,.linkbtn:active,.nums button:active,.pc .acts a:active,.dacts .pill:active{transform:translateY(1px);filter:brightness(.96)}
+.stats span,.stats b,.sp-stat,.status,#count{font-variant-numeric:tabular-nums}
+.box input::placeholder{text-overflow:ellipsis}
+.tod-night #doodle .dc .pill:not(.blue){background:#fff;border-color:#DADCE0;color:#202124}
+@media (max-width:700px){ .garland{top:-12px} }
+/* genjutsu cast, "the letter becomes the card": the card unfolds out of the letter you picked */
+.hrest{transition:opacity .22s cubic-bezier(.2,0,0,1) .14s,transform .22s cubic-bezier(.2,0,0,1) .14s}
+#doodle.picked .hrest{transition:opacity .12s cubic-bezier(.4,0,1,1),transform .12s cubic-bezier(.4,0,1,1),visibility 0s .12s}
+.dsheet{transform:translateY(6px) scale(.985);transition:opacity .16s cubic-bezier(.4,0,1,1),transform .16s cubic-bezier(.4,0,1,1)}
+#doodle.picked .dsheet{transition:none}
+#doodle.picked .ptip{opacity:0}
+.dc::before{transform-origin:var(--bx,50%) 50%}
+.dc.fly .q{animation-delay:.12s}.dc.fly .dd{animation-delay:.16s}.dc.fly .stats{animation-delay:.2s}.dc.fly .dacts{animation-delay:.24s}
+.dlt-ghost{box-shadow:0 6px 18px rgba(60,64,67,.25)}
 /* ---------- night carries through the whole page ---------- */
 #offline,#history,footer,.note,.hhead,.day,.pc,.cbd,.empty,.game,.uc{transition:background-color .8s,border-color .8s,color .8s}
 .tod-night{color-scheme:dark}
@@ -530,7 +563,8 @@ footer a:hover{text-decoration:underline}
 .tod-night .ov button,.tod-night .ov a{background:#303134;border-color:#5F6368;color:#8AB4F8}
 .tod-night .ov .primary{background:#8AB4F8;border-color:#8AB4F8;color:#202124}
 .tod-night .toast{background:#E8EAED;color:#202124}
-.tod-night .uc{border-color:#5F6368;color:#80868B}
+.tod-night .uc{border-color:#5F6368;color:#BDC1C6}
+.tod-night .uc:not(.on) small{color:#9AA0A6}
 .tod-night .uc.on{background:#303134;border-color:#3C4043;color:#E8EAED;box-shadow:none}
 .tod-night .uc a,.tod-night .hi .meta a,.tod-night .pc .acts a,.tod-night .linkbtn,.tod-night .dlg .row a,.tod-night .dlg .row button{color:#8AB4F8}
 .tod-night #history{background:#17181B;color:var(--ink)}
@@ -576,7 +610,7 @@ footer a:hover{text-decoration:underline}
 .garland svg{position:absolute;inset:0;width:100%;height:100%}
 .garland .bulb{position:absolute;width:9px;height:13px;margin:-2px 0 0 -4.5px;border-radius:50% 50% 45% 45%;background:var(--c);box-shadow:0 0 6px 1px var(--c);transform-origin:50% 0;animation:tw 1.6s ease-in-out infinite alternate}
 .garland .bulb::before{content:"";position:absolute;left:2px;top:-3px;width:5px;height:4px;border-radius:1px;background:#5F6368}
-@keyframes tw{from{opacity:1;filter:brightness(1.15)}to{opacity:.45;filter:brightness(.8)}}
+@keyframes tw{from{opacity:1}to{opacity:.45}}
 .tod-night .garland .bulb{box-shadow:0 0 12px 3px var(--c)}
 .snowfx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .snowfx::before,.snowfx::after{content:"";position:absolute;left:0;right:0;top:-100%;height:200%;
@@ -593,7 +627,7 @@ footer a:hover{text-decoration:underline}
 .drift .sman{position:absolute;bottom:18px;width:52px;height:74px}
 .drift .sman.l{left:3%}.drift .sman.r{right:5%}
 .tod-night .drift .dr path:first-child{fill:#DCE6F2}
-.shat{position:absolute;left:0;top:0;width:60px;height:52px;pointer-events:none;z-index:2;transform-origin:50% 100%;transition:opacity .25s}
+.shat{position:absolute;left:0;top:0;width:60px;height:52px;pointer-events:none;z-index:2;transform:rotate(-12deg);transform-origin:50% 100%;transition:opacity .25s}
 .shat.off{opacity:0}
 @media (max-width:700px){ .sleigh{width:200px;height:60px;top:11%} .drift .sman{width:38px;height:54px;bottom:14px} .drift .sman.r{display:none} .garland{height:38px} }
 @media (prefers-reduced-motion:reduce){ .sleigh,.snowfx::before,.snowfx::after{animation:none} .sleigh{display:none!important} }
@@ -602,7 +636,7 @@ footer a:hover{text-decoration:underline}
 .todp{display:none!important;flex-direction:column;align-items:stretch;gap:12px;background:#fff;border-radius:18px;box-shadow:0 6px 28px rgba(0,0,0,.22);padding:14px 16px;width:318px;color:#202124}
 .tod.open .todp{display:flex!important}
 .tprow{display:grid;grid-template-columns:60px 1fr;align-items:center;gap:8px}
-.tpk{font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5F6368}
+.tpk{font-size:.78rem;font-weight:600;color:#5F6368}
 .tpin{display:flex;align-items:center;gap:6px;min-width:0}
 .tpin #todR{width:100%;min-width:0;flex:1}
 #todF:empty{display:none}
@@ -698,7 +732,7 @@ footer a:hover{text-decoration:underline}
 .tod-night .apps .ai{background:color-mix(in srgb,var(--c) 26%,#2D2E31)}
 .tod-night .apps .app small,.tod-night .apps .ah,.tod-night .apps h4{color:#BDC1C6}
 /* ---------- Aditya Drive ---------- */
-dialog.drive{width:min(980px,calc(100vw - 24px));max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px)}
+dialog.drive{width:min(980px,calc(100% - 24px));max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px)}
 .drv{display:flex;flex-direction:column;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px)}
 .drv header{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #E8EAED}
 .drv header .word{font-size:1.25rem}
@@ -860,15 +894,15 @@ dialog.drive{width:min(980px,calc(100vw - 24px));max-height:calc(100vh - 32px);m
 .tod-night .serp .paa{--ink:#E8EAED;--line:#3C4043;--crumb:#BDC1C6}
 @media (prefers-reduced-motion:reduce){ .serp{animation:none} }
 /* ---------- phone pass ---------- */
-.top .bk .bki,.skh .sm,.ov .tc,.skipd,.hacts{display:none}
+.skh .sm,.ov .tc,.hacts{display:none}
 .hacts{flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .tod-night .hacts .pill:not(.blue){background:#303134;border-color:#5F6368;color:#E8EAED}
 .tod-night .hacts .pill.blue{background:#8AB4F8;border-color:#8AB4F8;color:#202124}
 @media (pointer:coarse){ .ov .kb{display:none} .ov .tc{display:block} }
-@media (max-width:1000px){ .skipd{display:inline-flex} .hacts{display:flex} }
+@media (max-width:1000px){ .hacts{display:flex} }
 @media (max-width:700px){
   .top .bk{display:inline-flex;padding:7px 10px}
-  .top .bk .bkt{display:none} .top .bk .bki{display:inline}
+  .top .bk .bkx{display:none}
   .skh .lg{display:none} .skh .sm{display:inline}
   .note .nl{display:none}
   body.inmap .tod{bottom:calc(50% + 22px + var(--mtH, 34px))}
@@ -880,6 +914,9 @@ dialog.drive{width:min(980px,calc(100vw - 24px));max-height:calc(100vh - 32px);m
 #place:focus,#history .ttl:focus,#offline h2:focus,.sp-main:focus{outline:none}
 @media (max-width:420px){ .top .about{font-size:.8rem} .skh{padding:8px 10px} .hhead .pill .lg{display:none} .hhead .pill .sm{display:inline} }
 @media (prefers-reduced-motion:reduce){ .confetti,.fwfx,.holifx,.rainfx::before,.rainfx::after{animation:none!important;display:none!important} }
+/* quiet seasonal countdown: the name stays the loudest thing */
+#doodle .greet .fnote{background:none;padding:0;font-weight:500;color:var(--muted)}
+.tod-night #doodle .greet .fnote{background:none;color:#BDC1C6}
 </style>
 </head>
 <body>
@@ -892,7 +929,8 @@ dialog.drive{width:min(980px,calc(100vw - 24px));max-height:calc(100vh - 32px);m
     <div class="tprow"><span class="tpk">Weather</span><div class="wxr" id="wxr" role="radiogroup" aria-label="Weather"></div></div>
   </div>
 </div>
-<div class="note">An independent concept by Aditya Jain · not affiliated with Google<span class="nl"> · scroll: a Doodle, a drive, a game, a history</span></div>
+<noscript><p style="margin:0;padding:10px 16px;background:#FEF7E0;color:#3C4043;font-size:14px;text-align:center">This page needs JavaScript. Every project is also in the <a href="../../" style="color:#174EA6">full portfolio</a>.</p></noscript>
+<div class="note">An independent concept by Aditya Jain, not affiliated with Google.<span class="nl"> Scroll for a Doodle, a drive, a game and his history.</span></div>
 
 <nav class="rail" aria-label="Sections">
   <a href="#doodle" data-sec="doodle" style="--c:#4285F4"><span>The Doodle</span><i></i></a>
@@ -935,7 +973,7 @@ dialog.drive{width:min(980px,calc(100vw - 24px));max-height:calc(100vh - 32px);m
     <button class="about" type="button" id="aboutBtn">About this page</button>
     <div class="r">
       <a class="pill skh" href="#history"><span class="lg">Skip to his history →</span><span class="sm">History →</span></a>
-      <a class="pill blue bk" href="https://calendar.app.google/HAD9A9zRqpmHirF78" target="_blank" rel="noopener" aria-label="Book 15 minutes with Aditya"><span aria-hidden="true" class="bki">📅</span><span class="bkt">Book 15 min</span></a>
+      <a class="pill blue bk" href="https://calendar.app.google/HAD9A9zRqpmHirF78" target="_blank" rel="noopener" aria-label="Book 15 minutes with Aditya"><span class="bkt">Book<span class="bkx"> 15 min</span></span></a>
       <button class="appsb" type="button" aria-label="Aditya apps" aria-haspopup="dialog" aria-expanded="false" title="Aditya apps"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="5" cy="5" r="2.1"/><circle cx="12" cy="5" r="2.1"/><circle cx="19" cy="5" r="2.1"/><circle cx="5" cy="12" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="19" cy="12" r="2.1"/><circle cx="5" cy="19" r="2.1"/><circle cx="12" cy="19" r="2.1"/><circle cx="19" cy="19" r="2.1"/></g></svg></button>
       <img class="avatar" src="../../aditya-headshot.jpg" alt="Aditya Jain">
     </div>
@@ -946,15 +984,17 @@ dialog.drive{width:min(980px,calc(100vw - 24px));max-height:calc(100vh - 32px);m
       <canvas id="pc" aria-hidden="true"></canvas>
       <div id="lbs"></div>
       <div class="ptip" id="ptip"></div>
-      <svg class="shat" id="shat" viewBox="0 0 60 52" aria-hidden="true"><path d="M6 40 C14 18 30 4 50 8 C46 16 44 24 46 34 Z" fill="#D93025"/><path d="M50 8 C54 10 56 14 55 18" stroke="#B3261E" stroke-width="3" fill="none"/><circle cx="54" cy="20" r="6" fill="#fff"/><rect x="0" y="36" width="52" height="12" rx="6" fill="#fff"/></svg>
+      <svg class="shat off" id="shat" viewBox="0 0 60 52" aria-hidden="true"><path d="M6 40 C14 18 30 4 50 8 C46 16 44 24 46 34 Z" fill="#D93025"/><path d="M50 8 C54 10 56 14 55 18" stroke="#B3261E" stroke-width="3" fill="none"/><circle cx="54" cy="20" r="6" fill="#fff"/><rect x="0" y="36" width="52" height="12" rx="6" fill="#fff"/></svg>
     </div>
+    <h1 class="vh">Aditya Jain, PGP in HR &amp; Organisation Strategy at Masters’ Union, class of 2027</h1>
     <div class="below">
     <div class="hrest">
-    <p class="cap"><b>Today's Doodle is Aditya Jain, PGP class of 2027.</b> Each letter is made of his work: tap one to open it.</p>
+    <p class="via" id="via" hidden></p>
+    <p class="cap"><b>Today’s Doodle is Aditya Jain, MBA class of 2027, looking for <span class="m-hr">a People Operations role</span><span class="m-fo">a Programs &amp; Chief of Staff role</span>.</b> Each letter is made of his work: tap one to open it.</p>
     <div class="nums" aria-label="A few numbers from his work">
       <button type="button" data-letter="0"><b>600+</b> employees surveyed</button>
       <button type="button" data-letter="1"><b>30+</b> brokers, from zero</button>
-      <button type="button" data-letter="2"><b>1</b> live product</button>
+      <button type="button" data-letter="2"><b>CaseForge</b> is live</button>
       <button type="button" data-stop="1"><b>300+</b> players, 3 FIFA cups</button>
     </div>
     <form class="box" id="sForm" role="search">
@@ -962,7 +1002,7 @@ dialog.drive{width:min(980px,calc(100vw - 24px));max-height:calc(100vh - 32px);m
       <input id="sq" type="search" placeholder="Try: survey, brokers, rain" aria-label="Search Aditya's career" autocomplete="off">
     </form>
     <div class="btns">
-      <button type="button" id="driveBtn">Take the drive</button>
+      <button type="button" id="ansBtn">The 30-second answer</button>
       <button type="button" id="curBtn">I'm Feeling Curious</button>
     </div>
     <p class="offered" role="group" aria-label="Which role this page pitches">Aditya offered in: <button type="button" data-mode="hr" aria-pressed="true">People Operations</button> <button type="button" data-mode="fo" aria-pressed="false">Programs &amp; Chief of Staff</button></p>
@@ -981,7 +1021,7 @@ dialog.drive{width:min(980px,calc(100vw - 24px));max-height:calc(100vh - 32px);m
   <div class="loadmap" id="loadmap"><div><span class="spin"></span><span id="loadT">Building the city…</span></div></div>
   <div class="mbar" id="mbar">
     <div class="h"><span class="word brand" aria-label="Aditya Maps"><b>A</b><b>d</b><b>i</b><b>t</b><b>y</b><b>a</b><em>Maps</em></span><button class="tg" type="button" id="tg" aria-expanded="false">Stops ▾</button></div>
-    <div class="route"><i></i><span>CHRIST University, Bengaluru</span><span class="dots"></span><span></span><i class="to"></i><span><b>Google, Gurugram</b> <small style="color:var(--muted)">· coming soon</small></span></div>
+    <div class="route"><i></i><span>CHRIST University, Bengaluru</span><span class="dots"></span><span></span><i class="to"></i><span><b>Google, Gurugram</b> <small style="color:var(--muted)">· the stop he hopes for</small></span></div>
     <div class="status" id="mstat"><span class="live"></span><span>Ready at the start</span></div>
     <ol class="steps" id="steps"></ol>
   </div>
@@ -1000,7 +1040,7 @@ dialog.drive{width:min(980px,calc(100vw - 24px));max-height:calc(100vh - 32px);m
   <div class="dreamcap" aria-live="polite">
     <p>Not on his CV yet.</p>
     <p>But it's already on his map.</p>
-    <p class="big">Google, Gurugram<small>Coming soon · <span class="m-hr">People Operations</span><span class="m-fo">Programs &amp; Chief of Staff</span></small></p>
+    <p class="big">Google, Gurugram<small>The stop he hopes for · <span class="m-hr">People Operations</span><span class="m-fo">Programs &amp; Chief of Staff</span></small></p>
     <button type="button" id="dreamSkip">Skip ›</button>
   </div>
   <div class="pframe" id="pframe" aria-hidden="true"><div class="pcap"><b id="pcT">Greetings from Aditya Maps</b><span id="pcS"></span></div><span class="pstamp"><i id="pcE">📍</i><small>ADITYA MAPS</small></span></div>
@@ -1014,10 +1054,10 @@ dialog.drive{width:min(980px,calc(100vw - 24px));max-height:calc(100vh - 32px);m
 <section id="offline" aria-label="No internet: a runner game">
   <div class="offline">
     <div class="lostbar">📶 <span><b>No signal.</b> The road to that stop isn't built yet. Until it is, Aditya's still online.</span></div>
-    <div class="game" id="game" aria-label="Runner game: press Space or tap to jump">
+    <div class="game" id="game" role="application" tabindex="0" aria-label="Runner game: press Space or tap to jump">
       <canvas id="cv"></canvas>
-      <div class="toast" id="toast"></div>
-      <div class="ov" id="ov">
+      <div class="toast" id="toast" role="status"></div>
+      <div class="ov" id="ov" aria-live="polite">
         <b class="kb">Press <kbd>Space</kbd> or tap to run</b><b class="tc">Tap to run</b>
         <p>Each problem you jump unlocks how Aditya solved it.</p>
       </div>
@@ -1056,18 +1096,18 @@ dialog.drive{width:min(980px,calc(100vw - 24px));max-height:calc(100vh - 32px);m
       <span class="back">✓ Connected</span>
       <p class="intro"><b>The internet's back.</b> Here's what Aditya has been looking up: the question behind each piece of his work, and what he did about it. <span id="hstat"></span>
         <small>The questions are written from each project's own problem statement. Every figure about his work is from his CV and case files.</small></p>
-      <div class="hacts"><a class="pill blue" href="https://calendar.app.google/HAD9A9zRqpmHirF78" target="_blank" rel="noopener">📅 Book 15 min</a><a class="pill" href="mailto:aditya.jain2027@mastersunion.org">✉ Email</a><a class="pill" href="https://www.linkedin.com/in/aditya-jain-6394b4210" target="_blank" rel="noopener">LinkedIn</a><a class="pill" id="hCv" href="../../files/Aditya_Jain_CV_HR_Org_Strategy.pdf" target="_blank" rel="noopener">📄 CV</a></div>
+      <div class="hacts"><a class="pill blue" href="https://calendar.app.google/HAD9A9zRqpmHirF78" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book 15 min</a><a class="pill" href="mailto:aditya.jain2027@mastersunion.org"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a><a class="pill" href="https://www.linkedin.com/in/aditya-jain-6394b4210" target="_blank" rel="noopener">LinkedIn</a><a class="pill" id="hCv" href="../../files/Aditya_Jain_CV_HR_Org_Strategy.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>CV</a></div>
       <div id="hlist"></div>
       <div id="paaH"></div>
-      <div class="endline"><span>That's all of it. <a href="https://adityajain1911.github.io/?quick">See the full portfolio →</a></span><button class="linkbtn" type="button" data-clear>Clear browsing data</button></div>
+      <div class="endline"><span>That's all of it. <a href="https://adityajain1911.github.io/?quick">See the full portfolio</a></span><button class="linkbtn" type="button" data-clear>Clear browsing data</button></div>
     </main>
     <aside class="side">
       <div class="pc" id="kp">
         <div class="who"><img src="../../aditya-headshot.jpg" alt="Aditya Jain"><div><h2>Aditya Jain</h2><div class="sub">Signed in · PGP candidate, <span class="m-hr">People Operations</span><span class="m-fo">Programs &amp; Chief of Staff</span></div></div></div>
         <div class="acts">
-          <a class="main" href="https://calendar.app.google/HAD9A9zRqpmHirF78" target="_blank" rel="noopener">📅 Book 15 min</a>
-          <a href="mailto:aditya.jain2027@mastersunion.org">✉ Email</a>
-          <a href="https://www.linkedin.com/in/aditya-jain-6394b4210" target="_blank" rel="noopener">in LinkedIn</a>
+          <a class="main" href="https://calendar.app.google/HAD9A9zRqpmHirF78" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book 15 min</a>
+          <a href="mailto:aditya.jain2027@mastersunion.org"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+          <a href="https://www.linkedin.com/in/aditya-jain-6394b4210" target="_blank" rel="noopener">LinkedIn</a>
         </div>
         <div class="facts">
           <div class="f"><i>🎓</i><div><small>Education</small>
@@ -1078,7 +1118,7 @@ dialog.drive{width:min(980px,calc(100vw - 24px));max-height:calc(100vh - 32px);m
             <div class="row"><b>HR Intern</b><span>Lumax · 2024</span></div>
             <div class="row"><b>Project Manager Intern</b><span>Agrasar Foundation, an NGO · 2023</span></div></div></div>
           <div class="f"><i>⚽</i><div><small>Off the clock</small>
-            <div class="tags"><span>⚽ Football: school captain, Haryana player</span><span>🎮 FIFA: ran cups for 300+ players</span><span>❓ Hard questions</span></div></div></div>
+            <div class="tags"><span>⚽ Football: school captain, Haryana player</span><span>🎮 FIFA: ran cups for 300+ players</span></div></div></div>
           <div class="f"><i>📍</i><div><small>Based in</small><b>Gurugram, India</b></div></div>
         </div>
         <div class="cvs" id="cvs"><a href="../../files/Aditya_Jain_CV_HR_Org_Strategy.pdf" target="_blank" rel="noopener"><i>📄</i><span><small>CV</small>People &amp; HR</span></a><a href="../../files/Aditya_Jain_CV_Founders_Office.pdf" target="_blank" rel="noopener"><i>📄</i><span><small>CV</small>Programs &amp; Founder's Office</span></a></div>
@@ -1157,7 +1197,7 @@ const STOPS = [
   {key:'lumax', name:'Lumax', city:'Gurugram', kind:'Company', when:"May – Jun '24", role:'HR Intern', em:'🗣️', c:'#4285F4',
    q:'how do 600 employees really feel about their reviews?',
    did:'He designed and ran a performance-management survey for <b>600+ employees</b> at a <b>~70% response rate</b>. Employees wanted regular updates over annual reviews, and HR moved to <b>half-yearly reviews</b>. He also analysed <b>~100 exit interviews</b> for attrition drivers.',
-   stats:[['600+','employees surveyed'],['~70%','responded'],['~100','exit interviews']], viz:'The plaza by the tower has 600 dots, one per employee. Watch about 70% of them light up.', proof:[LOG('lumax'),'Open the case log'],
+   stats:[['600+','employees surveyed'],['~70%','responded'],['Half-yearly','reviews, up from annual']], viz:'The plaza by the tower has 600 dots, one per employee. Watch about 70% of them light up.', proof:[LOG('lumax'),'Open the case log'],
    words:'lumax hr survey people reviews performance exit interviews attrition employees intern'},
   {key:'fusion', name:'Fusion Floors', city:'Gurugram', kind:'Real estate', when:"May '25 – Jun '26", role:'Business Operations & Sales', em:'🏗️', c:'#EA4335',
    q:'how do you build a broker network from zero?',
@@ -1169,27 +1209,27 @@ const STOPS = [
    did:'As a <b>Pankaj Bansal Scholar</b> in the PGP in HR &amp; Organisation Strategy: coursework across strategy, marketing, analytics and organisation design, alongside live projects. Six of them orbit the tower.',
    proof:[LOG('pgp'),'Open the case log'],
    words:"masters union pgp mba scholar school projects"},
-  {key:'next', name:'Google, Gurugram', city:'Gurugram', kind:'Coming soon', when:'Coming soon', role:'People Operations', em:'✨', c:'#4285F4', team:true,
+  {key:'next', name:'Google, Gurugram', city:'Gurugram', kind:'A hope', when:'A hope, not a claim', role:'People Operations', em:'📍', c:'#4285F4', team:true,
    q:'what if the next stop is here?',
    did:'This one isn’t on his CV yet. It’s the stop Aditya is driving toward: a <b>People Operations</b> role, here in Gurugram. When it’s real, he’ll add it to the map. Until then the road runs out here, so if you can help build it, book 15 minutes.',
    words:'google gurugram next coming soon dream contact email book call linkedin cv hire people operations program management programs chief of staff fo team role'}
 ];
 const PROJ = [
   {id:'caseforge', em:'⏱️', name:'CaseForge', sub:'Founder · 2026 – now', q:'how do you practise a case interview against a real clock?', body:'He built a timed case-interview simulator for product, HR, sales and marketing roles: a real case, a real clock and a clear score on what to fix. It’s live at <a href="https://caseforge.in" target="_blank" rel="noopener">caseforge.in</a>.', stats:[['4','timed phases'],['5','scored dimensions']], d:'How do you practise a case interview against a real clock? He built a timed case-interview simulator for product, HR, sales and marketing roles: a real case, a real clock and a clear score. <b>4 timed phases, 5 scored dimensions.</b> Live at <a href="https://caseforge.in" target="_blank" rel="noopener">caseforge.in</a>.', href:CASE('caseforge'), words:'caseforge case interview product founder build launch simulator clock'},
-  {id:'threads', em:'🧵', name:'Connecting Threads', sub:"Product lead · Oct '26", q:'why do people still feel lonely in a new city?', body:'A free, offline-first answer: <b>circles of 6 people meeting weekly for 8 weeks.</b> He led a 6-person team and built the 8-screen prototype.', stats:[['6','people a circle'],['8','weeks'],['8','prototype screens']], d:'Why do people still feel lonely in a new city? A free, offline-first answer: <b>circles of 6 people meeting weekly for 8 weeks.</b> He led a <b>6-person team</b> and built the <b>8-screen prototype</b>.', href:CASE('connecting-threads'), words:'connecting threads loneliness community team lead prototype program circles'},
-  {id:'gostops', em:'🌧️', name:'goSTOPS', sub:'Demand Engine · case study', q:'how do you fill hostel beds in the monsoon without discounts?', body:'Monsoon occupancy drops to <b>25–30%</b>. His plan is product-, experience- and community-led, with a pilot that has decision gates.', stats:[['25–30%','monsoon occupancy'],['3','demand levers'],['0','discounts']], d:'How do you fill hostel beds in the monsoon without discounts? Occupancy drops to <b>25–30%</b>. His plan: <b>3 demand levers, zero discounts</b>, and a pilot with decision gates.', href:CASE('gostops-jas-demand-engine'), words:'gostops rain monsoon demand hostel occupancy growth pilot discounts'},
-  {id:'metrics', em:'📊', name:'Startup Success', sub:'Analysis', d:'Do followers predict startup revenue? Tested across <b>1,000 startups</b>: recurring income tracks revenue; attention doesn’t.', href:CASE('startup-success-myth-vs-reality'), words:'startup success metrics data analysis revenue followers'},
-  {id:'cfo', em:'💼', name:'Creator CFO', sub:'Strategy case', d:'How can a creator earn a predictable income? <b>5 lenses</b> from sizing to go-to-market, tiers from <b>₹499 to ₹5,999 a month</b>, and a lean pilot first.', href:CASE('creator-cfo'), words:'creator cfo pricing income strategy tiers'},
-  {id:'weekend', em:'🏆', name:'Startup Weekend', sub:'Winner · 2026', d:'Can you build a brand pitch in 24 hours? He won with AURUM, an affordable luxury jewellery brand, ahead of <b>10 teams in 24 hours</b>.', href:LOG('aurum'), words:'startup weekend win pitch aurum jewellery brand 24 hours'}
+  {id:'threads', em:'🧵', name:'Connecting Threads', sub:"Product lead · Oct '26", q:'why do people still feel lonely in a new city?', body:'A free, offline-first answer: <b>circles of 5 to 6 people meeting weekly for 8 weeks.</b> He led a 6-person team and built the 8-screen prototype.', stats:[['5–6','people a circle'],['8','weeks'],['8','prototype screens']], d:'Why do people still feel lonely in a new city? A free, offline-first answer: <b>circles of 5 to 6 people meeting weekly for 8 weeks.</b> He led a <b>6-person team</b> and built the <b>8-screen prototype</b>.', href:CASE('connecting-threads'), words:'connecting threads loneliness community team lead prototype program circles'},
+  {id:'gostops', em:'🌧️', name:'goSTOPS', sub:'Demand Engine · team of 5', q:'how do you fill hostel beds in the monsoon without discounts?', body:'Monsoon occupancy drops to <b>25–30%</b>. With a team of 5, he planned a product-, experience- and community-led answer, with a pilot that has decision gates.', stats:[['25–30%','monsoon occupancy'],['3','demand levers'],['0','discounts']], d:'How do you fill hostel beds in the monsoon without discounts? Occupancy drops to <b>25–30%</b>. The team’s plan: <b>3 demand levers, zero discounts</b>, and a pilot with decision gates.', href:CASE('gostops-jas-demand-engine'), words:'gostops rain monsoon demand hostel occupancy growth pilot discounts'},
+  {id:'metrics', em:'📊', name:'Startup Success', sub:'Team analysis', d:'Do followers predict startup revenue? Tested across <b>1,000 startups</b>: recurring income tracks revenue; attention doesn’t.', href:CASE('startup-success-myth-vs-reality'), words:'startup success metrics data analysis revenue followers'},
+  {id:'cfo', em:'💼', name:'Creator CFO', sub:'Team strategy case', d:'How can a creator earn a predictable income? <b>5 lenses</b> from sizing to go-to-market, tiers from <b>₹499 to ₹5,999 a month</b>, and a lean pilot first.', href:CASE('creator-cfo'), words:'creator cfo pricing income strategy tiers'},
+  {id:'weekend', em:'🏆', name:'Startup Weekend', sub:'Team winner · 2026', d:'Can you build a brand pitch in 24 hours? His team won with AURUM, an affordable luxury jewellery brand, in a field of <b>10 teams, in 24 hours</b>.', href:LOG('aurum'), words:'startup weekend win pitch aurum jewellery brand 24 hours'}
 ];
 /* the Doodle: which letter leads where */
 const LETTERS = [
   {tip:'A · Lumax', sub:'600+ voices, ~70% answered', stop:3},
   {tip:'d · Fusion Floors', sub:'30+ brokers, from zero', stop:4},
   {tip:'i · CaseForge', sub:'a real clock for case interviews', stop:5, proj:'caseforge'},
-  {tip:'t · Connecting Threads', sub:'circles of 6, for 8 weeks', stop:5, proj:'threads'},
+  {tip:'t · Connecting Threads', sub:'circles of 5 to 6, for 8 weeks', stop:5, proj:'threads'},
   {tip:'y · goSTOPS', sub:'filling beds in the rain', stop:5, proj:'gostops'},
-  {tip:'a · ahead', sub:'the next stop: coming soon', stop:6}
+  {tip:'a · ahead', sub:'the stop he hopes for', stop:6}
 ];
 /* the game */
 const PROBLEMS = [
@@ -1197,24 +1237,25 @@ const PROBLEMS = [
   {id:'brokers', p:'0 brokers', t:'Fusion Floors: 30+ brokers', d:'Built from cold outreach, driving 20–25 buyer visits a week.', href:LOG('fusion'), l:'Case log'},
   {id:'caseforge', p:'No case practice', t:'CaseForge: a live product', d:'A timed case simulator: 4 phases, 5 scored dimensions.', href:CASE('caseforge'), l:'Open the case'},
   {id:'exits', p:'~100 exit forms', t:'Lumax: attrition drivers', d:'~100 exit interviews analysed for the reasons people leave.', href:LOG('lumax'), l:'Case log'},
-  {id:'threads', p:'Lonely in a new city', t:'Connecting Threads', d:'Circles of 6, weekly for 8 weeks. Led a 6-person team; built the prototype.', href:CASE('connecting-threads'), l:'Open the case'},
-  {id:'weekend', p:'24-hour deadline', t:'Startup Weekend: won', d:'Pitched AURUM, a jewellery brand, ahead of 10 teams in 24 hours.', href:LOG('aurum'), l:'Case log'},
-  {id:'gostops', p:'Monsoon slump', t:'goSTOPS Demand Engine', d:'Occupancy fell to 25–30%. 3 demand levers, zero discounts.', href:CASE('gostops-jas-demand-engine'), l:'Open the case'},
-  {id:'metrics', p:'Vanity metrics', t:'Startup Success', d:'1,000 startups: recurring income tracks revenue, attention doesn’t.', href:CASE('startup-success-myth-vs-reality'), l:'Open the case'},
-  {id:'cfo', p:'Messy creator income', t:'Creator CFO', d:'5 lenses from sizing to go-to-market; ₹499–₹5,999 tiers; pilot first.', href:CASE('creator-cfo'), l:'Open the case'}
+  {id:'threads', p:'Lonely in a new city', t:'Connecting Threads', d:'Circles of 5 to 6, weekly for 8 weeks. Led a 6-person team; built the prototype.', href:CASE('connecting-threads'), l:'Open the case'},
+  {id:'weekend', p:'24-hour deadline', t:'Startup Weekend: won', d:'His team pitched AURUM, a jewellery brand, in a field of 10 teams, in 24 hours.', href:LOG('aurum'), l:'Case log'},
+  {id:'gostops', p:'Monsoon slump', t:'goSTOPS Demand Engine', d:'Occupancy fell to 25–30%. With a team of 5: 3 demand levers, zero discounts.', href:CASE('gostops-jas-demand-engine'), l:'Open the case'},
+  {id:'metrics', p:'Vanity metrics', t:'Startup Success', d:'A team study of 1,000 startups: recurring income tracks revenue, attention doesn’t.', href:CASE('startup-success-myth-vs-reality'), l:'Open the case'},
+  {id:'cfo', p:'Messy creator income', t:'Creator CFO', d:'A team case: 5 lenses from sizing to go-to-market; ₹499–₹5,999 tiers; pilot first.', href:CASE('creator-cfo'), l:'Open the case'}
 ];
 /* the history: the question behind each project (written from its problem statement), and what he did */
+const MYQ = []; // what this visitor actually searched on this page, this visit only (never stored)
 const HISTORY = [
-  {g:'Today', s:'you, just now', items:[
+  {g:'Today', s:'the question behind this page', items:[
     {top:true, ic:'🔍', q:'should google hire aditya jain?', did:'', href:BOOK, l:'Book 15 minutes'}
   ]},
   {g:"Masters' Union", s:'PGP, HR & Organisation Strategy · 2026–27', stop:5, items:[
     {u:'caseforge', ic:'⏱️', q:'how do you practise a case interview against a real clock?', did:'<b>Built CaseForge</b>, a timed case simulator live at <a href="https://caseforge.in" target="_blank" rel="noopener">caseforge.in</a>: <b>4 timed phases, 5 scored dimensions.</b>', href:CASE('caseforge'), l:'Open the case'},
-    {u:'threads', ic:'🧵', q:'why do people still feel lonely in a new city?', did:'<b>Connecting Threads:</b> circles of <b>6 people meeting weekly for 8 weeks.</b> Led a 6-person team and built the 8-screen prototype.', href:CASE('connecting-threads'), l:'Open the case'},
-    {u:'gostops', ic:'🌧️', q:'how do you fill hostel beds in the monsoon without discounts?', did:'<b>goSTOPS Demand Engine:</b> occupancy drops to <b>25–30%</b>, so: <b>3 demand levers, zero discounts</b>, and a pilot with decision gates.', href:CASE('gostops-jas-demand-engine'), l:'Open the case'},
-    {u:'metrics', ic:'📊', q:'do followers actually predict startup revenue?', did:'<b>Startup Success:</b> tested across <b>1,000 startups.</b> Recurring income tracks revenue; attention doesn’t.', href:CASE('startup-success-myth-vs-reality'), l:'Open the case'},
-    {u:'cfo', ic:'💼', q:'how can a creator earn a predictable income?', did:'<b>Creator CFO:</b> <b>5 lenses</b> from market sizing to go-to-market, pricing tiers from <b>₹499 to ₹5,999 a month</b>, and a lean pilot first.', href:CASE('creator-cfo'), l:'Open the case'},
-    {u:'weekend', ic:'🏆', q:'can you build a brand pitch in 24 hours?', did:'<b>Won Startup Weekend</b> with AURUM, an affordable luxury jewellery brand, ahead of <b>10 teams in 24 hours.</b>', href:LOG('aurum'), l:'Case log'}
+    {u:'threads', ic:'🧵', q:'why do people still feel lonely in a new city?', did:'<b>Connecting Threads:</b> circles of <b>5 to 6 people meeting weekly for 8 weeks.</b> Led a 6-person team and built the 8-screen prototype.', href:CASE('connecting-threads'), l:'Open the case'},
+    {u:'gostops', ic:'🌧️', q:'how do you fill hostel beds in the monsoon without discounts?', did:'<b>goSTOPS Demand Engine</b>, with a team of 5: occupancy drops to <b>25–30%</b>, so: <b>3 demand levers, zero discounts</b>, and a pilot with decision gates.', href:CASE('gostops-jas-demand-engine'), l:'Open the case'},
+    {u:'metrics', ic:'📊', q:'do followers actually predict startup revenue?', did:'<b>Startup Success</b>, a team study: tested across <b>1,000 startups.</b> Recurring income tracks revenue; attention doesn’t.', href:CASE('startup-success-myth-vs-reality'), l:'Open the case'},
+    {u:'cfo', ic:'💼', q:'how can a creator earn a predictable income?', did:'<b>Creator CFO</b>, a team case: <b>5 lenses</b> from market sizing to go-to-market, pricing tiers from <b>₹499 to ₹5,999 a month</b>, and a lean pilot first.', href:CASE('creator-cfo'), l:'Open the case'},
+    {u:'weekend', ic:'🏆', q:'can you build a brand pitch in 24 hours?', did:'<b>His team won Startup Weekend</b> with AURUM, an affordable luxury jewellery brand, in a field of <b>10 teams, in 24 hours.</b>', href:LOG('aurum'), l:'Case log'}
   ]},
   {g:'Fusion Floors', s:'Business Operations & Sales · May 2025 – Jun 2026', stop:4, items:[
     {u:'brokers', ic:'🤝', q:'how do you build a broker network from zero?', did:'<b>30+ brokers from cold outreach</b>, driving <b>20–25 buyer visits a week.</b>', href:LOG('fusion'), l:'Case log'},
@@ -1255,7 +1296,7 @@ const REASONS = {
   ],
   fo: [
     ['Structures ambiguity', 'Five cases in 2026, from diagnosing a hostel chain’s monsoon slump to shipping a live product.', [['goSTOPS', CASE('gostops-jas-demand-engine')], ['Startup Success', CASE('startup-success-myth-vs-reality')]]],
-    ['Builds and ships', 'Founded CaseForge, a live case-interview simulator. Led a six-person team to an 8-screen prototype. Won a startup weekend in 24 hours.', [['CaseForge', CASE('caseforge')], ['Connecting Threads', CASE('connecting-threads')], ['Startup Weekend', LOG('aurum')]]],
+    ['Builds and ships', 'Founded CaseForge, a live case-interview simulator. Led a six-person team to an 8-screen prototype. Won a startup weekend with his team in 24 hours.', [['CaseForge', CASE('caseforge')], ['Connecting Threads', CASE('connecting-threads')], ['Startup Weekend', LOG('aurum')]]],
     ['Runs operations', 'A 30+ broker network driving 20–25 buyer visits a week, with procurement across 5–6 vendors. Three inter-college tournaments for 300+ players, run within budget.', [['Fusion Floors', LOG('fusion')], ['Ataraxia', LOG('ataraxia')]]]
   ]
 };
@@ -1265,7 +1306,7 @@ function overviewHtml(){
     <div class="aoh"><span class="aol">📌 Aditya Overview</span><small>From his CV and case files</small></div>
     <p class="aoa"><b>Yes, for ${fo ? 'Programs &amp; Chief of Staff roles' : 'People Operations'}.</b> Three reasons, each with its proof:</p>
     <ol>${REASONS[GMODE].map(([h, t, src]) => `<li><b>${h}.</b> ${t}<span class="src">${src.map(([n, h2]) => `<a href="${h2}"${ext(h2)}>${n}</a>`).join('')}</span></li>`).join('')}</ol>
-    <div class="dacts"><a class="pill blue" href="${BOOK}" target="_blank" rel="noopener">📅 Book 15 min</a><a class="pill" href="${fo ? FO_CV : HR_CV}" target="_blank" rel="noopener">📄 ${fo ? 'Programs &amp; Founder’s Office CV' : 'People &amp; HR CV'}</a><a class="pill" href="${MAIL}">✉ Email</a></div>
+    <div class="dacts"><a class="pill blue" href="${BOOK}" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book 15 min</a><a class="pill" href="${fo ? FO_CV : HR_CV}" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>${fo ? 'Programs &amp; Founder’s Office CV' : 'People &amp; HR CV'}</a><a class="pill" href="${MAIL}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a></div>
     <p class="aon">The last stop on his map, Google, Gurugram, is a hope, not a claim. <button type="button" data-map>See it on the map →</button></p>
   </div>`;
 }
@@ -1285,13 +1326,13 @@ const PAA = [
    a:'At Lumax he ran a performance survey for <b>600+ employees</b> (<b>~70%</b> responded), and HR moved from annual to <b>half-yearly reviews</b>. He also analysed <b>~100 exit interviews</b>. At Agrasar Foundation he handled <b>~10 beneficiary cases a day</b>.',
    src:() => [LOG('lumax'), 'Case log']},
   {id:'ship', q:'Has he shipped anything real?',
-   a:'Yes. <b>CaseForge</b>, a timed case-interview simulator, is live at <a href="https://caseforge.in" target="_blank" rel="noopener">caseforge.in</a>. He also led a <b>6-person team</b> and built the <b>8-screen</b> Connecting Threads prototype, and won Startup Weekend in <b>24 hours</b>.',
+   a:'Yes. <b>CaseForge</b>, a timed case-interview simulator, is live at <a href="https://caseforge.in" target="_blank" rel="noopener">caseforge.in</a>. He also led a <b>6-person team</b> and built the <b>8-screen</b> Connecting Threads prototype, and won Startup Weekend with his team in <b>24 hours</b>.',
    src:() => [CASE('caseforge'), 'Open the case']},
   {id:'lead', q:'Has he led people?',
-   a:'He led <b>three inter-college FIFA tournaments</b> for <b>300+ players</b>, supervising <b>6 volunteers</b>, within budget, and led a <b>6-person</b> product team on Connecting Threads.',
-   src:() => [LOG('ataraxia'), 'Case log']},
+   a:'At Fusion Floors he coordinated the daily operations of a <b>15-member labour team</b>. He also led <b>three inter-college FIFA tournaments</b> for <b>300+ players</b>, supervising <b>6 volunteers</b>, within budget, and led a <b>6-person</b> product team on Connecting Threads.',
+   src:() => [HR_CV, 'His CV']},
   {id:'early', q:'Is he early in his career?',
-   hr:'Yes. He has already run a 600+ employee survey that changed an HR policy, handled ~10 welfare cases a day, and supervised volunteers.',
+   hr:'Yes. He has already run a 600+ employee survey that changed an HR policy, managed records for ~10 beneficiaries a day, and supervised volunteers.',
    fo:'Yes. He has already shipped a product, won a startup competition, and built a sales network from cold outreach.',
    src:() => [QUICK, 'The full case file']},
   {id:'offer', q:'Does he have an offer from Google?',
@@ -1495,7 +1536,7 @@ const Doodle = (() => {
   const stage = $('#stage'), cv = $('#pc'), cx = cv.getContext('2d'), tipEl = $('#ptip'), hero = $('#doodle');
   const WORD = 'Aditya', COL = ['#1A66E0','#E0251B','#F7A600','#1A66E0','#0F9D3A','#E0251B'];
   let W = 0, H = 0, P = [], byL = [[],[],[],[],[],[]], boxes = [], hov = -1, sel = -1, auto = -1, mx = -9999, my = -9999;
-  let raf = 0, visible = true, t0 = 0, R = 1.6, built = false, idleAt = 0, autoNext = 0, autoK = 0, hatOff = false; const hatEl = $('#shat');
+  let raf = 0, visible = true, t0 = 0, R = 1.6, built = false, idleAt = 0, autoNext = 0, autoK = 0, hatOff = false, snapped = false; const hatEl = $('#shat');
   const seen = new Set();
 
   function sample(draw, w, h, step){
@@ -1543,8 +1584,8 @@ const Doodle = (() => {
     P = pts.map(([x, y], k) => {
       let li = 0; for(let i = 0; i < 6; i++) if(x >= xs[i] - gap*0.5) li = i;
       const o = old[k];
-      const p = {x: o ? o.x : W/2 + (Math.random() - .5)*W*1.3, y: o ? o.y : H/2 + (Math.random() - .5)*H*2.6,
-        vx: 0, vy: 0, hx: x, hy: y, ix: x, iy: y, li, k: .05 + Math.random()*.045, d: o ? 0 : 250 + Math.random()*900 + (x/W)*500, a: o ? 1 : 0};
+      const p = {x: o ? o.x : x + (Math.random() - .5)*gap*8, y: o ? o.y : y - H*(.3 + Math.random()*.3),
+        vx: 0, vy: 0, hx: x, hy: y, ix: x, iy: y, li, k: .05 + Math.random()*.045, d: o ? 0 : 40 + li*60 + (1 - y/H)*140 + Math.random()*100, a: o ? 1 : 0};
       byL[li].push(p); return p;
     });
     boxes = WORD.split('').map((_, i) => ({x: xs[i], w: xs[i+1] - xs[i], y: base - asc - 6, h: asc + desc + 12, cx: (xs[i] + xs[i+1])/2, cy: base - (asc - desc)/2}));
@@ -1566,6 +1607,7 @@ const Doodle = (() => {
       btn.addEventListener('pointerleave', e => { if(e.pointerType === 'mouse') setHov(-1); });
       btn.addEventListener('focus', () => setHov(i));
       btn.addEventListener('blur', () => setHov(-1));
+      btn.addEventListener('pointerdown', () => { press = i; });
       btn.addEventListener('click', e => { burst(e, i); sel === i ? close() : open(i); });
     });
     if(RM) P.forEach(p => { p.x = p.hx; p.y = p.hy; p.a = 1; p.d = 0; });
@@ -1576,8 +1618,10 @@ const Doodle = (() => {
   }
   function tip(i){
     if(i < 0){ tipEl.classList.remove('on'); return; }
-    const b = boxes[i]; tipEl.innerHTML = `${LETTERS[i].tip}<small>${LETTERS[i].sub}</small>`;
-    tipEl.style.left = Math.max(90, Math.min(W - 90, b.cx)) + 'px'; tipEl.style.top = Math.max(26, b.y - 4) + 'px';
+    const b = boxes[i]; if(!b){ tipEl.classList.remove('on'); return; } // letters not laid out yet (a share link opened one on load)
+    tipEl.innerHTML = `${LETTERS[i].tip}<small>${LETTERS[i].sub}</small>`;
+    // keep the label inside the Doodle (over the top of the letter) so it never covers the greeting or the caption
+    tipEl.style.left = Math.max(90, Math.min(W - 90, b.cx)) + 'px'; tipEl.style.top = Math.max(b.y - 4, 52) + 'px';
     tipEl.classList.add('on');
   }
   function poke(){ idleAt = performance.now(); if(auto >= 0){ auto = -1; if(hov < 0 && sel < 0) tip(-1); } }
@@ -1590,6 +1634,34 @@ const Doodle = (() => {
     stage.appendChild(ring); setTimeout(() => ring.remove(), 900);
   }
   /* the letter's story opens right here, under the Doodle */
+
+  let press = -1, ghost = null;
+  const EASE = 'cubic-bezier(.2,0,0,1)';
+  const PSEUDO = typeof KeyframeEffect !== 'undefined' && 'pseudoElement' in KeyframeEffect.prototype;
+  addEventListener('pointerup', () => { press = -1; });
+  addEventListener('pointercancel', () => { press = -1; });
+  // the card comes out of the letter: it unfolds (when it was closed), its colour bar sweeps out, the letter's tile flies in
+  function fly(i, fresh){
+    if(ghost){ ghost.remove(); ghost = null; }
+    if(RM || !Element.prototype.animate) return;
+    const dc = $('#dsheet .dc'); if(!dc) return;
+    const cr = dc.getBoundingClientRect(), sr = stage.getBoundingClientRect(), b = i >= 0 ? boxes[i] : null;
+    const lx = b ? sr.left + b.cx : 0, ly = b ? sr.top + b.cy : 0;
+    const bx = b ? Math.max(24, Math.min(cr.width - 24, lx - cr.left)) : cr.width/2;
+    const dlt = b ? dc.querySelector('.dlt') : null, tr = dlt ? dlt.getBoundingClientRect() : null;
+    dc.style.setProperty('--bx', bx + 'px');
+    if(fresh){ dc.style.transformOrigin = bx + 'px -40px';
+      dc.animate([{opacity: 0, transform: 'translateY(-10px) scale(.94)'}, {opacity: 1, transform: 'none'}], {duration: 380, easing: EASE}); }
+    if(PSEUDO) dc.animate([{transform: 'scaleX(0)'}, {transform: 'scaleX(1)'}], {duration: 320, delay: 80, easing: EASE, fill: 'backwards', pseudoElement: '::before'});
+    if(!dlt || !tr.height) return;
+    dc.classList.add('fly'); dlt.style.animation = 'none'; dlt.style.opacity = '0';
+    const gh = dlt.cloneNode(true); gh.classList.add('dlt-ghost'); gh.setAttribute('aria-hidden', 'true');
+    gh.style.cssText = `position:fixed;left:${tr.left}px;top:${tr.top}px;width:${tr.width}px;height:${tr.height}px;margin:0;z-index:30;pointer-events:none;animation:none;background:${getComputedStyle(dlt).backgroundColor}`;
+    document.body.appendChild(gh); ghost = gh;
+    const s = Math.min(2.2, b.h*.62/tr.height), dx = lx - tr.left - tr.width/2, dy = ly - tr.top - tr.height/2;
+    const done = () => { dlt.style.opacity = ''; gh.remove(); if(ghost === gh) ghost = null; };
+    gh.animate([{transform: `translate(${dx}px,${dy}px) scale(${s})`, opacity: 0}, {opacity: 1, offset: .25}, {transform: 'none', opacity: 1}], {duration: 460, easing: EASE}).finished.then(done, done);
+  }
   let curL = null;
   function openItem(stop, proj){
     const li = LETTERS.findIndex(L => L.stop === stop && (L.proj || null) === (proj || null));
@@ -1597,19 +1669,20 @@ const Doodle = (() => {
     open(-1, {stop, proj: proj || null});
   }
   function open(i, item){
+    const wasOpen = hero.classList.contains('picked') && !$('#dsheet').hidden;
     poke(); SND.chord(Math.max(0, i)); sel = i; if(i >= 0) seen.add(i); tip(i);
     $$('.lb').forEach(b => b.setAttribute('aria-expanded', +b.dataset.i === i));
     const L = item || LETTERS[i]; curL = L;
     const P2 = L.proj ? PROJ.find(p => p.id === L.proj) : null, S = STOPS[L.stop];
     const c = item ? S.c : COL[i], cs = (item ? S.ink : i === 2) ? '#B06000' : c;
-    const title = P2 ? P2.name : S.team ? 'The next stop: coming soon' : S.name;
+    const title = P2 ? P2.name : S.team ? 'The stop he hopes for' : S.name;
     const sub = P2 ? P2.sub + " · Masters' Union" : S.team ? 'Google, Gurugram · not on his CV yet' : S.role + ' · ' + S.when;
     const pq = P2 && !P2.q ? strip(P2.d).split('?')[0].trim() + '?' : '', q = P2 ? (P2.q || pq.charAt(0).toLowerCase() + pq.slice(1)) : S.q,
       did = P2 ? (P2.body || P2.d.replace(/^[^?]*\?\s*/, '')) : S.did, stats = P2 ? P2.stats : S.stats;
     const proof = P2 ? [P2.href, 'Open the case'] : S.proof;
     let acts = S.team && !P2
-      ? `<a class="pill blue" href="${BOOK}" target="_blank" rel="noopener">📅 Book 15 min</a><a class="pill" href="${MAIL}">✉ Email</a><a class="pill" href="${LI}" target="_blank" rel="noopener">LinkedIn</a>`
-      : `<a class="pill" href="${proof[0]}"${ext(proof[0])}>${proof[1]} →</a>`;
+      ? `<a class="pill blue" href="${BOOK}" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book 15 min</a><a class="pill" href="${MAIL}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a><a class="pill" href="${LI}" target="_blank" rel="noopener">LinkedIn</a>`
+      : `<a class="pill" href="${proof[0]}"${ext(proof[0])}>${proof[1]}</a>`;
     acts += `<button class="pill" type="button" data-map>🚗 See it on the map</button>`;
     const dots = LETTERS.map((_, k) => `<button type="button" class="dt${k === i ? ' on' : ''}${seen.has(k) ? ' seen' : ''}" data-l="${k}" style="--c:${COL[k]}" aria-label="Letter ${WORD[k]}">${WORD[k]}</button>`).join('');
     $('#dsheet').innerHTML = `<div class="dc" style="--c:${c};--cs:${cs}">
@@ -1620,11 +1693,14 @@ const Doodle = (() => {
       <div class="dnav"><button type="button" data-l="${(i + 11) % 6}" aria-label="Previous letter">←</button><span class="dts">${dots}</span><button type="button" data-l="${(i + 1) % 6}" aria-label="Next letter">→</button></div></div>`;
     hero.classList.add('picked');
     $('#dsheet').hidden = false;
+    fly(i, !wasOpen);
   }
   function close(){
-    sel = -1; hero.classList.remove('picked'); tip(hov);
+    const back = $('#dsheet').contains(document.activeElement), from = sel; sel = -1; hero.classList.remove('picked'); tip(hov);
+    if(back) ((from >= 0 && $$('.lb')[from]) || $('#ansBtn') || $('#sq')).focus({preventScroll: true});
     $$('.lb').forEach(b => b.setAttribute('aria-expanded', 'false'));
-    setTimeout(() => { if(sel < 0) $('#dsheet').hidden = true; }, 400);
+    if(ghost){ ghost.remove(); ghost = null; }
+    setTimeout(() => { if(sel < 0 && !hero.classList.contains('picked')) $('#dsheet').hidden = true; }, 180);
   }
   $('#dsheet').addEventListener('click', e => {
     const l = e.target.closest('[data-l]'); if(l){ open(+l.dataset.l); return; }
@@ -1642,22 +1718,25 @@ const Doodle = (() => {
     raf = 0; if(!visible) return;
     raf = requestAnimationFrame(tick);
     const el = now - t0, R2 = (W < 600 ? 60 : 85)**2;
+    // a slow device (no GPU, a busy laptop) still gets a legible name: snap the beads home once
+    if(!snapped && el > 2600){ snapped = true; for(const p of P){ if(p.li !== sel && p.li !== hov && Math.hypot(p.x - p.hx, p.y - p.hy) > 60){ p.x = p.hx; p.y = p.hy; p.vx = p.vy = 0; } p.a = 1; p.d = 0; } }
     // when nobody is touching it, the Doodle shows off one letter at a time
-    if(!RM && sel < 0 && hov < 0 && now - idleAt > 3200 && now > autoNext){
+    if(!RM && sel < 0 && hov < 0 && (autoK < 6 || auto >= 0) && now - idleAt > 3200 && now > autoNext){
       if(auto < 0){ auto = autoK++ % 6; tip(auto); autoNext = now + 1900; }
       else { auto = -1; tip(-1); autoNext = now + 1100; }
     }
     const focus = sel >= 0 ? sel : hov >= 0 ? hov : -1;
-    if(FEST === 'xmas' && hatEl){ const off = sel === 0 || hov === 0; if(off !== hatOff){ hatOff = off; hatEl.classList.toggle('off', off); }
-      const h0 = Math.max(0, Math.sin(el*.0021)), dy = -(h0*h0*7 + (auto === 0 && focus < 0 ? 11 + Math.sin(el*.006)*2 : 0)); hatEl.style.transform = `translateY(${dy.toFixed(1)}px) rotate(-12deg)`; }
+    if(FEST === 'xmas' && hatEl){ const off = sel === 0 || hov === 0 || el < 700; if(off !== hatOff){ hatOff = off; hatEl.classList.toggle('off', off); }
+      if(!RM){ const h0 = Math.max(0, Math.sin(el*.0021)), dy = -(h0*h0*7 + (auto === 0 && focus < 0 ? 11 + Math.sin(el*.006)*2 : 0)); hatEl.style.transform = `translateY(${dy.toFixed(1)}px) rotate(-12deg)`; } }
     cx.clearRect(0, 0, W, H);
     for(const p of P){
       if(el < p.d) continue;
-      if(p.a < 1) p.a = Math.min(1, p.a + .035);
+      if(p.a < 1) p.a = Math.min(1, p.a + .1);
       const morph = p.li === sel || p.li === hov, lift = p.li === auto && focus < 0 ? 11 + Math.sin(el*.006)*2 : 0;
       // a wave runs through the letters, like they're taking turns to hop
       const hop = Math.max(0, Math.sin(el*.0021 - p.li*.85));
-      const tx = morph ? p.ix : p.hx, ty = morph ? p.iy + Math.sin(el*.003 + p.ix*.05)*.8 : p.hy - hop*hop*7 - lift + Math.sin(el*.0017 + p.hx*.035)*.7;
+      const tx0 = morph ? p.ix : p.hx, ty0 = morph ? p.iy + Math.sin(el*.003 + p.ix*.05)*.8 : p.hy - hop*hop*7 - lift + Math.sin(el*.0017 + p.hx*.035)*.7;
+      const pr = p.li === press ? .08 : 0, bc = boxes[p.li], tx = tx0 + (bc.cx - tx0)*pr, ty = ty0 + (bc.cy - ty0)*pr;
       if(RM){ p.x = morph ? p.ix : p.hx; p.y = morph ? p.iy : p.hy; continue; }
       const dx = p.x - mx, dy = p.y - my, d2 = dx*dx + dy*dy;
       if(d2 < R2 && focus < 0){ const f = (1 - d2/R2)*2.4/(Math.sqrt(d2) || 1); p.vx += dx*f; p.vy += dy*f; }
@@ -1686,6 +1765,7 @@ const Doodle = (() => {
   function init3D(THREE, RoomEnvironment){
     try{
       const cv3 = document.createElement('canvas'); cv3.className = 'pc3'; cv3.setAttribute('aria-hidden', 'true'); stage.insertBefore(cv3, $('#lbs'));
+      cv3.addEventListener('webglcontextlost', e => { e.preventDefault(); G3 = null; cv.style.visibility = ''; stage.classList.remove('is3d'); cv3.remove(); });
       const r = new THREE.WebGLRenderer({canvas: cv3, antialias: true, alpha: true, powerPreference: 'high-performance'});
       r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5)); r.outputColorSpace = THREE.SRGBColorSpace;
       r.toneMapping = THREE.NoToneMapping; // true colours: tone mapping was washing the letters out
@@ -1712,14 +1792,14 @@ const Doodle = (() => {
         },
         draw(el, focus, now, glow = -1){
           if(!mesh) return;
-          const on = mx > -999, wx = on ? (my/H - .5)*.32 : Math.sin(now*.00045)*.07, wy = on ? (mx/W - .5)*.42 : Math.sin(now*.0003)*.13;
+          const on = !RM && mx > -999, wx = on ? (my/H - .5)*.32 : RM ? 0 : Math.sin(now*.00045)*.07, wy = on ? (mx/W - .5)*.42 : RM ? 0 : Math.sin(now*.0003)*.13;
           tX += (wx - tX)*.06; tY += (wy - tY)*.06; root.rotation.set(tX, tY, 0);
           for(let k = 0; k < P.length; k++){ const p = P[k], s = (!p.a || el < p.d) ? .0001 : R*p.a*1.2;
-            const pop = p.li === focus ? R*4 : p.li === glow ? R*5 : 0, ss = p.li === glow ? s*1.14 : s;
+            const pop = p.li === focus ? (p.li === press ? R*1.5 : R*4) : p.li === glow ? R*5 : 0, ss = p.li === glow ? s*1.14 : s;
             m4.makeScale(ss, ss, ss); m4.setPosition(p.x, -p.y, p.z + pop); mesh.setMatrixAt(k, m4); }
           mesh.instanceMatrix.needsUpdate = true;
           const night = document.documentElement.classList.contains('tod-night');
-          glowU.value += ((night ? .5 + Math.sin(now*.0023)*.06 : .38) - glowU.value)*.05;
+          glowU.value += ((night ? .5 + (RM ? 0 : Math.sin(now*.0023)*.06) : .38) - glowU.value)*.05;
           const k2 = focus + ':' + sel + ':' + hov + ':' + night;
           if(k2 !== lastKey){ lastKey = k2; const dim = night ? dimNight : dimDay;
             P.forEach((p, k) => { const lit = focus < 0 || p.li === focus || p.li === sel || p.li === hov; c.set(COL[p.li]); if(!lit) c.lerp(dim, .8); mesh.setColorAt(k, c); });
@@ -1733,9 +1813,11 @@ const Doodle = (() => {
   import('three').then(T => import('three/addons/environments/RoomEnvironment.js').then(m => init3D(T, m.RoomEnvironment), () => init3D(T, null))).catch(() => {});
   // a card that isn't a letter (the overview): same sheet, same close button and Esc
   function sheet(html, L){
+    const was = hero.classList.contains('picked') && !$('#dsheet').hidden;
     poke(); sel = -1; tip(-1); curL = L || null;
     $$('.lb').forEach(b => b.setAttribute('aria-expanded', 'false'));
     $('#dsheet').innerHTML = html; hero.classList.add('picked'); $('#dsheet').hidden = false;
+    fly(-1, !was);
   }
   // re-render the 'next stop' card if it is showing (its wording follows the pitch)
   function refreshNext(){ if($('#dsheet').hidden || !hero.classList.contains('picked') || !curL || curL.proj || !STOPS[curL.stop].team || $('#dsheet .ovc')) return; if(sel >= 0) open(sel); else open(-1, curL); }
@@ -1750,7 +1832,7 @@ const MapUI = (() => {
   const place = $('#place');
   function status(html, live){ $('#mstat').innerHTML = (live ? '<span class="live"></span>' : '') + `<span>${html}</span>`; }
   function steps(){
-    $('#steps').innerHTML = STOPS.map((s, i) => `<li><button type="button" data-stop="${i}" class="${i === cur ? 'on' : ''} ${visited.has(i) ? 'done' : ''}"><span class="ic">${s.em}</span><span><b>${s.name}</b><small>${s.team ? 'Coming soon' : s.city + ' · ' + s.when}</small></span><span class="n">${i + 1}</span></button></li>`).join('');
+    $('#steps').innerHTML = STOPS.map((s, i) => `<li><button type="button" data-stop="${i}" class="${i === cur ? 'on' : ''} ${visited.has(i) ? 'done' : ''}"><span class="ic">${s.em}</span><span><b>${s.name}</b><small>${s.team ? 'A hope, not a claim' : s.city + ' · ' + s.when}</small></span><span class="n">${i + 1}</span></button></li>`).join('');
     $$('.pin').forEach(p => p.classList.toggle('on', +p.dataset.stop === cur));
   }
   function card(i){
@@ -1765,7 +1847,7 @@ const MapUI = (() => {
       body += p ? `<div class="pdet"><h4>${p.em} ${p.name}</h4><small>${p.sub}</small><p>${p.d}</p><a href="${p.href}"${ext(p.href)}>Open the case →</a></div>` : `<p class="viz">Tap a project, or tap one of the six icons circling the tower.</p>`;
     }
     if(s.team){
-      body += `<div class="pacts"><a class="pill blue" href="${BOOK}" target="_blank" rel="noopener">📅 Book 15 min</a><a class="pill" href="${MAIL}">✉ Email</a><a class="pill" href="${LI}" target="_blank" rel="noopener">LinkedIn</a></div>
+      body += `<div class="pacts"><a class="pill blue" href="${BOOK}" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book 15 min</a><a class="pill" href="${MAIL}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a><a class="pill" href="${LI}" target="_blank" rel="noopener">LinkedIn</a></div>
         <p style="font-size:.86rem">CVs: ${(GMODE === 'fo' ? [[FO_CV, 'Programs &amp; Founder’s Office'], [HR_CV, 'People &amp; HR']] : [[HR_CV, 'People &amp; HR'], [FO_CV, 'Programs &amp; Founder’s Office']]).map(([h, l]) => `<a href="${h}" target="_blank" rel="noopener">${l}</a>`).join(' · ')}</p>`;
     } else if(s.proof){
       body += `<div class="pacts"><a class="pill" href="${s.proof[0]}"${ext(s.proof[0])}>${s.proof[1]} →</a></div>`;
@@ -1785,7 +1867,7 @@ const MapUI = (() => {
     const s = STOPS[i];
     if(s.team && api && !RM){ $('#maps').classList.add('dream', 'dreamtext'); clearTimeout(dreamT); dreamT = setTimeout(endDream, 6200); }
     else card(i);
-    status(s.team ? `<b>Coming soon:</b> Google, Gurugram` : `<b>Stop ${i + 1} of ${STOPS.length}:</b> ${s.name}`, false);
+    status(s.team ? `<b>The stop he hopes for:</b> Google, Gurugram` : `<b>Stop ${i + 1} of ${STOPS.length}:</b> ${s.name}`, false);
     hint(i);
     clearTimeout(tourT);
     if(tour){
@@ -2241,7 +2323,7 @@ function buildMap(THREE, cb, X = {}){
       e.position.copy(m.position); g.add(e); edges.push(e);
     });
     const post = cyl(.25, .25, 6, '#5F6368', 8, 10, 3, 11); g.add(post);
-    const sign = new THREE.Mesh(new THREE.PlaneGeometry(9, 3.4), new THREE.MeshBasicMaterial({toneMapped: false, map: tex((x, w, h) => { x.fillStyle = '#202124'; x.beginPath(); x.roundRect(0, 0, w, h, 24); x.fill(); x.fillStyle = '#fff'; x.font = 'bold 64px Arial'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('Coming soon', w/2, h/2 - 22); x.font = '34px Arial'; x.fillStyle = '#BDC1C6'; x.fillText('to his map', w/2, h/2 + 40); }, 640, 240)}));
+    const sign = new THREE.Mesh(new THREE.PlaneGeometry(9, 3.4), new THREE.MeshBasicMaterial({toneMapped: false, map: tex((x, w, h) => { x.fillStyle = '#202124'; x.beginPath(); x.roundRect(0, 0, w, h, 24); x.fill(); x.fillStyle = '#fff'; x.font = 'bold 64px Arial'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('Hoping to add', w/2, h/2 - 22); x.font = '34px Arial'; x.fillStyle = '#BDC1C6'; x.fillText('this to his map', w/2, h/2 + 40); }, 640, 240)}));
     sign.position.set(10, 6.8, 11.3); g.add(sign);
     const beamM = new THREE.MeshBasicMaterial({color: '#4285F4', transparent: true, opacity: .2, depthWrite: false, blending: THREE.AdditiveBlending});
     const beam = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.6, 90, 24, 1, true), beamM); beam.position.y = 45; g.add(beam);
@@ -2260,7 +2342,7 @@ function buildMap(THREE, cb, X = {}){
         if(d > .01){ for(let k = 0; k < NS; k++){ let y = sp[k*3 + 1] + sv[k]*dt; if(y > 42) y = 0; sp[k*3 + 1] = y; } sg.attributes.position.needsUpdate = true; }
       },
       anim(t, dt){
-        const f = (t*.35) % 4, a = Math.floor(f), b = (a + 1) % 4; beamM.color.copy(BC[a]).lerp(BC[b], f - a);
+        const f = (((t*.35) % 4) + 4) % 4 || 0, a = Math.floor(f) % 4, b = (a + 1) % 4; beamM.color.copy(BC[a]).lerp(BC[b], f - a);
         boost = Math.max(0, boost - dt*.15); beamM.opacity = .16 + boost*.25 + Math.sin(t*3)*.03;
         edges.forEach((e, k) => { e.position.y = e.userData.y0 === undefined ? (e.userData.y0 = e.position.y) : e.userData.y0 + Math.sin(t*1.2 + k)*.15; });
         glows.forEach((m, k) => { m.position.y = edges[k].position.y; });
@@ -3057,7 +3139,7 @@ function buildMap(THREE, cb, X = {}){
     const pr = renderer.getPixelRatio(), cw = pk.width, ch = pk.height, vw = Math.min(cw/pr, wrap.clientWidth), vh = Math.min(ch/pr, wrap.clientHeight);
     if(vw < 4 || vh < 4) return;
     peekCam.aspect = vw/vh; peekCam.updateProjectionMatrix();
-    const a = tNow*.13, c = car.position; peekCam.position.set(c.x + Math.sin(a)*44, 24, c.z + Math.cos(a)*44); peekCam.lookAt(c.x, 6, c.z);
+    const a = RM ? .6 : tNow*.13, c = car.position; peekCam.position.set(c.x + Math.sin(a)*44, 24, c.z + Math.cos(a)*44); peekCam.lookAt(c.x, 6, c.z);
     renderer.setScissorTest(true); renderer.setScissor(0, 0, vw, vh); renderer.setViewport(0, 0, vw, vh);
     renderer.render(scene, peekCam);
     renderer.setScissorTest(false); renderer.setViewport(0, 0, wrap.clientWidth, wrap.clientHeight);
@@ -3077,7 +3159,7 @@ function buildMap(THREE, cb, X = {}){
     if(!vis && !(pkOn && pk)) return;
     update(dt);
     if(vis){ if(composer && nightNow > .3) composer.render(dt); else renderer.render(scene, camera); }
-    else if(pkOn && pk && !hero.classList.contains('picked') && (pkN++ % 3 === 0)) renderPeek(); }
+    else if(pkOn && pk && !hero.classList.contains('picked') && (pkN++ % (RM ? 120 : 6) === 0)) renderPeek(); }
   function loop(){ const want = vis || (pkOn && pk); if(want && !raf){ last = performance.now(); raf = requestAnimationFrame(frame); } else if(!want && raf){ cancelAnimationFrame(raf); raf = 0; } }
   new IntersectionObserver(([e]) => { vis = e.isIntersecting; if(!vis){ SND.engine(0); SND.rain(0); } loop(); }).observe(wrap);
   update(.016); renderer.render(scene, camera);
@@ -3125,7 +3207,7 @@ $('#reload').addEventListener('click', () => { showTip(); game.start(); });
 function renderCards(){
   $('#ugrid').innerHTML = PROBLEMS.map(p => unlocked.has(p.id)
     ? `<div class="uc on"><s>${p.p}</s><b>${p.t}</b>${p.d} <a href="${p.href}"${ext(p.href)}>${p.l} →</a></div>`
-    : `<div class="uc">🔒 Jump a problem to unlock</div>`).join('');
+    : `<div class="uc"><span class="vh">Locked: </span>${p.p}<small>Jump it in the game to unlock</small></div>`).join('');
   $('#count').textContent = `${unlocked.size} of ${PROBLEMS.length}`;
 }
 function unlock(p){
@@ -3300,24 +3382,26 @@ function hl(text, term){ return term ? text.replace(new RegExp('(' + escRe(term)
 function hlHtml(html, term){ return term ? html.split(/(<[^>]+>)/).map(p => p.startsWith('<') ? p : hl(p, term)).join('') : html; }
 function renderResults(){
   const term = ($('#hq').value || '').trim(), t = term.toLowerCase();
+  const mine = MYQ.map(q => ({you: true, ic: '🔍', q: q.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'), raw: q, did: 'You searched this on this page.', href: '#search', l: 'See the results'}));
   const out = HISTORY.map((g, gi) => {
-    const items = g.items.filter(i => !t || (i.q + ' ' + strip(i.did) + ' ' + g.g).toLowerCase().includes(t));
+    const items = (gi === 0 ? mine.concat(g.items) : g.items).filter(i => !t || (i.q + ' ' + strip(i.did) + ' ' + g.g).toLowerCase().includes(t));
     if(!items.length) return '';
     const drove = g.stop !== undefined && visited.has(g.stop);
-    return `<section class="day" style="transition-delay:${gi*.08}s"><h2>${g.g} <span>${g.s}</span>${drove ? ' <span class="chip drove">🚗 YOU DROVE PAST THIS</span>' : ''}</h2>` + items.map(i => `
+    return `<section class="day" style="transition-delay:${gi*.08}s"><h2>${g.g} <span>${gi === 0 && mine.length ? 'you, just now' : g.s}</span>${drove ? ' <span class="chip drove">🚗 You drove past this</span>' : ''}</h2>` + items.map(i => `
       <div class="hi${i.top ? ' top' : ''}"><span class="ic" aria-hidden="true">${i.ic}</span>
         <div class="qq">“${hl(i.q, term)}”</div>
         <div class="did">${hlHtml(i.did, term)}</div>
-        <div class="meta"><a href="${i.href}"${ext(i.href)}>${i.l} →</a>${i.top ? '<span class="chip you">YOU SEARCHED THIS</span>' : ''}${i.u && unlocked.has(i.u) ? '<span class="chip">✓ YOU JUMPED THIS ONE</span>' : ''}</div>
+        <div class="meta"><a href="${i.href}"${i.you ? ` data-reserp="${i.raw.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')}"` : ext(i.href)}>${i.l}</a>${i.you ? '<span class="chip you">You searched this</span>' : ''}${i.u && unlocked.has(i.u) ? '<span class="chip">✓ You jumped this one</span>' : ''}</div>
       </div>`).join('') + `</section>`;
   }).join('');
   $('#hlist').innerHTML = out || `<div class="empty">No questions match “${term.replace(/</g, '&lt;')}”. Try <b>people</b>, <b>broker</b> or <b>pricing</b>.</div>`;
   const bits = [];
   if(unlocked.size) bits.push(`You jumped ${unlocked.size} of these in the game`);
-  if(visited.size) bits.push(`drove past ${visited.size} of his ${STOPS.length} stops`);
+  if(visited.size) bits.push(`${bits.length ? 'drove' : 'You drove'} past ${visited.size} of his ${STOPS.length} stops`);
   $('#hstat').textContent = bits.length ? bits.join(' and ') + '.' : '';
 }
 $('#hq').addEventListener('input', renderResults);
+$('#hlist').addEventListener('click', e => { const a = e.target.closest('[data-reserp]'); if(a){ e.preventDefault(); Serp.open(a.dataset.reserp); } });
 new IntersectionObserver(([e]) => { if(e.isIntersecting){ renderResults(); requestAnimationFrame(() => $('#history').classList.add('in')); } }, {threshold: .05}).observe($('#history'));
 
 function clearDialog(){
@@ -3413,8 +3497,8 @@ const Apps = (() => {
     panel.style.left = Math.round(Math.max(12, Math.min(innerWidth - w - 12, r.right - w + 4))) + 'px';
     const vv = window.visualViewport, vTop = vv ? vv.offsetTop : 0, vBot = vv ? vv.offsetTop + vv.height : innerHeight;
     const below = vBot - r.bottom - 20, above = r.top - vTop - 20;
-    if(below >= 240 || below >= above){ panel.style.maxHeight = Math.round(Math.max(160, Math.min(560, below))) + 'px'; panel.style.top = Math.round(r.bottom + 8) + 'px'; }
-    else { const mh = Math.round(Math.max(160, Math.min(560, above))); panel.style.maxHeight = mh + 'px'; panel.style.top = Math.round(Math.max(vTop + 12, r.top - 8 - Math.min(panel.scrollHeight, mh))) + 'px'; }
+    if(below >= 240 || below >= above){ panel.style.maxHeight = Math.round(Math.max(160, Math.min(560, below))) + 'px'; panel.style.top = Math.round(r.bottom + 8) + 'px'; panel.style.transformOrigin = '100% 0'; }
+    else { const mh = Math.round(Math.max(160, Math.min(560, above))); panel.style.maxHeight = mh + 'px'; panel.style.top = Math.round(Math.max(vTop + 12, r.top - 8 - Math.min(panel.scrollHeight, mh))) + 'px'; panel.style.transformOrigin = '100% 100%'; }
   }
   function open(b){
     btn = b; render(); panel.hidden = false; place(); y0 = scrollY;
@@ -3531,7 +3615,7 @@ const Serp = (() => {
     return html.split(/(<[^>]+>)/).map(p => p.startsWith('<') ? p : p.replace(rx, wrap)).join('');
   }
   function result(e, terms){
-    const chips = (visited.has(e.stop) ? '<span class="chip drove">🚗 YOU DROVE PAST THIS</span>' : '') + (e.u && unlocked.has(e.u) ? '<span class="chip">✓ YOU JUMPED THIS ONE</span>' : '');
+    const chips = (visited.has(e.stop) ? '<span class="chip drove">🚗 You drove past this</span>' : '') + (e.u && unlocked.has(e.u) ? '<span class="chip">✓ You jumped this one</span>' : '');
     return `<div class="sr"><div class="sr-h"><span class="fav" aria-hidden="true">${e.ic}</span><span><b>${e.site}</b><small>${crumb(e.href)}</small></span></div>
       <a class="sr-t" href="${e.href}"${ext(e.href)}>${mark(e.title.charAt(0).toUpperCase() + e.title.slice(1), terms)}</a>
       <p class="sr-s">${mark(e.snip, terms)}</p>
@@ -3552,6 +3636,7 @@ const Serp = (() => {
   }
   function run(q, t, exact){
     lastQ = q; lastExact = !!exact; if(t) tab = t;
+    { const k = q.trim(); if(k){ const at = MYQ.findIndex(x => x.toLowerCase() === k.toLowerCase()); if(at >= 0) MYQ.splice(at, 1); MYQ.unshift(k); MYQ.length = Math.min(MYQ.length, 3); } }
     $$('.sp-tabs [data-tab]').forEach(b => { const on = b.dataset.tab === tab; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
     main.setAttribute('aria-labelledby', 'spT-' + tab);
     const t0 = performance.now();
@@ -3585,7 +3670,7 @@ const Serp = (() => {
   function none(q){
     return `<div class="sp-none"><p>Your search – <b>${esc(q)}</b> – did not match any of his work.</p><p>Suggestions:</p>
       <ul><li>Try one of these: <button type="button" data-q="people">people</button>, <button type="button" data-q="survey">survey</button>, <button type="button" data-q="brokers">brokers</button>, <button type="button" data-q="pricing">pricing</button>, <button type="button" data-q="monsoon">monsoon</button></li><li>Or ask him directly.</li></ul>
-      <div class="dacts"><a class="pill blue" href="${BOOK}" target="_blank" rel="noopener">📅 Book 15 min</a><a class="pill" href="${MAIL}">✉ Email</a></div></div>`;
+      <div class="dacts"><a class="pill blue" href="${BOOK}" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book 15 min</a><a class="pill" href="${MAIL}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a></div></div>`;
   }
   function open(q){
     if(box.hidden){ box.hidden = false; document.documentElement.classList.add('serpon'); history.pushState({serp: 1}, '', '#search'); Apps.close(false); }
@@ -3594,7 +3679,7 @@ const Serp = (() => {
   }
   function hide(){
     if(box.hidden) return;
-    box.hidden = true; document.documentElement.classList.remove('serpon');
+    box.hidden = true; document.documentElement.classList.remove('serpon'); renderResults();
     const f = after; after = null;
     if(f) setTimeout(f, 40); else $('#sq').focus({preventScroll: true});
   }
@@ -3629,7 +3714,8 @@ function focusEl(el, delay){ if(!el) return; if(!el.hasAttribute('tabindex') && 
    WIRING across the page
    ===================================================================== */
 $('#aboutBtn').addEventListener('click', () => { const d = $('#about'); d.showModal ? d.showModal() : d.setAttribute('open', ''); });
-$('#driveBtn').addEventListener('click', () => MapUI.tour());
+function showOverview(){ openOverview(); focusEl($('#dsheet .dx')); }
+$('#ansBtn').addEventListener('click', showOverview);
 $('#skipDrive').addEventListener('click', () => { MapUI.stop(); $('#offline').scrollIntoView({behavior: RM ? 'auto' : 'smooth'}); focusEl($('#offline h2'), RM ? 0 : 900); });
 if(window.ResizeObserver){ const mt = $('.mtools'); if(mt) new ResizeObserver(() => document.documentElement.style.setProperty('--mtH', mt.offsetHeight + 'px')).observe(mt); }
 /* search suggestions: type, and the answers open right here */
@@ -3749,7 +3835,7 @@ $$('.nums button').forEach(b => b.addEventListener('click', () => { if(b.dataset
     const q = Q[qi];
     if(!del){ ci++; inp.placeholder = q.slice(0, ci) + (ci < q.length ? '|' : ''); if(ci >= q.length){ del = true; return setTimeout(step, 2200); } return setTimeout(step, 45 + Math.random()*70); }
     ci = Math.max(0, ci - 3); inp.placeholder = q.slice(0, ci);
-    if(!ci){ del = false; qi = (qi + 1) % Q.length; return setTimeout(step, 450); }
+    if(!ci){ del = false; qi++; if(qi >= Q.length){ inp.placeholder = 'Try: ' + Q[0]; return; } return setTimeout(step, 450); }
     setTimeout(step, 18);
   };
   setTimeout(step, 2600);
@@ -3761,7 +3847,7 @@ function applyGMode(m, user){
   nx.did = 'This one isn’t on his CV yet. It’s the stop Aditya is driving toward: ' + (m === 'fo' ? 'a <b>Programs &amp; Chief of Staff</b> role' : 'a <b>People Operations</b> role') + ', here in Gurugram. When it’s real, he’ll add it to the map. Until then the road runs out here, so if you can help build it, book 15 minutes.';
   HISTORY[0].items[0].did = m === 'fo'
     ? '<b>Yes, for Programs &amp; Chief of Staff roles.</b>He built a 30+ broker network from cold outreach, ran three tournaments for 300+ players within budget, and launched a live product on his own.'
-    : '<b>Yes, for People Operations.</b>He turned a 600+ employee survey (about 70% responded) into a policy change, analysed ~100 exit interviews for why people leave, and handled ~10 welfare cases a day at an NGO.';
+    : '<b>Yes, for People Operations.</b>He turned a 600+ employee survey (about 70% responded) into a policy change, analysed ~100 exit interviews for why people leave, and managed records for ~10 beneficiaries a day at an NGO.';
   $$('.offered [data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m));
   ['#footCv', '#hCv'].forEach(id => { const a = $(id); if(a) a.href = m === 'fo' ? FO_CV : HR_CV; });
   const cv = $('#cvs'); if(cv && cv.children.length === 2){ const [a, b] = cv.children; const hrFirst = a.href.includes('HR_Org'); if((m === 'fo') === hrFirst) cv.appendChild(a); }
@@ -3780,7 +3866,7 @@ $('#curBtn').addEventListener('click', () => {
 $('#sForm').addEventListener('submit', e => {
   e.preventDefault();
   const terms = $('#sq').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  if(!terms.length){ MapUI.tour(); return; }
+  if(!terms.length){ showOverview(); return; }
   Serp.open($('#sq').value.trim());
 });
 // the rail
@@ -3795,6 +3881,28 @@ if(location.hash === '#results') location.replace('#history');
 if(location.hash === '#play') location.replace('#offline');
 
 sizeCanvas(); renderCards(); game.drawScene(); renderResults();
+
+/* share links (nothing is stored): ?q=<search> opens the results, ?open=<answer|lumax|caseforge|map|game|history|files> opens one thing,
+   ?via=<first name> greets the person the link was sent to */
+(() => {
+  const P = new URLSearchParams(location.search);
+  const via = (P.get('via') || '').trim().replace(/\s+/g, ' ');
+  if(/^[\p{L}][\p{L} .'-]{1,23}$/u.test(via) && !/^(linkedin|email|mail|whatsapp|twitter|x|slack|cv|resume|direct|test)$/i.test(via)){
+    const el = $('#via'), b = document.createElement('b'); b.textContent = via;
+    el.append('Hi ', b, ', Aditya made this page for you. The 30-second answer is the first button.'); el.hidden = false;
+  }
+  const q = (P.get('q') || '').trim().slice(0, 80), o = (P.get('open') || '').trim().toLowerCase();
+  if(q){ Serp.open(q); return; }
+  if(!o) return;
+  const si = STOPS.findIndex(s => s.key === o), pr = PROJ.find(p => p.id === o);
+  if(o === 'answer' || o === 'overview') showOverview();
+  else if(pr) { Doodle.openItem(5, pr.id); focusEl($('#dsheet .dx')); }
+  else if(si >= 0) { Doodle.openItem(si, null); focusEl($('#dsheet .dx')); }
+  else if(o === 'map' || o === 'drive') MapUI.tour();
+  else if(o === 'game' || o === 'offline') $('#offline').scrollIntoView();
+  else if(o === 'history') $('#history').scrollIntoView();
+  else if(o === 'files' && typeof Drive !== 'undefined' && Drive.open) Drive.open();
+})();
 TOD.on(() => { if(game.state !== 'running') game.drawScene(); });
 </script>
 </body>

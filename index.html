@@ -939,7 +939,7 @@ body[data-tod="night"] .daylight{opacity:1;background:rgba(20,25,80,.6)}
                 <li>Psychology &amp; English grad</li>
                 <li>School football captain, Haryana player</li>
                 <li>Ran FIFA cups, 300+ players</li>
-                <li>Won a startup weekend in 24h</li>
+                <li>Won a startup weekend with my team in 24h</li>
                 <li>Pankaj Bansal Scholar</li>
                 <li>Likes hard questions</li>
                 <li>psst: type H-I-R-E</li>
@@ -1120,7 +1120,7 @@ body[data-tod="night"] .daylight{opacity:1;background:rgba(20,25,80,.6)}
         <div class="reveal">
           <span class="num">2.</span>
           <h3>Builds and ships</h3>
-          <p>Founded CaseForge, a live case-interview simulator. Led a six-person team to an 8-screen prototype. Won a startup weekend in 24 hours.</p>
+          <p>Founded CaseForge, a live case-interview simulator. Led a six-person team to an 8-screen prototype. Won a startup weekend with my team in 24 hours.</p>
         </div>
         <div class="reveal">
           <span class="num">3.</span>
@@ -1272,9 +1272,9 @@ const EXHIBITS = [
    d:'A timed case-interview simulator for product, HR, sales and marketing roles: a real case, a real clock and a clear score on what to fix. Live at caseforge.in.',
    stat:['4 + 5','timed phases, scored dimensions'], tags:['Founder','Product strategy','AI scoring','Next.js','Supabase','Cloudflare']},
   {slug:'connecting-threads', br:'people', cat:'Product · PM capstone', title:'Connecting Threads',
-   q:'What if the cure for loneliness is six people who get it, every week?',
+   q:'What if the cure for loneliness is five or six people who get it, every week?',
    d:'A free, offline-first product: small circles of people who share a life moment, meeting in person every week for 8 weeks. I led the product and built the prototype.',
-   stat:['8','weeks, the same six people'], tags:['Product lead','Persona & JTBD','Behavioural psychology','Prototype','Claude Code']},
+   stat:['8','weeks, the same five or six people'], tags:['Product lead','Persona & JTBD','Behavioural psychology','Prototype','Claude Code']},
   {slug:'gostops-jas-demand-engine', br:'think', cat:'Growth Strategy', title:'goSTOPS Demand Engine',
    q:'How does goSTOPS lift monsoon RevPAB without discounting?',
    d:'A product-led, experience-led and community-led strategy to grow off-season revenue for a hostel chain.',
@@ -1294,8 +1294,8 @@ const LOG = [
    n:'Coursework across strategy, marketing, analytics and organisation design, alongside live business projects.'},
   {id:'caseforge', d:'2026 – now', t:'Founder, CaseForge', o:'caseforge.in', type:'Experience', fig:'Live product',
    n:'Building a timed case-interview simulator for product, HR, sales and marketing roles. See Exhibit <span data-exn="caseforge">01</span>.'},
-  {id:'aurum', d:'2026', t:'Winner, Startup Weekend', o:"Masters' Union", type:'Achievement', fig:'Beat 10 teams in 24 hours',
-   n:'Built AURUM, an affordable luxury jewellery brand, from problem framing to business model to final pitch.'},
+  {id:'aurum', d:'2026', t:'Winner, Startup Weekend', o:"Masters' Union", type:'Achievement', fig:'Won in a field of 10 teams, 24 hours',
+   n:'With a team, built AURUM, an affordable luxury jewellery brand, from problem framing to business model to final pitch.'},
   {id:'threads', d:"Oct '26", t:'Product lead, Connecting Threads', o:"PM capstone, Masters' Union", type:'Leadership', fig:'8-screen live prototype',
    n:'Led the product for a six-person team and designed and built the prototype. See Exhibit <span data-exn="connecting-threads">02</span>.'},
   {id:'fusion', d:"May '25 – Jun '26", t:'Business Operations & Sales', o:'Fusion Floors, Gurugram', type:'Experience', fig:'30+ brokers · 20–25 visits a week',
@@ -1646,7 +1646,7 @@ function scatter(x0, seed){
     Array.from({length:14}, () => `<circle class="dot" cx="${(x0 + 8 + rnd() * 68).toFixed(1)}" cy="${(48 + rnd() * 76).toFixed(1)}" r="2.4"/>`).join('');
 }
 const SKETCH = {
-  'connecting-threads': () => sk('Sketch: a circle of six people around a table, joined by a thread, meeting for eight weeks',
+  'connecting-threads': () => sk('Sketch: a circle of five or six people around a table, joined by a thread, meeting for eight weeks',
     `<path class="r" d="M110 38 L160 67 L160 125 L110 154 L60 125 L60 67 Z"/><circle class="f" cx="110" cy="96" r="30"/>
      <circle class="f" cx="110" cy="38" r="10"/><circle class="f" cx="160" cy="67" r="10"/><circle class="f" cx="160" cy="125" r="10"/>
      <circle class="f" cx="110" cy="154" r="10"/><circle class="f" cx="60" cy="125" r="10"/><circle class="f" cx="60" cy="67" r="10"/>
@@ -2189,7 +2189,7 @@ const football = (() => {
     'Built a 30+ broker network through direct outreach.',
     'Ran three inter-college FIFA tournaments for 300+ players.',
     'Presented sleep and smartphone-addiction research (150+ participants) at an international conference.',
-    'Won a 24-hour startup weekend, beating 10 teams.',
+    'Won a 24-hour startup weekend with my team, in a field of 10 teams.',
     'Ran a 600+ employee survey that moved HR to half-yearly reviews.',
     'Placed 2nd at zonals in school football.'
   ].sort(() => Math.random() - .5);
@@ -2537,11 +2537,11 @@ const PROJECTS = {
     file:{kind:'link', href:'https://adityajain1911.github.io/connecting-threads/', label:'Open the live prototype', note:'A clickable demo of the prototype. Press D (or tap Demo) to jump between screens and weeks. It opens in a new tab.'}
   },
   'creator-cfo': {
-    year:'2026',
+    year:'2026', team:'Team project',
     lead:`A business-model evaluation for a financial intelligence OS that helps Indian creators turn fragmented income into predictable profit margins.`,
     overview:`Creator CFO is a proposed operating system for the modern creator enterprise. It pulls multi-channel income and expenses into one view, calculates campaign-level net margin, and flags cost overruns before they erode profit.`,
     problem:`India's 4M+ monetizing creators manage brand deals, AdSense, affiliates and courses through spreadsheets and WhatsApp. Most have world-class content analytics but near-zero visibility into true profitability, with 60–90 day payout delays and hidden production costs quietly eating 15–25% of deal margins.`,
-    approach:`I treated the problem as a business-model and go-to-market challenge, not just a product feature set. The deck sizes the market, defines the decision unit (user, champion, buyer), and maps a dual GTM motion: product-led free tools for solo creators and sales-led outreach to agencies and multi-channel networks.`,
+    approach:`We treated the problem as a business-model and go-to-market challenge, not just a product feature set. The deck sizes the market, defines the decision unit (user, champion, buyer), and maps a dual GTM motion: product-led free tools for solo creators and sales-led outreach to agencies and multi-channel networks.`,
     work:[`Sized the Indian creator economy using BCG and ISB-Hashfame reports and defined the addressable base of professionalizing creators.`,
           `Mapped revenue complexity, expense creep and the 'vanity metrics' blindspot that existing tools leave unaddressed.`,
           `Designed a three-layer product architecture: data ingestion via Account Aggregator and invoice parsing, automated expense tagging, and an output dashboard for net margin per deal.`,
@@ -2552,11 +2552,11 @@ const PROJECTS = {
     file:{kind:'pdf', href:'files/Creator_CFO_Deck.pdf', label:'deck'}
   },
   'gostops-jas-demand-engine': {
-    year:'2026',
+    year:'2026', team:'Team of 5',
     lead:`A product-led, experience-led and community-led strategy to improve goSTOPS' monsoon RevPAB without relying on discounts.`,
     overview:`The JAS Demand Engine is a strategy to turn goSTOPS' monsoon quarter from a low-occupancy, low-margin period into a productive travel occasion. It combines bookable monsoon formats, a flexible #RainCheckIn pass and a Monsoon Maker experience layer to create, convert and retain demand.`,
     problem:`During the JAS (July-August-September) monsoon quarter, goSTOPS occupancy drops to 25–30% and RevPAB falls to ~₹300 against a peak of ₹750–800. Most available beds sit unproductive, and the default response — discounting — erodes margin without creating new demand.`,
-    approach:`I reframed JAS as a demand-creation problem, not a pricing problem. The strategy targets three need-based segments — remote professionals, corporate/startup teams, and creators/student communities — and sells a complete monsoon outcome (productive stay, team reset, or creator weekend) instead of an empty bed.`,
+    approach:`We reframed JAS as a demand-creation problem, not a pricing problem. The strategy targets three need-based segments — remote professionals, corporate/startup teams, and creators/student communities — and sells a complete monsoon outcome (productive stay, team reset, or creator weekend) instead of an empty bed.`,
     work:[`Diagnosed the JAS gap using occupancy, RevPAB and direct-booking data, and showed that the implied RevPAB decline is closer to 60–63% than the headline 35–40%.`,
           `Ran a Porter's Five Forces analysis to identify experience differentiation as the only defensible niche in a high-buyer-power market.`,
           `Designed the three-layer engine: Monsoon Collective (product formats), #RainCheckIn (acquisition/commitment), and Monsoon Maker (experience & loyalty).`,
@@ -2567,11 +2567,11 @@ const PROJECTS = {
     file:{kind:'pdf', href:'files/goSTOPS_JAS_Demand_Engine.pdf', label:'deck'}
   },
   'startup-success-myth-vs-reality': {
-    year:'2026',
+    year:'2026', team:'Team project',
     lead:`An analytics study of 1,000 startups testing which metrics actually predict revenue — followers, traffic, or recurring income.`,
     overview:`A presentation built for the AI in Business course at Masters' Union. Instead of studying one successful company, it searches for patterns across 1,000 startups using eight data points each — followers, visitors, MRR, pricing, subscriptions, category, country and revenue.`,
     problem:`Everyone carries an intuition about what makes a startup work: a big audience, lots of traffic, a hot category. Those intuitions are rarely tested, and founders optimise for the metric that is easiest to grow rather than the one that predicts revenue.`,
-    approach:`I treated each popular assumption as a hypothesis and tested it against the dataset, then built the deck so the audience meets the myth before they meet the data — the story moves from what people believe, to what the correlations show, to what an investor should do with that.`,
+    approach:`We treated each popular assumption as a hypothesis and tested it against the dataset, then built the deck so the audience meets the myth before they meet the data — the story moves from what people believe, to what the correlations show, to what an investor should do with that.`,
     work:[`Framed three testable myths: followers drive revenue, visitors drive revenue, category decides outcomes.`,
           `Ran correlation analysis across the dataset for each variable against revenue.`,
           `Found followers barely related (r ≈ 0.02) and visitors only slightly related (r ≈ 0.16).`,
@@ -2619,7 +2619,7 @@ const dossier = (() => {
     sheet.style.setProperty('--bc', BRANCHES[x.br].color);
     sheet.classList.remove('drawn');
     sheet.innerHTML = `
-      <span class="dymo red">Exhibit ${pad(i + 1)} · ${x.cat} · ${p.year}</span>
+      <span class="dymo red">Exhibit ${pad(i + 1)} · ${x.cat} · ${p.year}${p.team ? ' · ' + p.team : ''}</span>
       <div class="case-head">
         <div>
           <span class="mono q">${x.q}</span>
@@ -2632,7 +2632,7 @@ const dossier = (() => {
       <div class="case-body">
         <h3>Overview</h3><div><p>${p.overview}</p></div>
         <h3>Problem &amp; context</h3><div><p>${p.problem}</p></div>
-        <h3>My approach</h3><div><p>${p.approach}</p></div>
+        <h3>${p.team ? 'Our approach' : 'My approach'}</h3><div><p>${p.approach}</p></div>
         <h3>Key work &amp; process</h3><div><ol>${p.work.map(w => `<li>${w}</li>`).join('')}</ol></div>
         <h3>Outcome</h3><div class="outcome"><p>${p.outcome}</p></div>
         ${p.learned ? `<h3>What I learned</h3><div><p class="learned">${p.learned}</p></div>` : ''}
