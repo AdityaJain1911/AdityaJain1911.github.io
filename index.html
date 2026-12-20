@@ -39,6 +39,10 @@ body.locked{overflow:hidden}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--mark);outline-offset:3px}
+h1,h2,h3{text-wrap:balance}
+.g-clock,.clock{font-variant-numeric:tabular-nums}
+.skiplink{position:absolute;left:12px;top:-60px;z-index:90;padding:10px 16px;border-radius:8px;background:var(--on-desk);color:var(--desk);font-weight:600}
+.skiplink:focus{top:12px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 .mono{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
 
@@ -224,7 +228,7 @@ h1 em{color:var(--stamp)}
 
 /* ---------- 03 exhibits (index cards on the desk) ---------- */
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px}
-.chip{background:transparent;border:1px solid var(--rule);border-radius:99px;padding:7px 14px;font-size:.88rem;display:inline-flex;align-items:center;gap:8px;transition:all .15s}
+.chip{background:transparent;border:1px solid var(--rule);border-radius:99px;padding:7px 14px;font-size:.88rem;display:inline-flex;align-items:center;gap:8px;transition:background-color .15s,border-color .15s,color .15s}
 .chip .dot{width:8px;height:8px;border-radius:50%;background:var(--bc,currentColor)}
 .chip .c{font-family:var(--mono);font-size:.72rem;opacity:.6}
 .chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
@@ -582,7 +586,7 @@ body[data-tod="night"] .daylight{opacity:1;background:rgba(20,25,80,.6)}
 .ref-letter small{display:block;color:var(--muted)}
 
 /* ---------- case file overlay ---------- */
-#dossier{position:fixed;inset:0;z-index:56;overflow-y:auto;padding:0 16px 80px;background:rgba(12,20,16,.84);backdrop-filter:blur(6px)}
+#dossier{position:fixed;inset:0;z-index:56;overflow-y:auto;overscroll-behavior:contain;padding:0 16px 80px;background:rgba(12,20,16,.84);backdrop-filter:blur(6px)}
 #dossier[hidden]{display:none}
 .dossier-bar{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:980px;margin:0 auto;padding:14px 0;color:var(--on-desk)}
 .dossier-bar button{padding:8px 16px;border-radius:99px;border:1px solid rgba(237,230,214,.3);background:rgba(21,34,28,.9);color:var(--on-desk)}
@@ -790,6 +794,7 @@ body[data-tod="night"] .daylight{opacity:1;background:rgba(20,25,80,.6)}
 </style>
 </head>
 <body class="locked">
+<a class="skiplink" href="#main">Skip to the case</a>
 <div class="light" aria-hidden="true"></div>
 <div class="daylight" aria-hidden="true"></div>
 
@@ -800,7 +805,7 @@ body[data-tod="night"] .daylight{opacity:1;background:rgba(20,25,80,.6)}
     <h2 id="intake-title">Before we open the file:<br>who's across the table?</h2>
     <p>Your answer decides where the case starts.</p>
     <div class="who" id="who"></div>
-    <button class="skip" data-reader="curious">Skip, just open it</button>
+    <button class="skip" data-reader="curious">Skip, open the file</button>
   </div>
 </div>
 
@@ -883,7 +888,7 @@ body[data-tod="night"] .daylight{opacity:1;background:rgba(20,25,80,.6)}
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 <!-- 01 PROMPT: the desk -->
 <section id="prompt">
   <div class="wrap">
@@ -929,7 +934,7 @@ body[data-tod="night"] .daylight{opacity:1;background:rgba(20,25,80,.6)}
           <span class="review" id="review">UNDER REVIEW</span>
           <div class="flip">
             <div class="face front">
-              <img src="aditya-headshot.jpg" alt="Portrait of Aditya Jain">
+              <img src="aditya-headshot.jpg" alt="Portrait of Aditya Jain" width="700" height="1243">
               <span class="develop" id="develop" aria-hidden="true"></span>
               <div class="caption"><span id="capText">the candidate</span><span class="turn">flip me ↻</span></div>
             </div>
@@ -997,7 +1002,7 @@ body[data-tod="night"] .daylight{opacity:1;background:rgba(20,25,80,.6)}
   <div class="wrap">
     <span class="dymo red">03 · The analysis</span>
     <h2 class="title reveal">Five exhibits.</h2>
-    <p class="sub reveal">I cut my work down to the five that best show how I think. Each started with a question, and the headline on every card is that question, the way a consulting slide leads with its point. Each card has a quick sketch; the full case is one click away.<span class="m-hr"> For the HR work itself (a 600+ employee survey and ~100 exit interviews at Lumax), see the case log below.</span></p>
+    <p class="sub reveal">I cut my work down to the five that best show how I think. Each started with a question, and the headline on every card is that question, the way a consulting slide leads with its point. Each card has a rough sketch; the full case is one click away.<span class="m-hr"> For the HR work itself (a 600+ employee survey and ~100 exit interviews at Lumax), see the case log below.</span></p>
     <div class="filters" id="exFilters"></div>
     <div class="exhibits" id="exhibits"></div>
   </div>
@@ -1120,7 +1125,7 @@ body[data-tod="night"] .daylight{opacity:1;background:rgba(20,25,80,.6)}
         <div class="reveal">
           <span class="num">2.</span>
           <h3>Builds and ships</h3>
-          <p>Founded CaseForge, a live case-interview simulator. Led a six-person team to an 8-screen prototype. Won a startup weekend with my team in 24 hours.</p>
+          <p>Founded CaseForge, a live case-interview simulator. Led a 6-person team to an 8-screen prototype. Won a startup weekend with my team in 24 hours.</p>
         </div>
         <div class="reveal">
           <span class="num">3.</span>
@@ -1248,7 +1253,7 @@ const LEAVES = {
   ],
   build: [
     ['Founded and shipped a live product', 'ex:caseforge', '#ex-caseforge'],
-    ['Builds working prototypes, not just decks', 'ex:connecting-threads', '#ex-connecting-threads'],
+    ['Builds working prototypes, not only decks', 'ex:connecting-threads', '#ex-connecting-threads'],
     ['Goes from problem to winning pitch in 24 hours', 'Case log · Startup Weekend', '#log-aurum']
   ],
   lead: [
@@ -1281,7 +1286,7 @@ const EXHIBITS = [
    stat:['3','levers, zero discounts'], tags:['Growth strategy','Pricing','Segmentation','Campaign planning','Competitive analysis']},
   {slug:'startup-success-myth-vs-reality', br:'think', cat:'Data & Analytics', title:'Startup Success: Myth vs Reality',
    q:'Followers, traffic or recurring income: which actually predicts revenue?',
-   d:'An analytics study testing which commonly cited startup metrics really move with revenue.',
+   d:'An analytics study testing which commonly cited startup metrics move with revenue.',
    stat:['1,000','startups analysed'], tags:['Data analysis','Correlation analysis','Data visualisation','Storytelling']},
   {slug:'creator-cfo', br:'think', cat:'Business Model', title:'Creator CFO',
    q:'Can Indian creators turn fragmented income into predictable margins?',
@@ -2526,13 +2531,13 @@ const PROJECTS = {
     year:'2026',
     lead:`A free, offline-first answer to loneliness: small circles of people who've lived the same life moment, meeting in person every week for 8 weeks. Product Management capstone at Masters' Union.`,
     overview:`Connecting Threads matches you into a circle of 5 to 6 people in your city who are going through, or went through, the same life moment (losing a parent, moving to a new city alone, a breakup, caring for someone who is sick) and helps that circle meet offline every week for 8 weeks. The app is only the organiser; the connection happens in person.`,
-    problem:`Loneliness is not always about having no one around. Very often it is carrying something heavy with no one who truly understands it. The WHO estimates about 1 in 6 people worldwide are affected by loneliness. Friend-finding apps work like dating, one-off events never repeat, online forums stay anonymous, and therapy is expensive and one-to-one. Nothing combines shared experience, meeting offline, the same people every week, safety, and being free.`,
-    approach:`I led the product and leaned on my psychology background: every feature maps to a research finding, from hearing "me too" from someone who lived it (universality) to seeing the same faces every week (the mere exposure effect) and sharing a little more each time (gradual self-disclosure). Then I designed and built the prototype, so the team could demo the whole journey instead of describing it.`,
+    problem:`Loneliness is not always about having no one around. It can be carrying something heavy with no one who truly understands it. The WHO estimates about 1 in 6 people worldwide are affected by loneliness. Friend-finding apps work like dating, one-off events never repeat, online forums stay anonymous, and therapy is expensive and one-to-one. Nothing combines shared experience, meeting offline, the same people every week, safety, and being free.`,
+    approach:`I led the product and leaned on my psychology background: every feature maps to a research finding, from hearing “me too” from someone who lived it (universality) to seeing the same faces every week (the mere exposure effect) and sharing a little more each time (gradual self-disclosure). Then I designed and built the prototype, so the team could demo the whole journey instead of describing it.`,
     work:[`Led a six-person team as product lead, and wrote the insight, persona, jobs-to-be-done and user-journey slides.`,
           `Built the psychology table that ties each feature to research: universality, the liking gap, mere exposure and gradual self-disclosure.`,
-          `Designed and built the 8-screen prototype with Claude Code: choose your thread, an anonymous "what I wish people understood" note, your circle, this week's prompt, and the week-8 mutual "stay connected" reveal.`,
-          `Designed "I'm not ready to talk yet": a quiet listener mode, so people can belong before they speak.`,
-          `Kept safety in the product itself: peer support, not therapy, with trained volunteer hosts and a "Get help now" screen.`],
+          `Designed and built the 8-screen prototype with Claude Code: choose your thread, an anonymous “what I wish people understood” note, your circle, this week's prompt, and the week-8 mutual “stay connected” reveal.`,
+          `Designed “I’m not ready to talk yet”: a quiet listener mode, so people can belong before they speak.`,
+          `Kept safety in the product itself: peer support, not therapy, with trained volunteer hosts and a “Get help now” screen.`],
     outcome:`A live, clickable prototype and a capstone deck covering the insight, persona, journey, psychology, a North Star metric (felt connection, week 0 vs week 8), v1 scope, a Gurugram-first launch plan, and a CSR-funded cost of about ₹22,000 per circle (a team estimate).`,
     file:{kind:'link', href:'https://adityajain1911.github.io/connecting-threads/', label:'Open the live prototype', note:'A clickable demo of the prototype. Press D (or tap Demo) to jump between screens and weeks. It opens in a new tab.'}
   },
@@ -2540,23 +2545,23 @@ const PROJECTS = {
     year:'2026', team:'Team project',
     lead:`A business-model evaluation for a financial intelligence OS that helps Indian creators turn fragmented income into predictable profit margins.`,
     overview:`Creator CFO is a proposed operating system for the modern creator enterprise. It pulls multi-channel income and expenses into one view, calculates campaign-level net margin, and flags cost overruns before they erode profit.`,
-    problem:`India's 4M+ monetizing creators manage brand deals, AdSense, affiliates and courses through spreadsheets and WhatsApp. Most have world-class content analytics but near-zero visibility into true profitability, with 60–90 day payout delays and hidden production costs quietly eating 15–25% of deal margins.`,
-    approach:`We treated the problem as a business-model and go-to-market challenge, not just a product feature set. The deck sizes the market, defines the decision unit (user, champion, buyer), and maps a dual GTM motion: product-led free tools for solo creators and sales-led outreach to agencies and multi-channel networks.`,
+    problem:`India's 4M+ monetizing creators manage brand deals, AdSense, affiliates and courses through spreadsheets and WhatsApp. Most have world-class content analytics but little visibility into true profitability, with 60–90 day payout delays and hidden production costs quietly eating 15–25% of deal margins.`,
+    approach:`We treated the problem as a business-model and go-to-market challenge, not as a product feature set. The deck sizes the market, defines the decision unit (user, champion, buyer), and maps a dual GTM motion: product-led free tools for solo creators and sales-led outreach to agencies and multi-channel networks.`,
     work:[`Sized the Indian creator economy using BCG and ISB-Hashfame reports and defined the addressable base of professionalizing creators.`,
           `Mapped revenue complexity, expense creep and the 'vanity metrics' blindspot that existing tools leave unaddressed.`,
           `Designed a three-layer product architecture: data ingestion via Account Aggregator and invoice parsing, automated expense tagging, and an output dashboard for net margin per deal.`,
           `Built a tiered SaaS monetization model and a long-term fintech expansion path into working-capital loans and invoice discounting.`,
           `Positioned Creator CFO between generic accounting software and social analytics platforms using proprietary deal-margin benchmarks and deep AA integration as moats.`],
     outcome:`A 10-slide business model evaluation that frames the opportunity, defines the ICP, proposes pricing tiers from ₹499 to ₹5,999/month, and recommends a lean pilot before any full technology build.`,
-    learned:`For B2B/B2C hybrid ideas, the buyer and the user are rarely the same person. Designing the value proposition around the creator-owner's P&L anxiety — not just the operator's workflow — changes both pricing power and sales motion.`,
+    learned:`For B2B/B2C hybrid ideas, the buyer and the user are rarely the same person. Designing the value proposition around the creator-owner's P&L anxiety, not only the operator's workflow, changes both pricing power and sales motion.`,
     file:{kind:'pdf', href:'files/Creator_CFO_Deck.pdf', label:'deck'}
   },
   'gostops-jas-demand-engine': {
     year:'2026', team:'Team of 5',
     lead:`A product-led, experience-led and community-led strategy to improve goSTOPS' monsoon RevPAB without relying on discounts.`,
     overview:`The JAS Demand Engine is a strategy to turn goSTOPS' monsoon quarter from a low-occupancy, low-margin period into a productive travel occasion. It combines bookable monsoon formats, a flexible #RainCheckIn pass and a Monsoon Maker experience layer to create, convert and retain demand.`,
-    problem:`During the JAS (July-August-September) monsoon quarter, goSTOPS occupancy drops to 25–30% and RevPAB falls to ~₹300 against a peak of ₹750–800. Most available beds sit unproductive, and the default response — discounting — erodes margin without creating new demand.`,
-    approach:`We reframed JAS as a demand-creation problem, not a pricing problem. The strategy targets three need-based segments — remote professionals, corporate/startup teams, and creators/student communities — and sells a complete monsoon outcome (productive stay, team reset, or creator weekend) instead of an empty bed.`,
+    problem:`During the JAS (July-August-September) monsoon quarter, goSTOPS occupancy drops to 25–30% and RevPAB falls to ~₹300 against a peak of ₹750–800. Most available beds sit unproductive, and the default response, discounting, erodes margin without creating new demand.`,
+    approach:`We reframed JAS as a demand-creation problem, not a pricing problem. The strategy targets three need-based segments (remote professionals, corporate/startup teams, and creators/student communities) and sells a complete monsoon outcome (productive stay, team reset, or creator weekend) instead of an empty bed.`,
     work:[`Diagnosed the JAS gap using occupancy, RevPAB and direct-booking data, and showed that the implied RevPAB decline is closer to 60–63% than the headline 35–40%.`,
           `Ran a Porter's Five Forces analysis to identify experience differentiation as the only defensible niche in a high-buyer-power market.`,
           `Designed the three-layer engine: Monsoon Collective (product formats), #RainCheckIn (acquisition/commitment), and Monsoon Maker (experience & loyalty).`,
@@ -2568,18 +2573,18 @@ const PROJECTS = {
   },
   'startup-success-myth-vs-reality': {
     year:'2026', team:'Team project',
-    lead:`An analytics study of 1,000 startups testing which metrics actually predict revenue — followers, traffic, or recurring income.`,
-    overview:`A presentation built for the AI in Business course at Masters' Union. Instead of studying one successful company, it searches for patterns across 1,000 startups using eight data points each — followers, visitors, MRR, pricing, subscriptions, category, country and revenue.`,
+    lead:`An analytics study of 1,000 startups testing which metrics predict revenue: followers, traffic or recurring income.`,
+    overview:`A presentation built for the AI in Business course at Masters' Union. Instead of studying one successful company, it searches for patterns across 1,000 startups using eight data points each: followers, visitors, MRR, pricing, subscriptions, category, country and revenue.`,
     problem:`Everyone carries an intuition about what makes a startup work: a big audience, lots of traffic, a hot category. Those intuitions are rarely tested, and founders optimise for the metric that is easiest to grow rather than the one that predicts revenue.`,
-    approach:`We treated each popular assumption as a hypothesis and tested it against the dataset, then built the deck so the audience meets the myth before they meet the data — the story moves from what people believe, to what the correlations show, to what an investor should do with that.`,
+    approach:`We treated each popular assumption as a hypothesis and tested it against the dataset, then built the deck so the audience meets the myth before they meet the data. The story moves from what people believe, to what the correlations show, to what an investor should do with that.`,
     work:[`Framed three testable myths: followers drive revenue, visitors drive revenue, category decides outcomes.`,
           `Ran correlation analysis across the dataset for each variable against revenue.`,
           `Found followers barely related (r ≈ 0.02) and visitors only slightly related (r ≈ 0.16).`,
           `Identified recurring revenue as the strongest single signal, tracking revenue almost one-for-one (r ≈ 0.87).`,
-          `Compared total revenue by category — AI led, ahead of SaaS, e-commerce and marketing — but showed the spread within each category is just as wide.`,
+          `Compared total revenue by category: AI led, ahead of SaaS, e-commerce and marketing, but showed an equally wide spread within each category.`,
           `Closed with an investor exercise contrasting a high-follower, low-MRR company against a small-audience, high-retention one.`],
     outcome:`A 10-slide data story with a single clear conclusion: predictable, recurring income compounds while attention does not, and category gives a tailwind rather than a guarantee.`,
-    learned:`Correlation work only lands when it is narrated. Leading with the assumption the room already holds made the data feel like a discovery instead of a chart dump.`,
+    learned:`Correlation work only persuades when it is narrated. Leading with the assumption the room already holds made the data feel like a discovery instead of a chart dump.`,
     file:{kind:'pdf', href:'files/Startup_Success_Myth_vs_Reality.pdf', label:'presentation'}
   },
   'caseforge': {
@@ -2756,7 +2761,7 @@ const inLakh = n => n >= 1e7 ? (n / 1e7).toFixed(2) + ' crore' : n >= 1e5 ? (n /
       <input type="range" id="g-${g.k}" min="${g.min}" max="${g.max}" step="${g.step}">
     </div>`).join('') + '<span class="g-op" aria-hidden="true">=</span>';
   function show(){
-    GUESS.forEach(g => { $('#go-' + g.k).textContent = g.fmt(vals[g.k]); });
+    GUESS.forEach(g => { const t = g.fmt(vals[g.k]); $('#go-' + g.k).textContent = t; $('#g-' + g.k).setAttribute('aria-valuetext', t); });
     const n = cupsFrom(vals);
     $('#gTotal').textContent = inLakh(n);
     $('#gWords').textContent = 'cups a day';

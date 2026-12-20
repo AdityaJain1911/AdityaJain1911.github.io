@@ -4166,9 +4166,9 @@ sizeCanvas(); renderCards(); game.drawScene(); renderResults();
   const BC = ['#1A66E0', '#E0251B', '#F7A600', '#0F9D3A'];
   // every figure here is already on the page: STOPS lumax (600+, ~70%, half-yearly), fusion (30+ brokers, from zero), PROJ caseforge (live)
   const AG = {
-    hr: {lead: 'The Lumax survey — 600+ employees, ~70% responded, and HR moved to half-yearly reviews.',
+    hr: {lead: 'The Lumax survey: 600+ employees, ~70% responded, and HR moved to half-yearly reviews.',
       picks: [['caseforge', 'CaseForge', 'CaseForge'], ['fusion', 'Fusion Floors from zero', 'Fusion Floors'], ['agrasar', 'Agrasar casework', 'the Agrasar casework'], ['threads', 'Connecting Threads', 'Connecting Threads']]},
-    fo: {lead: 'CaseForge, his live case-interview simulator, and Fusion Floors — 30+ brokers from zero.',
+    fo: {lead: 'CaseForge, his live case-interview simulator, and Fusion Floors, a 30+ broker network built from zero.',
       picks: [['lumax', 'Lumax survey', 'the Lumax survey'], ['threads', 'Connecting Threads', 'Connecting Threads'], ['gostops', 'goSTOPS', 'goSTOPS'], ['agrasar', 'Agrasar casework', 'the Agrasar casework']]}
   };
   let pick = null; // this visit only: a JS variable, never stored
@@ -4185,7 +4185,7 @@ sizeCanvas(); renderCards(); game.drawScene(); renderResults();
     el.innerHTML = `<h4>What we’d cover in 15 minutes</h4>
       <ol>
         <li><span class="bk-t">Min 0–5<span class="vh">:</span></span><span>${esc(a.lead)}</span></li>
-        <li><span class="bk-t">Min 5–10<span class="vh">:</span></span><span>Your pick —</span><span class="bk-chips" role="group" aria-label="Pick what minutes 5 to 10 cover">${a.picks.map(([k, l], i) => `<button type="button" class="bk-chip" data-bkpick="${k}" aria-pressed="${k === pick}" style="--bc:${BC[i % 4]}"><i aria-hidden="true"></i>${esc(l)}</button>`).join('')}</span></li>
+        <li><span class="bk-t">Min 5–10<span class="vh">:</span></span><span>Your pick:</span><span class="bk-chips" role="group" aria-label="Pick what minutes 5 to 10 cover">${a.picks.map(([k, l], i) => `<button type="button" class="bk-chip" data-bkpick="${k}" aria-pressed="${k === pick}" style="--bc:${BC[i % 4]}"><i aria-hidden="true"></i>${esc(l)}</button>`).join('')}</span></li>
         <li><span class="bk-t">Min 10–15<span class="vh">:</span></span><span>Your questions about the team.</span></li>
       </ol>
       <p class="bk-echo" aria-live="polite">${echoHtml()}</p>`;
