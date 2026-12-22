@@ -1,0 +1,46 @@
+1:"$Sreact.fragment"
+2:"/for/google/_next/static/chunks/1twh2amb65pbu.js"
+3:"/for/google/_next/static/chunks/1ya26x-l_bjh4.js"
+4:"/for/google/_next/static/chunks/2xu3ihve17f60.js"
+5:"/for/google/_next/static/chunks/3f-0y4i5l4w1h.js"
+6:I[1801,["$2","$3","$4","$5"],"Providers"]
+7:I[39756,["$2","$3","$4","$5"],"default"]
+8:I[37457,["$2","$3","$4","$5"],"default"]
+c:"/for/google/_next/static/chunks/2pc-4tspv-fob.js"
+d:"/for/google/_next/static/chunks/1t5ma2-s22xco.js"
+e:"/for/google/_next/static/chunks/1z-x-f35m1v5-.js"
+f:I[69599,["$2","$3","$4","$5","$c","$d","$e"],"DoodleHero"]
+10:I[60234,["$2","$3","$4","$5","$c","$d","$e"],"CareerDriveMaps"]
+11:I[88557,["$2","$3","$4","$5","$c","$d","$e"],"OfflineRunner"]
+12:"CarWashTransform"
+13:I[11799,["$2","$3","$4","$5","$c","$d","$e"],"$12"]
+14:"ExplodedCaseStudy"
+15:I[49436,["$2","$3","$4","$5","$c","$d","$e"],"$14"]
+16:I[25685,["$2","$3","$4","$5","$c","$d","$e"],"SearchHistory"]
+17:I[5574,["$2","$3","$4","$5","$c","$d","$e"],"SiteFooter"]
+18:I[71437,["$2","$3","$4","$5","$c","$d","$e"],"RecruiterDock"]
+19:I[20297,["$2","$3","$4","$5","$c","$d","$e"],"TakeoverScreen"]
+1a:I[97367,["$2","$3","$4","$5"],"OutletBoundary"]
+1b:"$Sreact.suspense"
+1e:"ViewportBoundary"
+1f:I[97367,["$2","$3","$4","$5"],"$1e"]
+20:"MetadataBoundary"
+21:I[97367,["$2","$3","$4","$5"],"$20"]
+:HL["/for/google/_next/static/chunks/2xt5rum0hja-b.css","style"]
+a:X
+b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","main",null,{"children":[["$","$Lf",null,{}],["$","$L10",null,{"models":[]}],["$","$L11",null,{}],["$","section",null,{"id":"history","tabIndex":-1,"aria-labelledby":"history-title","className":"outline-none","children":[["$","$L13",null,{"sequences":{"desktop":false,"mobile":false}}],["$","$L15",null,{}],["$","$L16",null,{}]]}]]}],["$","$L17",null,{}],["$","$L18",null,{}],["$","$L19",null,{}]],[["$","script","script-0",{"src":"/for/google/_next/static/chunks/2pc-4tspv-fob.js","async":true}],["$","script","script-1",{"src":"/for/google/_next/static/chunks/1t5ma2-s22xco.js","async":true}],["$","script","script-2",{"src":"/for/google/_next/static/chunks/1z-x-f35m1v5-.js","async":true}]],["$","$L1a",null,{"children":["$","$1b",null,{"name":"Next.MetadataOutlet","children":"$@1c"}]}]]}],"p":"$@1d","v":null,"s":"$a"}}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/for/google/_next/static/chunks/2xt5rum0hja-b.css","precedence":"next"}],["$","script","script-0",{"src":"/for/google/_next/static/chunks/1twh2amb65pbu.js","async":true}],["$","script","script-1",{"src":"/for/google/_next/static/chunks/1ya26x-l_bjh4.js","async":true}],["$","script","script-2",{"src":"/for/google/_next/static/chunks/2xu3ihve17f60.js","async":true}],["$","script","script-3",{"src":"/for/google/_next/static/chunks/3f-0y4i5l4w1h.js","async":true}]],["$","html",null,{"lang":"en","className":"_0QGgrW_variable Rk694q_variable","children":["$","body",null,{"className":"font-sans antialiased","children":["$","$L6",null,{"children":["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]}]}]]}],"p":"$@9","v":null,"s":"$a"},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1f",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#FFFFFF"}]]}],["$","$L21",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Aditya Jain: a Doodle, a drive, a game and a history (an independent concept)"}],["$","meta","1",{"name":"description","content":"An independent concept by Aditya Jain: a Doodle made of coloured beads, a 3D drive through his career, an offline game and his search history. Not affiliated with Google."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","meta","3",{"property":"og:title","content":"Should Google hire Aditya Jain? The 30-second answer"}],["$","meta","4",{"property":"og:description","content":"People Operations pitch from a PGP student in HR, class of 2027: a 600+ employee survey that changed a review policy, ~100 exit interviews analysed, a live product. An independent concept, not affiliated with Google."}],["$","meta","5",{"property":"og:url","content":"https://adityajain1911.github.io/for/google/"}],["$","meta","6",{"property":"og:site_name","content":"Aditya Jain, portfolio"}],["$","meta","7",{"property":"og:image","content":"https://adityajain1911.github.io/for/google/og-hr.png"}],["$","meta","8",{"property":"og:image:width","content":"1200"}],["$","meta","9",{"property":"og:image:height","content":"630"}],["$","meta","10",{"property":"og:image:alt","content":"Aditya Jain's name in coloured beads, with the line: should Google hire Aditya Jain?"}],["$","meta","11",{"property":"og:type","content":"website"}],["$","meta","12",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","13",{"name":"twitter:title","content":"Should Google hire Aditya Jain? The 30-second answer"}],["$","meta","14",{"name":"twitter:description","content":"People Operations pitch from a PGP student in HR, class of 2027: a 600+ employee survey that changed a review policy, ~100 exit interviews analysed, a live product. An independent concept, not affiliated with Google."}],["$","meta","15",{"name":"twitter:image","content":"https://adityajain1911.github.io/for/google/og-hr.png"}],"$L22","$L23","$L24","$L25","$L26"]}]}],null]}],"$L27"]}],"p":"$@28","v":null,"s":"$a"}},"u":"$@29","b":"FBrkvV4ZYOvFbW_xk_WdD"}
+2a:I[27201,["$2","$3","$4","$5"],"IconMark"]
+1c:null
+22:["$","meta","16",{"name":"twitter:image:alt","content":"Aditya Jain's name in coloured beads, with the line: should Google hire Aditya Jain?"}]
+23:["$","meta","17",{"name":"twitter:image:width","content":"1200"}]
+24:["$","meta","18",{"name":"twitter:image:height","content":"630"}]
+25:["$","link","19",{"rel":"icon","href":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='18' cy='18' r='13' fill='%231A66E0'/%3E%3Ccircle cx='46' cy='18' r='13' fill='%23E0251B'/%3E%3Ccircle cx='18' cy='46' r='13' fill='%23F7B500'/%3E%3Ccircle cx='46' cy='46' r='13' fill='%231E8E3E'/%3E%3C/svg%3E"}]
+26:["$","$L2a","20",{}]
+27:["$","meta",null,{"name":"next-size-adjust","content":""}]
+a:300
+29:true
+a:C
+9:"$undefined"
+28:"$undefined"
+1d:"$undefined"

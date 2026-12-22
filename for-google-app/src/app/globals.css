@@ -1,0 +1,192 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Registered as colours so the browser can interpolate them. Flipping .dark on <html>
+   then fades every colour on the page together, with no transition on each element. */
+@property --bg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ffffff;
+}
+@property --raised {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ffffff;
+}
+@property --fg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #202124;
+}
+@property --muted {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #5f6368;
+}
+@property --line {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #dadce0;
+}
+@property --link {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #1a73e8;
+}
+
+:root {
+  /* Google accent palette: the same in both themes */
+  --google-blue: #4285f4;
+  --google-red: #ea4335;
+  --google-yellow: #fbbc05;
+  --google-green: #34a853;
+
+  /* Deeper blue behind white text: #4285f4 is only 3.6:1, this is 4.5:1 */
+  --cta: #1a73e8;
+  --cta-hover: #1765cc;
+
+  --bg: #ffffff;
+  --raised: #ffffff;
+  --fg: #202124;
+  --muted: #5f6368;
+  --line: #dadce0;
+  --link: #1a73e8;
+  --surface: #f3f4f6;
+
+  /* Aditya Maps */
+  --map-land: #eef0f4;
+  --map-road: #ffffff;
+  --map-kerb: #d5dbe5;
+  --map-park: #cdebd3;
+  --map-water: #b3dcf7;
+
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #202124;
+  --raised: #3c4043;
+  --fg: #e8eaed;
+  --muted: #9aa0a6;
+  --line: #3c4043;
+  --link: #8ab4f8;
+  --surface: #303134;
+
+  --map-land: #242a33;
+  --map-road: #39424f;
+  --map-kerb: #1b2028;
+  --map-park: #24433a;
+  --map-water: #17324d;
+
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    transition:
+      --bg 0.45s ease,
+      --raised 0.45s ease,
+      --fg 0.45s ease,
+      --muted 0.45s ease,
+      --line 0.45s ease,
+      --link 0.45s ease;
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --color-google-blue: var(--google-blue);
+  --color-google-red: var(--google-red);
+  --color-google-yellow: var(--google-yellow);
+  --color-google-green: var(--google-green);
+
+  --color-cta: var(--cta);
+  --color-cta-hover: var(--cta-hover);
+  --color-bg: var(--bg);
+  --color-raised: var(--raised);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-link: var(--link);
+  --color-surface: var(--surface);
+
+  --color-map-land: var(--map-land);
+  --color-map-road: var(--map-road);
+  --color-map-kerb: var(--map-kerb);
+  --color-map-park: var(--map-park);
+  --color-map-water: var(--map-water);
+}
+
+@layer base {
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  mark {
+    border-radius: 0.2em;
+    background: color-mix(in srgb, var(--google-yellow) 38%, transparent);
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 3px;
+  }
+}
+
+@utility glass {
+  background: color-mix(in srgb, var(--raised) 72%, transparent);
+  border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent);
+  box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.28);
+  backdrop-filter: blur(20px) saturate(1.6);
+
+  @media (prefers-reduced-transparency: reduce) {
+    background: var(--raised);
+    backdrop-filter: none;
+  }
+}
+
+@utility text-link {
+  color: var(--link);
+  text-underline-offset: 3px;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+/* The portal into #maps: --p goes from 0 (a card in the middle) to 1 (the whole screen) */
+.maps-portal {
+  --p: 0;
+  --route: 0;
+  --x: calc(max(1rem, 50% - 17rem) * (1 - var(--p)));
+  --y: calc(max(1rem, 50% - 10.5rem) * (1 - var(--p)));
+  clip-path: inset(var(--y) var(--x) round calc(24px * (1 - var(--p))));
+}
+.maps-portal-art {
+  transform: scale(calc(0.55 + 0.45 * var(--p)));
+}
+.maps-portal .map-route {
+  stroke-dashoffset: calc(1 - var(--route));
+}
+.maps-portal-label {
+  transform: translate(-50%, -50%) scale(calc(1 + 0.3 * var(--p)));
+}
+
+/* On a phone the card shows the whole route, too small to read names until it has grown */
+@media (max-width: 767px) {
+  .maps-portal-art {
+    transform: scale(calc(0.27 + 0.73 * var(--p)));
+  }
+  .maps-portal .map-name {
+    opacity: var(--p);
+  }
+}
