@@ -1,0 +1,36 @@
+<!doctype html>
+<meta charset="utf-8" />
+<style>
+  body {
+    margin: 0;
+  }
+</style>
+<script type="importmap">
+  {
+    "imports": {
+      "three": "/node_modules/three/build/three.module.js",
+      "three/examples/jsm/": "/node_modules/three/examples/jsm/"
+    }
+  }
+</script>
+<script type="module">
+  import { createFilm } from './wash-scene.js';
+  const query = new URLSearchParams(location.search);
+  const { wash, css } = await (await fetch('/film.json')).json();
+  for (const href of css) {
+    const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href });
+    document.head.append(link);
+    await new Promise((done) => (link.onload = done));
+  }
+  await Promise.all(
+    [500, 600, 700].map((w) => document.fonts.load(`${w} 40px "Plus Jakarta Sans"`, 'A+~“')),
+  );
+  const film = await createFilm(query.get('view'), wash);
+  // called by wash.mjs, once per frame
+  window.shoot = async (index, progress, samples) => {
+    film.draw(progress, samples);
+    const blob = await new Promise((done) => film.canvas.toBlob(done, 'image/png'));
+    await fetch(`/frame/${index}`, { method: 'POST', body: blob });
+  };
+  window.ready = true;
+</script>

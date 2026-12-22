@@ -7,7 +7,8 @@ const HEAD = 20;
 const STREAMS = 6;
 
 /**
- * Loads a numbered set of images: the first 20 together, then the rest in the background.
+ * Loads a numbered set of images: the first 20 together, then the rest in the background,
+ * spread out first and filled in after.
  * They stay <img> elements, so the browser can drop decoded pixels when memory is short;
  * 120 ImageBitmaps at 1080p would hold close to a gigabyte.
  */
@@ -16,6 +17,7 @@ export class FrameSequence {
   private readonly frames: (HTMLImageElement | null)[];
   private readonly pending = new Set<HTMLImageElement>();
   private started = false;
+  private settled = 0;
   private disposed = false;
 
   constructor(
@@ -38,11 +40,21 @@ export class FrameSequence {
     const head = Math.min(HEAD, this.count);
     await Promise.all(Array.from({ length: head }, (_, index) => this.fetch(index)));
 
-    let next = head;
+    // every eighth, then the gaps: scrolling fast finds a frame close by from early on
+    const rest = [8, 4, 2, 1].flatMap((step) =>
+      Array.from({ length: this.count }, (_, i) => i).filter(
+        (i) => i >= head && i % step === 0 && (step === 8 || i % (step * 2) !== 0),
+      ),
+    );
     const stream = async () => {
-      while (next < this.count && !this.disposed) await this.fetch(next++);
+      while (rest.length && !this.disposed) await this.fetch(rest.shift()!);
     };
     await Promise.all(Array.from({ length: STREAMS }, stream));
+  }
+
+  /** Nothing to show yet, but something may still come */
+  get waiting() {
+    return this.settled === 0;
   }
 
   /** The loaded frame closest to this one, or -1 while there is none. */
@@ -75,11 +87,13 @@ export class FrameSequence {
       await image.decode();
       if (this.disposed) return;
       this.frames[index] = image;
-      this.onFrame();
     } catch {
       // a frame that fails is skipped: nearest() finds its neighbour
     } finally {
       this.pending.delete(image);
     }
+    if (this.disposed) return;
+    this.settled++;
+    this.onFrame();
   }
 }

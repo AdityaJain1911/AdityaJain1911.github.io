@@ -3,6 +3,7 @@
 import { Component, useEffect, useLayoutEffect } from 'react';
 import type { ReactNode } from 'react';
 import { useGLTF } from '@react-three/drei';
+import { useThree } from '@react-three/fiber';
 import { Box3, Group, Vector3 } from 'three';
 import type { Mesh, Object3D } from 'three';
 import { DRACO_PATH } from './models';
@@ -16,13 +17,26 @@ interface GlbModelProps {
   slot: Object3D;
   /** The drawn model it stands in for */
   replaces: Object3D;
+  /** Gives it the city's materials, and returns a way to let it go. Must be stable. */
+  dress: (scene: Group) => () => void;
 }
 
 /** Swaps a drawn model for a .glb once it has loaded. Until then the drawn one stays. */
-export function GlbModel({ url, size, slot, replaces }: GlbModelProps) {
+export function GlbModel({ url, size, slot, replaces, dress }: GlbModelProps) {
   const { scene } = useGLTF(url, DRACO_PATH);
 
-  useLayoutEffect(() => swap(slot, replaces, scene, size), [scene, size, slot, replaces]);
+  const { gl, camera, scene: world } = useThree();
+
+  useLayoutEffect(() => {
+    const undress = dress(scene);
+    const restore = swap(slot, replaces, scene, size);
+    // ready before it is first seen, like everything else in the drive
+    gl.compile(world, camera);
+    return () => {
+      restore();
+      undress();
+    };
+  }, [scene, size, slot, replaces, dress, gl, camera, world]);
 
   useEffect(() => keep(url, scene), [scene, url]);
 

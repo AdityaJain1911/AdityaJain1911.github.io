@@ -8,7 +8,7 @@ import {
   PlaneGeometry,
   Shape,
 } from 'three';
-import type { BufferGeometry, Texture, Vector3 } from 'three';
+import type { BufferGeometry, Object3D, Texture, Vector3 } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { Kit } from './Kit';
 import { headlightBeams } from './life';
@@ -35,9 +35,12 @@ function sideView(points: readonly (readonly [number, number])[], width: number,
 /** A little red map car with a street camera on its roof. About 2.6 long, facing +z. */
 export class Car {
   readonly group = new Group();
+  /** What leans and hops: the drawn car, or the car.glb that stands in for it */
+  readonly body = new Group();
   /** The part a car.glb replaces */
   readonly model: Group;
-  private wheels: Mesh[] = [];
+  private drawnWheels: Object3D[] = [];
+  private wheels = this.drawnWheels;
   private pool: Mesh<PlaneGeometry, MeshBasicMaterial>;
   private beams: Mesh<BufferGeometry, MeshBasicMaterial>;
 
@@ -94,7 +97,7 @@ export class Car {
       for (const z of [-0.76, 0.76]) {
         const mesh = new Mesh(wheel.geometry, wheel.material);
         mesh.position.set(x, WHEEL, z);
-        this.wheels.push(mesh);
+        this.drawnWheels.push(mesh);
         this.model.add(mesh);
       }
     }
@@ -131,15 +134,24 @@ export class Car {
       }),
     );
     this.beams.renderOrder = 3;
-    this.group.add(shadow, this.pool, this.beams, this.model);
+    this.body.add(this.model);
+    this.group.add(shadow, this.pool, this.beams, this.body);
+  }
+
+  /** Turns these wheels instead of the drawn ones. Returns a way back. */
+  rollOn(wheels: Object3D[]) {
+    if (wheels.length) this.wheels = wheels;
+    return () => {
+      this.wheels = this.drawnWheels;
+    };
   }
 
   /** travelled: how far the car moved this frame, for the wheels */
   place(at: Vector3, tangent: Vector3, travelled: number, lean: number, night: number, hop = 0) {
     this.group.position.copy(at);
-    this.model.position.y = hop;
+    this.body.position.y = hop;
     this.group.rotation.set(0, Math.atan2(tangent.x, tangent.z), 0);
-    this.model.rotation.z = lean;
+    this.body.rotation.z = lean;
     this.wheels.forEach((wheel) => (wheel.rotation.x += travelled / WHEEL));
     this.pool.material.opacity = night * 0.42;
     this.beams.material.opacity = night * 0.3;

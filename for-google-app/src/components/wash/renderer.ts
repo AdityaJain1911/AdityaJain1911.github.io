@@ -27,6 +27,9 @@ interface RendererOptions {
   still?: boolean;
 }
 
+/** The key of a picture that has not arrived. Not a frame, and not a place for the beam. */
+const WAITING = -0.5;
+
 /** Sharp on Retina without painting more pixels than anyone can see */
 const MAX_DPR = 2;
 
@@ -109,7 +112,9 @@ export class WashRenderer {
     if (key === this.painted) return;
     this.painted = key;
     this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-    if (this.options.still) this.paintCut(progress);
+    // a bare desk for a moment, not one picture that is swapped for another
+    if (this.sequence?.waiting) this.paintDesk();
+    else if (this.options.still) this.paintCut(progress);
     else if (this.sequence && key < 0) this.cover(this.sequence.image(-key - 2));
     else this.paintWash(progress);
   }
@@ -128,6 +133,7 @@ export class WashRenderer {
 
   /** The same key means the same picture. Frames count down from -2; the drawn scene is >= 0. */
   private keyOf(progress: number): number {
+    if (this.sequence?.waiting) return WAITING;
     if (this.sequence && !this.options.still) {
       const target = Math.round(clamp(progress) * (this.sequence.count - 1));
       const frame = this.sequence.nearest(target);
@@ -164,6 +170,15 @@ export class WashRenderer {
     const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
     const [w, h] = [image.naturalWidth * scale, image.naturalHeight * scale];
     this.ctx.drawImage(image, (width - w) / 2, (height - h) / 2, w, h);
+    if (!this.look.dark) return;
+    // the footage is a bright studio: turn the lamps down for a dark page
+    this.ctx.fillStyle = 'rgb(16 22 36 / 0.16)';
+    this.ctx.fillRect(0, 0, width, height);
+  }
+
+  private paintDesk() {
+    this.ctx.fillStyle = this.look.dark ? '#2b313b' : '#d3dcea';
+    this.ctx.fillRect(0, 0, this.width, this.height);
   }
 
   private clipped(x: number, w: number, paint: () => void) {

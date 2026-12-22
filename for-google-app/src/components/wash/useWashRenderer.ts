@@ -18,8 +18,8 @@ export interface WashRendererOptions {
 }
 
 /**
- * Starts a renderer on a canvas once it comes within 500px of the screen, sized to its
- * parent, and in step with the painter, the theme and the role.
+ * Starts a renderer on a canvas a screen and a half before it is seen, so its first
+ * frames are there in time. Sized to its parent, and in step with the painter, the theme and the role.
  */
 export function useWashRenderer(options: WashRendererOptions) {
   const { canvas, painter, insets, footage, still = false } = options;
@@ -73,7 +73,7 @@ export function useWashRenderer(options: WashRendererOptions) {
         near.disconnect();
         void start();
       },
-      { rootMargin: '500px 0px' },
+      { rootMargin: '150% 0px' },
     );
     near.observe(frame);
 

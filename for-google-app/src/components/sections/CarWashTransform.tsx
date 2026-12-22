@@ -5,6 +5,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { WashHeader } from '@/components/wash/WashHeader';
 import { WashPainter } from '@/components/wash/WashPainter';
 import { WashSlider } from '@/components/wash/WashSlider';
+import { TALL_SCREEN } from '@/components/wash/sequences';
 import type { SequenceId, SequencesReady } from '@/components/wash/sequences';
 import { WASH_SCREENS, createWashTimeline } from '@/components/wash/timeline';
 import { useRole } from '@/context/RoleContext';
@@ -25,7 +26,8 @@ interface CarWashTransformProps {
  */
 export function CarWashTransform({ sequences }: CarWashTransformProps) {
   const reduced = useMediaQuery('(prefers-reduced-motion: reduce)');
-  const small = useMediaQuery('(max-width: 767px)');
+  // where the slider's own box turns from upright to wide
+  const small = useMediaQuery('(max-width: 639px)');
   if (!reduced) return <PinnedWash sequences={sequences} />;
   const id: SequenceId = small ? 'mobile' : 'desktop';
   return <WashSlider footage={sequences[id] ? id : null} />;
@@ -48,8 +50,8 @@ function PinnedWash({ sequences }: CarWashTransformProps) {
     if (!sectionEl || !stageEl) return;
     const find = gsap.utils.selector(stageEl);
     const mm = gsap.matchMedia();
-    mm.add({ small: '(max-width: 767px)', wide: '(min-width: 768px)' }, ({ conditions }) => {
-      const id: SequenceId = conditions?.small ? 'mobile' : 'desktop';
+    mm.add({ tall: TALL_SCREEN, any: 'all' }, ({ conditions }) => {
+      const id: SequenceId = conditions?.tall ? 'mobile' : 'desktop';
       setFootage(sequences[id] ? id : null);
       ScrollTrigger.create({
         trigger: sectionEl,

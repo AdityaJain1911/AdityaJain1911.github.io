@@ -58,6 +58,7 @@ import {
   ROAD_WIDTH,
   ROUTE_WIDTH,
 } from './mapLayout';
+import { ModelFinishes } from './modelFinishes';
 import { STOPS_3D, UNIT, curve, rightOf, toU } from './route';
 import * as sound from './sound';
 import { Streetlights } from './streetlights';
@@ -162,6 +163,7 @@ export class World {
   private cheers = driveState.cheers;
   private life: CityLife;
   private streetlights: Streetlights;
+  private finishes: ModelFinishes;
   private arrival: Arrival;
   private beep: Sprite;
   private still: boolean;
@@ -209,6 +211,7 @@ export class World {
       glow: new MeshBasicMaterial({ vertexColors: true }),
     };
     this.tone((finishes.glass as MeshBasicMaterial).color, 'glass');
+    this.finishes = new ModelFinishes(finishes);
 
     const soft = softPatch();
     const { buildings, trees, shadows } = buildCity(this.uniforms, finishes, soft);
@@ -285,7 +288,16 @@ export class World {
 
   /** The place a landmark or the car leaves for its .glb */
   slot(name: 'car' | number): Object3D {
-    return name === 'car' ? this.car.group : this.stands[name];
+    return name === 'car' ? this.car.body : this.stands[name];
+  }
+
+  /** Makes a .glb belong here. Returns a way to let it go. */
+  dress(name: 'car' | number, model: Object3D): () => void {
+    this.finishes.dress(model);
+    if (name !== 'car') return () => {};
+    const wheels: Object3D[] = [];
+    model.traverse((part) => void (/^wheel_[a-z]+$/.test(part.name) && wheels.push(part)));
+    return this.car.rollOn(wheels);
   }
 
   private tone(color: Color, name: Tone) {
@@ -331,6 +343,7 @@ export class World {
     this.ambient.color.set('#ffffff').lerp(new Color('#93a2c6'), night);
     this.shadows.opacity = mix(0.3, 0.5, night);
     this.streetlights.update(night);
+    this.finishes.setNight(night);
   }
 
   update({ camera, width, height, time: now, dt: passed, dark, aside, pixels }: Frame) {
@@ -531,6 +544,7 @@ export class World {
   dispose() {
     sound.engine(0);
     disposeTree(this.group);
+    this.finishes.dispose();
   }
 }
 

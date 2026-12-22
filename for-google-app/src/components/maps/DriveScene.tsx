@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
-import type { PerspectiveCamera } from 'three';
+import type { Group, PerspectiveCamera } from 'three';
 import { useIsDark } from '@/lib/theme';
 import { driveState } from './driveState';
 import { GlbModel, ModelBoundary } from './GlbModel';
@@ -30,6 +30,11 @@ export function DriveScene({ family, models, aside, lite, still, onReady }: Driv
   const dark = useIsDark();
   const frames = useRef(0);
   const world = useMemo(() => new World({ family, lite, still }), [family, lite, still]);
+
+  const dressers = useMemo(() => {
+    const dress = MODELS.map(({ file, slot }) => [file, (m: Group) => world.dress(slot, m)]);
+    return Object.fromEntries(dress) as Record<ModelFile, (model: Group) => () => void>;
+  }, [world]);
 
   useEffect(() => {
     world.enter(scene);
@@ -83,6 +88,7 @@ export function DriveScene({ family, models, aside, lite, still, onReady }: Driv
               size={size}
               slot={world.slot(slot)}
               replaces={slot === 'car' ? world.car.model : world.landmarks[slot].model}
+              dress={dressers[file]}
             />
           </Suspense>
         </ModelBoundary>
