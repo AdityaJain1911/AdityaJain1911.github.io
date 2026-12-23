@@ -1,12 +1,19 @@
-import { CubeTexture, MeshPhongMaterial, MixOperation, SRGBColorSpace } from 'three';
-import type { Material, Mesh, Object3D } from 'three';
+import {
+  CubeTexture,
+  MeshLambertMaterial,
+  MeshPhongMaterial,
+  MixOperation,
+  SRGBColorSpace,
+} from 'three';
+import type { Material, Mesh, MeshStandardMaterial, Object3D } from 'three';
 import { mix } from '@/components/hero/heroState';
 import type { Finishes } from './Kit';
 
 /**
  * Dresses a .glb in the city's own materials, so it takes the same light and its windows
  * warm up at night with everyone else's. The names are the ones scripts/assets/sculpt.mjs
- * gives: clay, window, glow, paint and glass. Anything else keeps what it came with.
+ * gives: clay, window, glow, paint and glass. Models from Blender add baked, which brings
+ * its own light as a texture. Anything else keeps what it came with.
  */
 export class ModelFinishes {
   /** Glossy, for the car */
@@ -27,6 +34,8 @@ export class ModelFinishes {
     depthWrite: false,
   });
   private byName: Readonly<Record<string, Material>>;
+  private baked = new Map<Material, MeshLambertMaterial>();
+  private night = 0;
 
   constructor({ body, glass, glow }: Finishes) {
     this.paint.envMap = this.glass.envMap = studio();
@@ -34,6 +43,8 @@ export class ModelFinishes {
   }
 
   setNight(night: number) {
+    this.night = night;
+    this.baked.forEach((material) => (material.emissiveIntensity = night * LAMPLIGHT));
     this.paint.reflectivity = mix(0.07, 0.03, night);
     this.glass.reflectivity = mix(0.4, 0.12, night);
     this.glass.opacity = mix(0.36, 0.2, night);
@@ -42,20 +53,47 @@ export class ModelFinishes {
   dress(root: Object3D) {
     root.traverse((object) => {
       const mesh = object as Mesh;
-      const own = mesh.material as Material | undefined;
-      if (!own) return;
-      // the file is cached, so the second time round the name is only known from the first
-      const name = (mesh.userData.finish ??= own.name) as string;
-      if (this.byName[name]) mesh.material = this.byName[name];
+      if (!mesh.material) return;
+      // the file is cached, so the second time round this is only known from the first
+      const own = (mesh.userData.own ??= mesh.material) as Material;
+      if (own.name === 'baked') mesh.material = this.bakedFrom(own as MeshStandardMaterial);
+      else if (this.byName[own.name]) mesh.material = this.byName[own.name];
     });
+  }
+
+  /** The city's sun, on top of the shadows and bounced light that Blender worked out */
+  private bakedFrom(own: MeshStandardMaterial) {
+    const known = this.baked.get(own);
+    if (known) return known;
+    const material = new MeshLambertMaterial({
+      vertexColors: true,
+      map: own.map,
+      emissiveMap: own.emissiveMap,
+      emissive: own.emissiveMap ? '#ffffff' : '#000000',
+      emissiveIntensity: this.night * LAMPLIGHT,
+    });
+    // the lamplight is stored without colour: it shines on whatever colour is there
+    material.onBeforeCompile = (shader) => {
+      shader.fragmentShader = shader.fragmentShader.replace(
+        '#include <emissivemap_fragment>',
+        '#include <emissivemap_fragment>\n  totalEmissiveRadiance *= vColor.rgb;',
+      );
+    };
+    this.baked.set(own, material);
+    return material;
   }
 
   dispose() {
     this.paint.envMap?.dispose();
     this.paint.dispose();
     this.glass.dispose();
+    this.baked.forEach((material) => material.dispose());
+    this.baked.clear();
   }
 }
+
+/** How strong a model's own lamps are at night */
+const LAMPLIGHT = 1.1;
 
 const SIDE = 64;
 

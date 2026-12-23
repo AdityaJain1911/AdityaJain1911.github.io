@@ -1,8 +1,6 @@
 import {
-  BoxGeometry,
   Color,
-  CylinderGeometry,
-  IcosahedronGeometry,
+  Group,
   InstancedMesh,
   Matrix4,
   MeshBasicMaterial,
@@ -12,8 +10,7 @@ import {
   Vector3,
 } from 'three';
 import type { IUniform, Material, Texture, WebGLProgramParametersWithUniforms } from 'three';
-import { Kit } from './Kit';
-import type { Finishes } from './Kit';
+import { buildingShape, facade, roofGear, treeShape, trimmed } from './blocks';
 import { BLOCK, MAIN_ROADS, MAIN_WIDTH, PARKS, RIVER_WIDTH } from './mapLayout';
 import type { Point } from './mapLayout';
 import { GRID, GRID_ROTATION, fromGrid, inPark, parkPoint, riverLine, routeLine } from './ground';
@@ -66,50 +63,19 @@ export function growing<T extends Material>(material: T, uniforms: CityUniforms,
       );
     more?.(shader);
   };
-  material.customProgramCacheKey = () => (more ? 'grow-windows' : 'grow');
+  material.customProgramCacheKey = () => `grow ${more ?? ''}`;
   return material;
 }
 type Patch = (shader: WebGLProgramParametersWithUniforms) => void;
 
-/** Windows drawn in the shader: faint by day, some of them lit at night. */
-const windows: Patch = (shader) => {
-  shader.vertexShader = shader.vertexShader
-    .replace('#include <common>', '#include <common>\nvarying vec3 vWall; varying vec3 vSide;')
-    .replace(
-      '#include <beginnormal_vertex>',
-      /* glsl */ `#include <beginnormal_vertex>
-      vWall = position*vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz));
-      vWall.xz += floor(instanceMatrix[3].xz)*7.;
-      vSide = normal;`,
-    );
-  shader.fragmentShader = shader.fragmentShader
-    .replace(
-      '#include <common>',
-      '#include <common>\nuniform float uNight; varying vec3 vWall; varying vec3 vSide;',
-    )
-    .replace(
-      '#include <emissivemap_fragment>',
-      /* glsl */ `#include <emissivemap_fragment>
-      if (abs(vSide.y) < .5) {
-        vec2 q = vec2(abs(vSide.x) > .5 ? vWall.z : vWall.x, vWall.y)/vec2(.5, .56);
-        vec2 f = fract(q);
-        float pane = step(.26, f.x)*step(f.x, .74)*step(.3, f.y)*step(f.y, .76)*step(.5, q.y);
-        vec2 soft = fwidth(q);
-        pane *= 1. - smoothstep(.25, .7, max(soft.x, soft.y));
-        float lit = step(.52, fract(sin(dot(floor(q), vec2(41.3, 289.1)))*43758.5453));
-        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.42, .53, .7), pane*.55*(1. - uNight));
-        totalEmissiveRadiance += vec3(1., .68, .3)*pane*lit*uNight*.8;
-      }`,
-    );
-};
-
 export interface City {
-  buildings: InstancedMesh<BoxGeometry, MeshLambertMaterial>;
-  trees: InstancedMesh;
-  shadows: InstancedMesh<PlaneGeometry, MeshBasicMaterial>;
+  group: Group;
+  /** Every building's paint */
+  walls: MeshLambertMaterial;
+  shadows: MeshBasicMaterial;
 }
 
-export function buildCity(uniforms: CityUniforms, finishes: Finishes, soft: Texture): City {
+export function buildCity(uniforms: CityUniforms, soft: Texture, lite: boolean): City {
   const next = seeded(1911);
   const route = routeLine().filter((_, i) => i % 6 === 0);
   const river = riverLine();
@@ -140,7 +106,9 @@ export function buildCity(uniforms: CityUniforms, finishes: Finishes, soft: Text
     tint: Color;
   }
   const blocks: Block[] = [];
-  const tints = ['#ffffff', '#f3f6fb', '#e4eaf3', '#faf4ea', '#dfe7f2'].map((c) => new Color(c));
+  const tints = ['#ffffff', '#f4f7fb', '#e9eef6', '#fbf1e4', '#f7e6dc', '#e6f0e9'].map(
+    (c) => new Color(c),
+  );
   const LOTS = 3;
   const lotW = (BLOCK.width - BLOCK.street) / LOTS;
   const lotH = (BLOCK.height - BLOCK.street) / 2;
@@ -176,14 +144,40 @@ export function buildCity(uniforms: CityUniforms, finishes: Finishes, soft: Text
   const square = new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), GRID_ROTATION);
   const matrix = new Matrix4();
 
+  // a tall one steps in near the top, and stands on a wider ground floor
+  const masses = blocks.flatMap((block) => {
+    const { at, size, tint } = block;
+    if (size.y < 4) return [block];
+    const crown = new Vector3(size.x * 0.68, size.y, size.z * 0.68);
+    const tower = new Vector3(size.x * 0.88, size.y - 0.9, size.z * 0.88);
+    const podium = new Vector3(size.x * 1.04, 1.1, size.z * 1.04);
+    return [crown, tower, podium].map((part) => ({ at, size: part, tint }));
+  });
+  const walls = new MeshLambertMaterial();
   const buildings = new InstancedMesh(
-    new BoxGeometry(1, 1, 1).translate(0, 0.5, 0),
-    growing(new MeshLambertMaterial(), uniforms, windows),
-    blocks.length,
+    buildingShape(),
+    growing(walls, uniforms, facade),
+    masses.length,
   );
-  blocks.forEach(({ at, size, tint }, i) => {
+  masses.forEach(({ at, size, tint }, i) => {
     buildings.setMatrixAt(i, matrix.compose(at, square, size));
     buildings.setColorAt(i, tint);
+  });
+
+  // about half the roofs carry something; the narrow tops of the tall ones only fit the tanks
+  const onRoof = { plant: [] as Vector3[][], tanks: [] as Vector3[][] };
+  blocks.forEach(({ at, size }, i) => {
+    if (size.y < 4 && i % 5 < 2) onRoof.plant.push([at, size]);
+    else if (i % 5 === 2) onRoof.tanks.push([at, size]);
+  });
+  const gear = (['plant', 'tanks'] as const).map((kind) => {
+    const mesh = new InstancedMesh(
+      roofGear(kind),
+      growing(new MeshLambertMaterial({ vertexColors: true }), uniforms, trimmed),
+      onRoof[kind].length,
+    );
+    onRoof[kind].forEach(([at, size], i) => mesh.setMatrixAt(i, matrix.compose(at, square, size)));
+    return mesh;
   });
 
   // trees: thick in the parks, then along the river and the road
@@ -217,21 +211,20 @@ export function buildCity(uniforms: CityUniforms, finishes: Finishes, soft: Text
   beside(route, 2, 3);
   beside(river, 2, 5.2);
 
-  const trees = new InstancedMesh(
-    (
-      new Kit()
-        .add(new CylinderGeometry(0.09, 0.12, 0.7, 5).translate(0, 0.35, 0), '#8a6a4f')
-        .add(new IcosahedronGeometry(0.62, 0).scale(1, 1.15, 1).translate(0, 1.2, 0), '#5db56f')
-        .build(finishes).children[0] as InstancedMesh
-    ).geometry,
-    growing(new MeshLambertMaterial({ vertexColors: true }), uniforms),
-    woods.length,
-  );
   const shade = new Color();
-  woods.forEach(({ at, size }, i) => {
-    upright.setFromAxisAngle(new Vector3(0, 1, 0), i);
-    trees.setMatrixAt(i, matrix.compose(at, upright, new Vector3(size, size, size)));
-    trees.setColorAt(i, shade.setScalar(0.82 + ((i * 7) % 10) * 0.03));
+  const trees = (['round', 'tall'] as const).map((kind) => {
+    const mine = woods.filter((_, i) => (i % 4 === 3) === (kind === 'tall'));
+    const mesh = new InstancedMesh(
+      treeShape(kind, !lite),
+      growing(new MeshLambertMaterial({ vertexColors: true }), uniforms),
+      mine.length,
+    );
+    mine.forEach(({ at, size }, i) => {
+      upright.setFromAxisAngle(new Vector3(0, 1, 0), i);
+      mesh.setMatrixAt(i, matrix.compose(at, upright, new Vector3(size, size, size)));
+      mesh.setColorAt(i, shade.setScalar(0.88 + ((i * 7) % 10) * 0.024));
+    });
+    return mesh;
   });
 
   // baked grounding shadows, leaning away from the sun
@@ -278,6 +271,7 @@ export function buildCity(uniforms: CityUniforms, finishes: Finishes, soft: Text
   });
   shadows.renderOrder = 1;
 
-  for (const mesh of [buildings, trees, shadows]) mesh.frustumCulled = false;
-  return { buildings, trees, shadows };
+  const group = new Group().add(buildings, ...gear, ...trees, shadows);
+  group.children.forEach((mesh) => (mesh.frustumCulled = false));
+  return { group, walls, shadows: shadows.material };
 }

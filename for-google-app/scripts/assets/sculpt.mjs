@@ -29,7 +29,7 @@ import {
 import { MeshBVH } from 'three-mesh-bvh';
 
 /**
- * The names are a contract with src/components/maps/finishes.ts, which swaps these for the
+ * The names are a contract with src/components/maps/modelFinishes.ts, which swaps these for the
  * city's own materials. As they are, they look right in any other viewer.
  */
 const MATERIALS = {

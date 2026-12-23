@@ -129,7 +129,7 @@ function ataraxia({ finishes }: LandmarkTools): Landmark {
     kit.box(0.42, 0.9, 0.03, i < 2 ? '#ffffff' : '#63d48a', x, 3.05, -3.84, 'glow');
   }
   for (let i = 0; i < 6; i++) kit.person(-2.9 + i * 1.16, 4, GREEN);
-  return { model: kit.build(finishes), height: 5 };
+  return { model: kit.build(finishes), height: 5.4 };
 }
 
 /** The foundation's house, with ten people at the door: one day of cases */

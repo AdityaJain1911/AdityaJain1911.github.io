@@ -214,10 +214,10 @@ export class World {
     this.finishes = new ModelFinishes(finishes);
 
     const soft = softPatch();
-    const { buildings, trees, shadows } = buildCity(this.uniforms, finishes, soft);
-    this.tone(buildings.material.color, 'building');
-    this.shadows = shadows.material;
-    this.group.add(buildings, trees, shadows);
+    const city = buildCity(this.uniforms, soft, lite);
+    this.tone(city.walls.color, 'building');
+    this.shadows = city.shadows;
+    this.group.add(city.group);
 
     this.car = new Car(finishes, soft);
     this.group.add(this.car.group);
