@@ -6,6 +6,7 @@ import type { Variants } from 'framer-motion';
 import { ClearData } from '@/components/history/ClearData';
 import { HistorySearch } from '@/components/history/HistorySearch';
 import { Accordion } from '@/components/ui/Accordion';
+import { ProjectObject, isProject } from '@/components/ui/ProjectObject';
 import { RichText } from '@/components/ui/RichText';
 import { SiteLink } from '@/components/ui/SiteLink';
 import { useRole } from '@/context/RoleContext';
@@ -196,14 +197,24 @@ function Entry({ item, words }: { item: HistoryItem; words: readonly string[] })
   return (
     <motion.li
       variants={row}
-      className="-mx-3 flex gap-4 rounded-2xl px-3 py-3 transition-colors hover:bg-surface sm:gap-5"
+      className="group -mx-3 flex gap-4 rounded-2xl px-3 py-3 transition-colors hover:bg-surface sm:gap-5"
     >
-      <span
-        aria-hidden
-        className="grid size-12 shrink-0 place-items-center rounded-2xl bg-surface text-2xl sm:size-16 sm:text-3xl"
-      >
-        {item.ic}
-      </span>
+      {isProject(item.u) ? (
+        // it stands on its tile and reaches a little past the top of it
+        <span className="relative size-24 shrink-0 rounded-3xl bg-surface sm:size-32">
+          <ProjectObject
+            id={item.u}
+            className="absolute inset-x-0 bottom-0 origin-bottom scale-103 transition-transform duration-500 ease-[cubic-bezier(0.2,0,0,1)] motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:scale-110"
+          />
+        </span>
+      ) : (
+        <span
+          aria-hidden
+          className="grid size-12 shrink-0 place-items-center rounded-2xl bg-surface text-2xl sm:size-16 sm:text-3xl"
+        >
+          {item.ic}
+        </span>
+      )}
       <div className="min-w-0">
         <p className="font-semibold text-pretty">
           <RichText html={markWords(item.q, words)} />

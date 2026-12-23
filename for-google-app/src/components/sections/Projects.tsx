@@ -1,3 +1,4 @@
+import { ProjectObject } from '@/components/ui/ProjectObject';
 import { RichText } from '@/components/ui/RichText';
 import { SiteLink } from '@/components/ui/SiteLink';
 import { PROJECTS } from '@/data/portfolioData';
@@ -9,9 +10,8 @@ export function Projects() {
       <ul className="mt-12 grid gap-x-12 gap-y-10 sm:grid-cols-2">
         {PROJECTS.map((p) => (
           <li key={p.id}>
-            <h3 className="text-lg font-semibold">
-              <span aria-hidden>{p.em}</span> {p.name}
-            </h3>
+            <ProjectObject id={p.id} className="mb-2 -ml-2 size-36" />
+            <h3 className="text-lg font-semibold">{p.name}</h3>
             <p className="text-sm text-muted">{p.sub}</p>
             <p className="mt-2 text-pretty">
               <RichText html={p.d} />
