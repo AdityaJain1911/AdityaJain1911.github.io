@@ -3,7 +3,7 @@ import type { RefObject } from 'react';
 import { useRole } from '@/context/RoleContext';
 import { useIsDark } from '@/lib/theme';
 import { WashRenderer } from './renderer';
-import type { Insets } from './renderer';
+import type { Insets, Shot } from './renderer';
 import type { SequenceId } from './sequences';
 import type { WashPainter } from './WashPainter';
 
@@ -15,6 +15,8 @@ export interface WashRendererOptions {
   /** Footage to play, or null for the drawn scene */
   footage: SequenceId | null;
   still?: boolean;
+  /** Must be stable */
+  onShot?: (shot: Shot | null) => void;
 }
 
 /**
@@ -22,7 +24,7 @@ export interface WashRendererOptions {
  * frames are there in time. Sized to its parent, and in step with the painter, the theme and the role.
  */
 export function useWashRenderer(options: WashRendererOptions) {
-  const { canvas, painter, insets, footage, still = false } = options;
+  const { canvas, painter, insets, footage, still = false, onShot } = options;
   const { role } = useRole();
   const dark = useIsDark();
   const renderer = useRef<WashRenderer | null>(null);
@@ -57,7 +59,12 @@ export function useWashRenderer(options: WashRendererOptions) {
       );
       if (!live) return;
       const { footage: wanted, ...look } = latest.current;
-      const created = new WashRenderer(element, { look: { ...look, family }, insets, still });
+      const created = new WashRenderer(element, {
+        look: { ...look, family },
+        insets,
+        still,
+        onShot,
+      });
       renderer.current = created;
       disconnect = painter.connect((progress) => created.draw(progress));
       resizer = new ResizeObserver(([entry]) =>
@@ -85,5 +92,5 @@ export function useWashRenderer(options: WashRendererOptions) {
       renderer.current?.dispose();
       renderer.current = null;
     };
-  }, [canvas, painter, insets, still]);
+  }, [canvas, painter, insets, still, onShot]);
 }

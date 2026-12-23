@@ -20,11 +20,24 @@ export interface Insets {
   bottom: number;
 }
 
+/** Which frame is on screen, and where the whole of it would be, in CSS px */
+export interface Shot {
+  index: number;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  /** Only this much of it shows, from the left */
+  cut: number;
+}
+
 interface RendererOptions {
   look: Look;
   insets: (width: number, height: number) => Insets;
   /** The before/after slider: a straight cut, with nothing moving on either side */
   still?: boolean;
+  /** After every change: the footage on screen, or null when the scene is drawn */
+  onShot?: (shot: Shot | null) => void;
 }
 
 /** The key of a picture that has not arrived. Not a frame, and not a place for the beam. */
@@ -112,6 +125,7 @@ export class WashRenderer {
     if (key === this.painted) return;
     this.painted = key;
     this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    this.options.onShot?.(this.shotAt(key, progress));
     // a bare desk for a moment, not one picture that is swapped for another
     if (this.sequence?.waiting) this.paintDesk();
     else if (this.options.still) this.paintCut(progress);
@@ -164,12 +178,27 @@ export class WashRenderer {
   }
 
   /** object-fit: cover, by hand */
+  private shotAt(key: number, progress: number): Shot | null {
+    const { sequence, width } = this;
+    if (!sequence || sequence.waiting) return null;
+    const index = this.options.still ? sequence.count - 1 : -key - 2;
+    const image = sequence.image(index);
+    if (!image) return null;
+    return { index, ...this.fit(image), cut: this.options.still ? clamp(progress) * width : width };
+  }
+
+  /** Fills the screen with the whole picture, and lets the edges go */
+  private fit(image: HTMLImageElement) {
+    const scale = Math.max(this.width / image.naturalWidth, this.height / image.naturalHeight);
+    const [width, height] = [image.naturalWidth * scale, image.naturalHeight * scale];
+    return { x: (this.width - width) / 2, y: (this.height - height) / 2, width, height };
+  }
+
   private cover(image: HTMLImageElement | null) {
     if (!image) return;
     const { width, height } = this;
-    const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
-    const [w, h] = [image.naturalWidth * scale, image.naturalHeight * scale];
-    this.ctx.drawImage(image, (width - w) / 2, (height - h) / 2, w, h);
+    const at = this.fit(image);
+    this.ctx.drawImage(image, at.x, at.y, at.width, at.height);
     if (!this.look.dark) return;
     // the footage is a bright studio: turn the lamps down for a dark page
     this.ctx.fillStyle = 'rgb(16 22 36 / 0.16)';

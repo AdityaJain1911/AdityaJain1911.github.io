@@ -9,13 +9,13 @@ import { OfflineRunner } from '@/components/sections/OfflineRunner';
 import { SiteFooter } from '@/components/sections/SiteFooter';
 import { RecruiterDock } from '@/components/ui/RecruiterDock';
 import { TakeoverScreen } from '@/components/ui/TakeoverScreen';
-import { SEQUENCES, frameFile } from '@/components/wash/sequences';
+import { SEQUENCES, sequenceFiles } from '@/components/wash/sequences';
 import type { SequenceId } from '@/components/wash/sequences';
 
 /** True when every frame of the set is in public/, so the page never asks for a missing one */
 function hasFrames(id: SequenceId): boolean {
-  const { dir, count } = SEQUENCES[id];
-  return Array.from({ length: count }, (_, i) => frameFile(i)).every((file) =>
+  const { dir } = SEQUENCES[id];
+  return sequenceFiles(id).every((file) =>
     existsSync(path.join(process.cwd(), 'public/sequences', dir, file)),
   );
 }

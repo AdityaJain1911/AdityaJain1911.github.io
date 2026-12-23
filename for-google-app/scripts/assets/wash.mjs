@@ -1,173 +1,147 @@
-// Renders the car wash film into public/sequences/, in headless Chrome, as numbered WebP
-// frames. See src/components/wash/sequences.ts for how the page plays them.
+// Renders the car wash film into public/sequences/ as numbered WebP frames, with cards.json
+// saying where the four result cards are in each. Chrome prints the papers, and Blender
+// films them (blender/wash.py). See src/components/wash/sequences.ts for how the page plays it.
 //
 // Usage: npm run build, then
-//        node scripts/assets/wash.mjs <desktop|mobile> [--samples 96] [--frames 0,60,119]
-//                                     [--of 0/2] [--resume] [--out folder]
-// --frames saves only those, --of 0/2 every second one, to share the work between runs.
-// --resume skips the ones already there.
+//        node scripts/assets/wash.mjs <desktop|mobile> [--draft] [--frames 0,60,119]
+//                                     [--samples 160] [--scale 1] [--resume] [--work folder]
+//                                     [--out folder]
+// --draft is quick, small and grainy. --resume keeps the frames already in the work folder.
 import { spawn } from 'node:child_process';
-import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, copyFile, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import http from 'node:http';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import sharp from 'sharp';
 import { SEQUENCES, frameFile } from '../../src/components/wash/sequences.ts';
-import { WASH } from '../../src/data/portfolioData.ts';
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: {
-    samples: { type: 'string', default: '96' },
+    draft: { type: 'boolean', default: false },
+    samples: { type: 'string' },
+    scale: { type: 'string' },
     frames: { type: 'string' },
-    of: { type: 'string', default: '0/1' },
-    out: { type: 'string' },
     resume: { type: 'boolean', default: false },
+    work: { type: 'string' },
+    out: { type: 'string' },
     chrome: {
       type: 'string',
       default: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
     },
+    blender: { type: 'string', default: '/Applications/Blender.app/Contents/MacOS/Blender' },
   },
 });
-const id = positionals[0] ?? 'desktop';
-const { dir, count } = SEQUENCES[id];
+const view = positionals[0] ?? 'desktop';
+const { dir, count } = SEQUENCES[view];
 const app = path.resolve(import.meta.dirname, '../..');
+const work = path.resolve(values.work ?? path.join(tmpdir(), `wash-${view}`));
 const target = values.out ? path.resolve(values.out) : path.join(app, 'public/sequences', dir);
+const [prints, shots] = [path.join(work, 'prints'), path.join(work, 'frames')];
+await Promise.all([prints, shots, target].map((folder) => mkdir(folder, { recursive: true })));
 /** Bytes. A busy frame gets a little more compression, a calm one a little less. */
-const BUDGET = id === 'desktop' ? 58_000 : 42_000;
+const BUDGET = view === 'desktop' ? 72_000 : 60_000;
 
-const TYPES = {
-  '.html': 'text/html',
-  '.js': 'text/javascript',
-  '.css': 'text/css',
-  '.woff2': 'font/woff2',
-};
-const chunks = 'out/_next/static/chunks';
-const css = (await readdir(path.join(app, chunks))).filter((f) => /^\S+\.css$/.test(f));
-const sizes = [];
+await printPapers();
+const have = values.resume ? await readdir(shots) : [];
+const wanted = values.frames
+  ? values.frames.split(',').map(Number)
+  : Array.from({ length: count }, (_, i) => i);
+const shot = (index) => `${String(index).padStart(4, '0')}.png`;
+const started = Date.now();
+await film({
+  view,
+  prints,
+  out: shots,
+  count,
+  frames: wanted.filter((index) => !have.includes(shot(index))),
+  samples: Number(values.samples ?? (values.draft ? 24 : 160)),
+  scale: Number(values.scale ?? (values.draft ? 0.5 : 1)),
+});
+const seconds = ((Date.now() - started) / 1000).toFixed(0);
+const sizes = await Promise.all(wanted.map(encode));
+await copyFile(path.join(shots, 'cards.json'), path.join(target, 'cards.json'));
+const total = sizes.reduce((sum, size) => sum + size, 0);
+console.log(
+  `${view}: ${sizes.length} frames in ${seconds}s, ${(total / 1e6).toFixed(2)} MB,`,
+  `largest ${(Math.max(...sizes) / 1000).toFixed(0)} KB`,
+);
 
-async function encode(png, index) {
+async function encode(index) {
+  const png = await readFile(path.join(shots, shot(index)));
   let best;
-  let used;
-  for (const quality of [84, 78, 72, 66, 60, 54, 48, 42]) {
+  for (const quality of [86, 80, 74, 68, 62, 56, 50]) {
     best = await sharp(png).webp({ quality, effort: 5, smartSubsample: true }).toBuffer();
-    used = quality;
     if (best.length <= BUDGET) break;
   }
-  if (values.frames) console.log(`frame ${index}: ${best.length} bytes at quality ${used}`);
   await writeFile(path.join(target, frameFile(index)), best);
-  sizes.push(best.length);
+  return best.length;
 }
 
-const server = http.createServer(async (request, response) => {
-  const { pathname } = new URL(request.url, 'http://local');
-  if (request.method === 'POST') {
-    const parts = [];
-    for await (const part of request) parts.push(part);
-    await encode(Buffer.concat(parts), Number(pathname.split('/').pop()));
-    return response.end();
-  }
-  if (pathname === '/film.json') {
-    return response.end(JSON.stringify({ wash: WASH, css: css.map((f) => `/${chunks}/${f}`) }));
-  }
-  try {
-    const file = path.join(app, path.normalize(decodeURIComponent(pathname)));
-    const body = await readFile(file);
-    response.writeHead(200, {
-      'content-type': TYPES[path.extname(file)] ?? 'application/octet-stream',
-    });
-    response.end(body);
-  } catch {
-    response.writeHead(404).end();
-  }
-});
-await new Promise((done) => server.listen(0, '127.0.0.1', done));
-await mkdir(target, { recursive: true });
-
-const profile = await mkdtemp(path.join(tmpdir(), 'wash-'));
-const chrome = spawn(
-  values.chrome,
-  [
-    '--headless=new',
-    '--remote-debugging-port=0',
-    `--user-data-dir=${profile}`,
-    '--no-first-run',
-    '--use-angle=metal',
-    '--enable-gpu',
-    'about:blank',
-  ],
-  { stdio: ['ignore', 'ignore', 'pipe'] },
-);
-const endpoint = await new Promise((done, fail) => {
-  let log = '';
-  chrome.stderr.on('data', (data) => {
-    log += data;
-    const port = log.match(/ws:\/\/127\.0\.0\.1:(\d+)/)?.[1];
-    if (port) done(`http://127.0.0.1:${port}`);
+function film(job) {
+  const args = ['-b', '--factory-startup', '--python-exit-code', '1'];
+  const script = path.join(import.meta.dirname, 'blender/wash.py');
+  const blender = spawn(values.blender, [...args, '-P', script, '--', JSON.stringify(job)], {
+    env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' },
   });
-  chrome.on('exit', () => fail(new Error(`Chrome didn't start\n${log}`)));
-});
-
-try {
-  const page = `http://127.0.0.1:${server.address().port}/scripts/assets/wash.html?view=${id}`;
-  const tab = await (
-    await fetch(`${endpoint}/json/new?${encodeURIComponent(page)}`, { method: 'PUT' })
-  ).json();
-  const socket = new WebSocket(tab.webSocketDebuggerUrl);
-  await new Promise((done) => (socket.onopen = done));
-  const waiting = new Map();
-  let calls = 0;
-  socket.onmessage = ({ data }) => {
-    const { id: call, result } = JSON.parse(data);
-    waiting.get(call)?.(result);
-    waiting.delete(call);
-  };
-  const run = async (expression) => {
-    const call = ++calls;
-    const done = new Promise((resolve) => waiting.set(call, resolve));
-    const params = { expression, awaitPromise: true, returnByValue: true };
-    socket.send(JSON.stringify({ id: call, method: 'Runtime.evaluate', params }));
-    // if the computer sleeps, Chrome loses the GPU and never answers
-    const late = new Promise((_, fail) =>
-      setTimeout(
-        fail,
-        30_000,
-        new Error('Chrome stopped answering. Run again with --resume'),
-      ).unref(),
-    );
-    const { result, exceptionDetails } = await Promise.race([done, late]);
-    if (exceptionDetails)
-      throw new Error(exceptionDetails.exception?.description ?? 'The scene failed');
-    return result.value;
-  };
-  const started = Date.now();
-  while (!(await run('!!window.ready'))) {
-    if (Date.now() - started > 20_000) throw new Error('The scene never got ready');
-    await new Promise((done) => setTimeout(done, 100));
+  let log = '';
+  for (const stream of [blender.stdout, blender.stderr]) {
+    stream.on('data', (data) => (log = (log + data).slice(-6000)));
   }
-
-  const [part, parts] = values.of.split('/').map(Number);
-  const have = values.resume ? await readdir(target) : [];
-  const wanted = values.frames
-    ? values.frames.split(',').map(Number)
-    : Array.from({ length: count }, (_, i) => i).filter(
-        (i) => i % parts === part && !have.includes(frameFile(i)),
-      );
-  for (const index of wanted) {
-    await run(`shoot(${index}, ${index / (count - 1)}, ${Number(values.samples)})`);
-  }
-  const total = sizes.reduce((sum, size) => sum + size, 0);
-  const seconds = ((Date.now() - started) / 1000).toFixed(0);
-  console.log(
-    `${id}: ${sizes.length} frames in ${seconds}s, ${(total / 1e6).toFixed(2)} MB,`,
-    `${(total / sizes.length / 1000).toFixed(0)} KB each, largest ${(Math.max(...sizes) / 1000).toFixed(0)} KB`,
-  );
-} finally {
-  chrome.removeAllListeners('exit');
-  chrome.kill();
-  await new Promise((done) => chrome.on('close', done));
-  server.close();
-  await rm(profile, { recursive: true, force: true, maxRetries: 5 });
+  return new Promise((done, fail) => {
+    blender.on('exit', (code) => {
+      // out of graphics memory, Blender carries on and saves black frames
+      if (code || log.includes('Insufficient Memory')) fail(new Error(`Blender failed\n${log}`));
+      else done();
+    });
+  });
 }
-process.exit(0);
+
+/** The papers use the page's own font, so a browser prints them */
+async function printPapers() {
+  const chunks = 'out/_next/static/chunks';
+  const css = (await readdir(path.join(app, chunks))).filter((f) => /^\S+\.css$/.test(f));
+  const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
+  let finish;
+  const finished = new Promise((done) => (finish = done));
+  const server = http.createServer(async (request, response) => {
+    const { pathname } = new URL(request.url, 'http://local');
+    if (request.method === 'POST') {
+      const parts = [];
+      for await (const part of request) parts.push(part);
+      if (pathname === '/done') finish();
+      else await writeFile(path.join(prints, path.basename(pathname)), Buffer.concat(parts));
+      return response.end();
+    }
+    if (pathname === '/film.json') {
+      return response.end(JSON.stringify({ css: css.map((f) => `/${chunks}/${f}`) }));
+    }
+    try {
+      const file = path.join(app, path.normalize(decodeURIComponent(pathname)));
+      const body = await readFile(file);
+      const type = types[path.extname(file)] ?? 'application/octet-stream';
+      response.writeHead(200, { 'content-type': type }).end(body);
+    } catch {
+      response.writeHead(404).end();
+    }
+  });
+  await new Promise((done) => server.listen(0, '127.0.0.1', done));
+  const profile = await mkdtemp(path.join(tmpdir(), 'wash-chrome-'));
+  const page = `http://127.0.0.1:${server.address().port}/scripts/assets/wash.html`;
+  const flags = ['--headless=new', '--no-first-run', '--remote-debugging-port=0'];
+  const chrome = spawn(values.chrome, [...flags, `--user-data-dir=${profile}`, page], {
+    stdio: 'ignore',
+  });
+  const late = new Promise((_, fail) =>
+    setTimeout(fail, 30_000, new Error('The papers were never printed')).unref(),
+  );
+  try {
+    await Promise.race([finished, late]);
+  } finally {
+    chrome.kill();
+    await new Promise((done) => chrome.on('close', done));
+    server.close();
+    await rm(profile, { recursive: true, force: true, maxRetries: 5 });
+  }
+}
