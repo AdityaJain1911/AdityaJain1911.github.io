@@ -12,12 +12,14 @@ import { PaneCaptions } from '@/components/hero/PaneCaptions';
 import { heroState } from '@/components/hero/heroState';
 import { HERO_SCREENS, createHeroTimeline, timeOfPane } from '@/components/hero/timeline';
 import { WORD, fontMetrics } from '@/components/hero/wordmark';
+import { RichText } from '@/components/ui/RichText';
 import { RoleToggle } from '@/components/ui/RoleToggle';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { useRole } from '@/context/RoleContext';
-import { HERO, LETTERS, LETTER_COLORS, LINKS, heroNumbersFor } from '@/data/portfolioData';
+import { HERO, LETTERS, LETTER_COLORS, LINKS } from '@/data/portfolioData';
 import type { Action } from '@/data/portfolioData';
 import { useCanvasSlot } from '@/lib/canvasSlot';
+import { quickUrl } from '@/lib/links';
 import { gsap, ScrollTrigger } from '@/lib/gsap';
 import { useDriveMode, webglFailed } from '@/lib/sceneFlags';
 import { scrollToTarget } from '@/lib/scroll';
@@ -26,6 +28,9 @@ import { GlBoundary } from '@/components/ui/GlBoundary';
 import { Projects } from './Projects';
 
 const HeroCanvas = dynamic(() => import('@/components/hero/HeroCanvas'), { ssr: false });
+
+const action =
+  'inline-flex min-h-11 items-center rounded-lg bg-surface px-3.5 whitespace-nowrap hover:bg-fg/10';
 
 /** Scroll-driven facts that React renders. Everything smoother lives in heroState. */
 interface Scene {
@@ -177,6 +182,13 @@ export function DoodleHero() {
 
   return (
     <>
+      {/* the first thing the Tab key finds */}
+      <a
+        href={quickUrl(role)}
+        className="fixed top-3 left-3 z-60 -translate-y-24 rounded-full bg-[#202124] px-5 py-3 text-sm font-semibold text-white focus:translate-y-0"
+      >
+        Skip the 3D tour: open the quick view
+      </a>
       <section
         ref={track}
         id="doodle"
@@ -232,14 +244,21 @@ export function DoodleHero() {
               >
                 {cv.shortLabel}
               </a>
-              <ThemeToggle />
               <a
                 href={LINKS.book}
                 target="_blank"
                 rel="noopener"
-                className="inline-flex min-h-11 items-center rounded-full bg-cta px-5 whitespace-nowrap text-white hover:bg-cta-hover"
+                className="hidden min-h-11 items-center rounded-full px-4 whitespace-nowrap hover:bg-fg/8 md:inline-flex"
               >
                 Book 15 min
+              </a>
+              <ThemeToggle />
+              {/* stays put through the whole 3D story, as the way out of it */}
+              <a
+                href={quickUrl(role)}
+                className="inline-flex min-h-11 items-center rounded-full bg-cta px-5 whitespace-nowrap text-white hover:bg-cta-hover"
+              >
+                Quick view
               </a>
             </div>
           </header>
@@ -306,39 +325,42 @@ export function DoodleHero() {
               delay={0.15}
               className="mt-[1svh] max-w-md text-base font-medium text-balance sm:text-lg md:max-w-none"
             >
-              {HERO.caption} {copy.lookingFor}.
+              {HERO.caption} <b>{copy.lookingFor}</b>.
             </Reveal>
 
-            <ul className="mt-3 flex max-w-md flex-wrap justify-center text-sm text-muted md:max-w-none [@media(max-height:680px)]:hidden">
-              {heroNumbersFor(role).map((n) => (
-                <li key={n.id}>
-                  <button
-                    type="button"
-                    onClick={() => run(n.action)}
-                    className="min-h-9 cursor-pointer rounded-full px-3 hover:bg-fg/6 hover:text-fg"
-                  >
-                    <b className="text-fg">{n.value}</b> {n.label}
-                  </button>
-                </li>
-              ))}
-            </ul>
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              onClick={() => run(copy.outcome.action)}
+              className="mt-1 max-w-md cursor-pointer rounded-2xl px-3 py-2 text-[0.95rem] leading-snug text-balance text-muted hover:bg-fg/6 md:max-w-none"
+            >
+              <RichText html={copy.outcome.text} className="[&_b]:text-fg" />{' '}
+              <span aria-hidden className="text-link">
+                →
+              </span>
+            </button>
 
             <div className="mt-[2.5svh] flex w-full justify-center">
               <HeroSearch animate={!reduced} onAction={run} />
             </div>
 
             <div className="mt-4 flex flex-wrap justify-center gap-2 text-[0.8125rem] font-semibold sm:text-sm">
-              <button
-                type="button"
-                onClick={() => setCard({ kind: 'overview' })}
-                className="min-h-11 cursor-pointer rounded-lg bg-surface px-3 hover:bg-fg/10"
-              >
-                The 30-second answer
-              </button>
+              <a href={LINKS.book} target="_blank" rel="noopener" className={`${action} md:hidden`}>
+                Book 15 min
+              </a>
+              <a href={quickUrl(role)} className={`${action} max-md:hidden`}>
+                Quick view
+              </a>
+              <a href={cv.href} download className={action}>
+                {cv.shortLabel}
+              </a>
+              <a href={LINKS.email} className={action}>
+                Email
+              </a>
               <button
                 type="button"
                 onClick={feelingCurious}
-                className="min-h-11 cursor-pointer rounded-lg bg-surface px-3 hover:bg-fg/10"
+                className={`${action} cursor-pointer max-md:hidden`}
               >
                 I&apos;m Feeling Curious
               </button>

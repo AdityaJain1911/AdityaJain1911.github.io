@@ -84,6 +84,8 @@ export interface RoleCopy {
   nextStop: { role: string; did: Html };
   /** The answer to "should google hire aditya jain?" */
   topAnswer: Html;
+  /** The one result on the first screen, and the card behind it */
+  outcome: { text: Html; action: Action };
 }
 
 export const ROLE_COPY: ByRole<RoleCopy> = {
@@ -97,7 +99,11 @@ export const ROLE_COPY: ByRole<RoleCopy> = {
       did: 'This one isn’t on his CV yet. It’s the stop Aditya is driving toward: a <b>People Operations</b> role, here in Gurugram. When it’s real, he’ll add it to the map. Until then the road runs out here, so if you can help build it, book 15 minutes.',
     },
     topAnswer:
-      '<b>Yes, for People Operations.</b>He turned a 600+ employee survey (about 70% responded) into a policy change, analysed ~100 exit interviews for why people leave, and managed records for ~10 beneficiaries a day at an NGO.',
+      '<b>Yes, for People Operations.</b>He turned survey answers from 600+ employees (about 70% of those asked) into a policy change, analysed ~100 exit interviews for why people leave, and managed records for ~10 beneficiaries a day at an NGO.',
+    outcome: {
+      text: 'At Lumax, <b>600+ employees</b> answered his survey, and HR moved from annual to <b>half-yearly reviews</b>.',
+      action: { letter: 0 },
+    },
   },
   'chief-of-staff': {
     name: 'Programs & Chief of Staff',
@@ -110,6 +116,10 @@ export const ROLE_COPY: ByRole<RoleCopy> = {
     },
     topAnswer:
       '<b>Yes, for Programs &amp; Chief of Staff roles.</b>He built a 30+ broker network from cold outreach, ran three tournaments for 300+ players within budget, and launched a live product on his own.',
+    outcome: {
+      text: 'At Fusion Floors, he built a <b>30+ broker network</b> from zero, driving <b>20–25 buyer visits a week</b>.',
+      action: { letter: 1 },
+    },
   },
 };
 
@@ -135,7 +145,7 @@ export interface Letter {
 
 /** Which letter of "Aditya" leads where */
 export const LETTERS: readonly Letter[] = [
-  { tip: 'A · Lumax', sub: '600+ voices, ~70% answered', stop: 3 },
+  { tip: 'A · Lumax', sub: '600+ voices, a ~70% response rate', stop: 3 },
   { tip: 'd · Fusion Floors', sub: '30+ brokers, from zero', stop: 4 },
   { tip: 'i · CaseForge', sub: 'a real clock for case interviews', stop: 5, proj: 'caseforge' },
   {
@@ -156,25 +166,6 @@ export const LETTER_COLORS = [
   '#EA4335',
 ] as const;
 
-export interface HeroNumber {
-  id: 's' | 'b' | 'p' | 'f';
-  value: string;
-  label: string;
-  action: Action;
-}
-
-export const HERO_NUMBERS: readonly HeroNumber[] = [
-  { id: 's', value: '600+', label: 'employees surveyed', action: { letter: 0 } },
-  { id: 'b', value: '30+', label: 'brokers, from zero', action: { letter: 1 } },
-  { id: 'p', value: 'CaseForge', label: 'is live', action: { letter: 2 } },
-  { id: 'f', value: '300+', label: 'players, 3 FIFA cups', action: { stop: 1 } },
-];
-/** The order the numbers appear in for each role */
-export const HERO_NUMBER_ORDER: ByRole<readonly HeroNumber['id'][]> = {
-  'people-ops': ['s', 'f', 'b', 'p'],
-  'chief-of-staff': ['b', 'p', 'f', 's'],
-};
-
 export interface SearchSuggestion {
   q: string;
   action: Action;
@@ -188,7 +179,7 @@ const WRITTEN_SUGGESTIONS: readonly SearchSuggestion[] = [
     words: 'people operations program management chief of staff hire contact overview',
   },
   {
-    q: 'hr project: 600+ employees surveyed',
+    q: 'hr project: 600+ survey responses',
     action: { letter: 0 },
     words: 'hr survey lumax performance employees reviews exit interviews people',
   },
@@ -241,7 +232,7 @@ const WRITTEN_SUGGESTIONS: readonly SearchSuggestion[] = [
 /** Questions the empty search box types by itself */
 export const TYPED_QUERIES = [
   'why should google hire aditya jain',
-  'hr project: 600+ employees surveyed',
+  'hr project: 600+ survey responses',
   'how he built a broker network from zero',
   'a live product he built: caseforge',
   'filling hostel beds in the monsoon',
@@ -258,7 +249,7 @@ export const REASONS: ByRole<readonly Reason[]> = {
   'people-ops': [
     {
       title: 'Understands people',
-      body: 'Trained in psychology. Ran a 600+ employee survey at Lumax (about 70% responded) that moved HR to half-yearly reviews, and analysed ~100 exit interviews for why people leave.',
+      body: 'Trained in psychology. Ran a survey at Lumax that 600+ employees answered (about 70% of those asked), and HR moved to half-yearly reviews. Also analysed ~100 exit interviews for why people leave.',
       sources: [
         ['CHRIST', logUrl('ba')],
         ['Lumax', logUrl('lumax')],
@@ -365,7 +356,7 @@ export const PROJECTS: readonly Project[] = [
     name: 'goSTOPS',
     sub: 'Demand Engine · team of 5',
     q: 'how do you fill hostel beds in the monsoon without discounts?',
-    body: 'Monsoon occupancy drops to <b>25–30%</b>. With a team of 5, he planned a product-, experience- and community-led answer, with a pilot that has decision gates.',
+    body: 'Monsoon occupancy drops to <b>25–30%</b>. His team of 5 planned a product-, experience- and community-led answer, with a pilot that has decision gates.',
     stats: [
       ['25–30%', 'monsoon occupancy'],
       ['3', 'demand levers'],
@@ -380,7 +371,7 @@ export const PROJECTS: readonly Project[] = [
     em: '📊',
     name: 'Startup Success',
     sub: 'Team analysis',
-    d: 'Do followers predict startup revenue? Tested across <b>1,000 startups</b>: recurring income tracks revenue; attention doesn’t.',
+    d: 'Do followers and revenue move together? Across <b>1,000 startups</b>, recurring income tracked revenue (<b>r ≈ 0.87</b>) and followers barely did (<b>r ≈ 0.02</b>). A correlation, not a prediction.',
     href: caseUrl('startup-success-myth-vs-reality'),
     words: 'startup success metrics data analysis revenue followers',
   },
@@ -403,6 +394,151 @@ export const PROJECTS: readonly Project[] = [
     words: 'startup weekend win pitch aurum jewellery brand 24 hours',
   },
 ];
+
+/* ---------- case proof: who did what, and how far it got ---------- */
+
+/** Only 'live' is out in the world. The rest stopped at a prototype, a deck or a pitch. */
+export type CaseStatus = 'live' | 'prototype' | 'proposal' | 'analysis' | 'won';
+export const STATUS_LABEL: Readonly<Record<CaseStatus, string>> = {
+  live: 'Live product',
+  prototype: 'Prototype',
+  proposal: 'Proposal',
+  analysis: 'Analysis',
+  won: 'Won',
+};
+
+export interface CaseProof {
+  status: CaseStatus;
+  /** His own part in it */
+  part: string;
+  /** What was made */
+  made: Html;
+  /** What was only recommended */
+  proposed?: string;
+  result?: Html;
+  /** How to read the figures */
+  note?: string;
+  sources: readonly (readonly [string, string])[];
+}
+
+const fileUrl = (name: string) => `../../files/${name}.pdf`;
+
+export const CASE_PROOF: Readonly<Record<ProjectId, CaseProof>> = {
+  caseforge: {
+    status: 'live',
+    part: 'Founder. Designed, built and shipped it himself.',
+    made: 'A web app with <b>4 timed phases</b>, scored on <b>5 dimensions</b>.',
+    result: 'Live at caseforge.in, where anyone can try a free case.',
+    sources: [
+      ['caseforge.in', 'https://caseforge.in'],
+      ['Full case', caseUrl('caseforge')],
+    ],
+  },
+  threads: {
+    status: 'prototype',
+    part: 'Product lead of a 6-person team. Designed and built the prototype.',
+    made: 'A clickable <b>8-screen prototype</b> and a capstone deck.',
+    proposed: 'A Gurugram-first launch: circles of 5 to 6 people, meeting weekly for 8 weeks.',
+    sources: [
+      ['Prototype', 'https://adityajain1911.github.io/connecting-threads/'],
+      ['Full case', caseUrl('connecting-threads')],
+    ],
+  },
+  gostops: {
+    status: 'proposal',
+    part: 'Research, and helping to build the deck, in a team of 5.',
+    made: 'A <b>16-slide strategy deck</b> for the monsoon quarter.',
+    proposed: '3 demand levers and zero discounts, tested in a pilot with decision gates.',
+    note: 'Monsoon occupancy of 25–30% is the problem they started from, not a result.',
+    sources: [
+      ['Deck', fileUrl('goSTOPS_JAS_Demand_Engine')],
+      ['Full case', caseUrl('gostops-jas-demand-engine')],
+    ],
+  },
+  metrics: {
+    status: 'analysis',
+    part: 'Team project.',
+    made: 'A <b>10-slide study</b> of 1,000 startups.',
+    result:
+      'Link with revenue: recurring income <b>r ≈ 0.87</b>, visitors <b>r ≈ 0.16</b>, followers <b>r ≈ 0.02</b>.',
+    note: 'These are correlations, not predictions or causes. Recurring income is also part of revenue, so a strong link is expected.',
+    sources: [
+      ['Deck', fileUrl('Startup_Success_Myth_vs_Reality')],
+      ['Full case', caseUrl('startup-success-myth-vs-reality')],
+    ],
+  },
+  cfo: {
+    status: 'proposal',
+    part: 'Research and building the deck, in a team project.',
+    made: 'A <b>10-slide business model evaluation</b>.',
+    proposed: 'Tiers from ₹499 to ₹5,999 a month, and a lean pilot before any full build.',
+    sources: [
+      ['Deck', fileUrl('Creator_CFO_Deck')],
+      ['Full case', caseUrl('creator-cfo')],
+    ],
+  },
+  weekend: {
+    status: 'won',
+    part: 'The original idea was his. The team refined it and pitched it together.',
+    made: 'AURUM, an affordable luxury jewellery brand, from problem to final pitch.',
+    result: '<b>Won in a field of 10 teams</b>, in 24 hours.',
+    sources: [['Case log', logUrl('aurum')]],
+  },
+};
+
+/* ---------- the quick view ---------- */
+
+export interface Win {
+  id: 'lumax' | 'fusion' | 'ataraxia';
+  /** The result, first */
+  result: string;
+  where: string;
+  part: string;
+  stats: readonly Stat[];
+  source: string;
+}
+
+export const WINS: readonly Win[] = [
+  {
+    id: 'lumax',
+    result: 'HR moved from annual to half-yearly reviews',
+    where: 'Lumax · HR Intern · May – Jun 2024',
+    part: 'Designed and ran the performance survey and presented what it found to HR. Also analysed ~100 exit interviews.',
+    stats: [
+      ['600+', 'employees responded'],
+      ['~70%', 'response rate'],
+    ],
+    source: logUrl('lumax'),
+  },
+  {
+    id: 'fusion',
+    result: 'A broker network that brought buyers every week',
+    where: 'Fusion Floors · Business Operations & Sales · May 2025 – Jun 2026',
+    part: 'Built the network from zero through direct outreach, and ran procurement across 5–6 vendors.',
+    stats: [
+      ['30+', 'brokers'],
+      ['20–25', 'buyer visits a week'],
+    ],
+    source: logUrl('fusion'),
+  },
+  {
+    id: 'ataraxia',
+    result: 'Three inter-college tournaments, within budget',
+    where: 'Ataraxia E-Sports Club · FIFA Game Head · May 2024 – Mar 2025',
+    part: 'Led all three, supervising 6 volunteers across registrations, fixtures and logistics.',
+    stats: [
+      ['300+', 'players'],
+      ['3', 'tournaments'],
+    ],
+    source: logUrl('ataraxia'),
+  },
+];
+const WIN_ORDER: ByRole<readonly Win['id'][]> = {
+  'people-ops': ['lumax', 'fusion', 'ataraxia'],
+  'chief-of-staff': ['fusion', 'lumax', 'ataraxia'],
+};
+export const winsFor = (role: Role): readonly Win[] =>
+  WIN_ORDER[role].map((id) => WINS.find((win) => win.id === id)!);
 
 export interface ProjectPane {
   /** Glass tint, deep then light */
@@ -526,13 +662,13 @@ export const STOPS: readonly Stop[] = [
     em: '🗣️',
     c: '#4285F4',
     q: 'how do 600 employees really feel about their reviews?',
-    did: 'He designed and ran a performance-management survey for <b>600+ employees</b> at a <b>~70% response rate</b>. Employees wanted regular updates over annual reviews, and HR moved to <b>half-yearly reviews</b>. He also analysed <b>~100 exit interviews</b> for attrition drivers.',
+    did: 'He designed and ran a performance-management survey that <b>600+ employees</b> answered, a <b>~70% response rate</b>. They wanted regular updates over annual reviews, and HR moved to <b>half-yearly reviews</b>. He also analysed <b>~100 exit interviews</b> for attrition drivers.',
     stats: [
-      ['600+', 'employees surveyed'],
-      ['~70%', 'responded'],
+      ['600+', 'employees responded'],
+      ['~70%', 'response rate'],
       ['Half-yearly', 'reviews, up from annual'],
     ],
-    viz: 'The plaza by the tower has 600 dots, one per employee. Watch about 70% of them light up.',
+    viz: 'Watch 600 dots light up in the plaza by the tower, one per answer. The grey ones, about 30%, didn’t reply.',
     proof: [logUrl('lumax'), 'Open the case log'],
     words: 'lumax hr survey people reviews performance exit interviews attrition employees intern',
   },
@@ -612,8 +748,8 @@ export interface WashStage {
 }
 
 const WASH_FIGURES = {
-  surveyed: ['600+', 'employees surveyed'],
-  responded: ['~70%', 'responded'],
+  responded: ['600+', 'employees responded'],
+  rate: ['~70%', 'response rate'],
   exits: ['~100', 'exit interviews'],
   reviews: ['Half-yearly', 'reviews, up from annual'],
   product: ['CaseForge', 'is live'],
@@ -646,8 +782,8 @@ export const WASH = {
         id: 'raw',
         name: 'Raw Signal',
         title: 'Hundreds of voices, no pattern yet',
-        body: 'Unstructured answers from a survey of <b>600+ employees</b>, and <b>~100 exit interviews</b>, each telling its own story.',
-        stats: [WASH_FIGURES.surveyed, WASH_FIGURES.exits],
+        body: 'Unstructured survey answers from <b>600+ employees</b>, and <b>~100 exit interviews</b>, each telling its own story.',
+        stats: [WASH_FIGURES.responded, WASH_FIGURES.exits],
       },
       {
         id: 'wash',
@@ -669,8 +805,8 @@ export const WASH = {
         id: 'raw',
         name: 'Raw Signal',
         title: 'Plenty of input, nothing to decide on',
-        body: 'A survey of <b>600+ employees</b> and <b>~100 exit interviews</b>: unstructured, scattered and pulling in different directions.',
-        stats: [WASH_FIGURES.surveyed, WASH_FIGURES.exits],
+        body: 'Survey answers from <b>600+ employees</b> and <b>~100 exit interviews</b>: unstructured, scattered and pulling in different directions.',
+        stats: [WASH_FIGURES.responded, WASH_FIGURES.exits],
       },
       {
         id: 'wash',
@@ -738,11 +874,11 @@ export const EXPLODED = {
           metrics: [{ stat: ['Annual', 'reviews'], for: HR }],
         },
         data: {
-          title: '600+ employees asked, ~70% answered',
+          title: '600+ employees answered, ~70% of those asked',
           body: 'They wanted regular updates over annual reviews.',
           metrics: [
-            { stat: ['600+', 'surveyed'], for: ROLES },
-            { stat: ['~70%', 'responded'], for: HR },
+            { stat: ['600+', 'responded'], for: ROLES },
+            { stat: ['~70%', 'response rate'], for: HR },
           ],
         },
         system: {
@@ -843,8 +979,8 @@ export const PROBLEMS: readonly Problem[] = [
   {
     id: 'reviews',
     p: 'Annual reviews only',
-    t: 'Lumax: a 600+ employee survey',
-    d: '~70% responded; HR moved from annual to half-yearly reviews.',
+    t: 'Lumax: 600+ survey responses',
+    d: 'A ~70% response rate; HR moved from annual to half-yearly reviews.',
     href: logUrl('lumax'),
     l: 'Case log',
   },
@@ -981,8 +1117,8 @@ export const HISTORY: readonly HistoryGroup[] = [
       {
         u: 'metrics',
         ic: '📊',
-        q: 'do followers actually predict startup revenue?',
-        did: '<b>Startup Success</b>, a team study: tested across <b>1,000 startups.</b> Recurring income tracks revenue; attention doesn’t.',
+        q: 'do followers and startup revenue move together?',
+        did: '<b>Startup Success</b>, a team study of <b>1,000 startups:</b> recurring income tracked revenue (<b>r ≈ 0.87</b>), followers barely did (<b>r ≈ 0.02</b>). A correlation, not a prediction.',
         href: caseUrl('startup-success-myth-vs-reality'),
         l: 'Open the case',
       },
@@ -1049,7 +1185,7 @@ export const HISTORY: readonly HistoryGroup[] = [
         u: 'reviews',
         ic: '🗣️',
         q: 'how do 600 employees really feel about their reviews?',
-        did: 'Designed and ran a performance survey for <b>600+ employees</b>: <b>~70% responded</b>, and HR moved from annual to <b>half-yearly reviews.</b>',
+        did: 'Designed and ran a performance survey that <b>600+ employees</b> answered (<b>~70% response rate</b>), and HR moved from annual to <b>half-yearly reviews.</b>',
         href: logUrl('lumax'),
         l: 'Case log',
       },
@@ -1116,7 +1252,7 @@ export const PAA: readonly PaaItem[] = [
     id: 'hr',
     q: 'What has he done in HR?',
     answer:
-      'At Lumax he ran a performance survey for <b>600+ employees</b> (<b>~70%</b> responded), and HR moved from annual to <b>half-yearly reviews</b>. He also analysed <b>~100 exit interviews</b>. At Agrasar Foundation he handled <b>~10 beneficiary cases a day</b>.',
+      'At Lumax he ran a performance survey that <b>600+ employees</b> answered (a <b>~70%</b> response rate), and HR moved from annual to <b>half-yearly reviews</b>. He also analysed <b>~100 exit interviews</b>. At Agrasar Foundation he handled <b>~10 beneficiary cases a day</b>.',
     source: () => [logUrl('lumax'), 'Case log'],
   },
   {
@@ -1180,7 +1316,7 @@ export const QUESTION_COUNT = HISTORY.reduce((sum, group) => sum + group.items.l
 /** What "Forward to a colleague" copies: three figures for each pitch, then the links */
 const REFERRAL_POINTS: ByRole<readonly [string, string, string]> = {
   'people-ops': [
-    '600+ employees surveyed at Lumax (~70% responded); HR moved from annual to half-yearly reviews',
+    '600+ employees answered his survey at Lumax (~70% response rate); HR moved from annual to half-yearly reviews',
     '~100 exit interviews analysed for why people leave',
     '300+ players across three inter-college tournaments, run within budget with 6 volunteers',
   ],
@@ -1334,7 +1470,7 @@ export interface Agenda {
 
 export const AGENDA: ByRole<Agenda> = {
   'people-ops': {
-    lead: 'The Lumax survey: 600+ employees, ~70% responded, and HR moved to half-yearly reviews.',
+    lead: 'The Lumax survey: 600+ responses, a ~70% response rate, and HR moved to half-yearly reviews.',
     picks: [
       ['caseforge', 'CaseForge', 'CaseForge'],
       ['fusion', 'Fusion Floors from zero', 'Fusion Floors'],
@@ -1364,9 +1500,6 @@ export const historyFor = (role: Role): readonly HistoryGroup[] =>
     ...g,
     items: g.items.map((i) => (i.top ? { ...i, did: ROLE_COPY[role].topAnswer } : i)),
   }));
-
-export const heroNumbersFor = (role: Role): readonly HeroNumber[] =>
-  HERO_NUMBER_ORDER[role].map((id) => HERO_NUMBERS.find((n) => n.id === id)!);
 
 export const paaFor = (role: Role) =>
   PAA_ORDER[role].map((id) => {

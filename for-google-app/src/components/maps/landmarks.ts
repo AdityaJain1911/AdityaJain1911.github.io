@@ -164,10 +164,12 @@ function agrasar({ finishes }: LandmarkTools): Landmark {
   };
 }
 
-const EMPLOYEES = 600;
-const ANSWERED = 420;
+/** 600 answers were about 70% of the people asked */
+const ASKED = 858;
+const ANSWERED = 600;
+const ACROSS = 33;
 
-/** The office tower, and a plaza with one dot for each of the 600 employees */
+/** The office tower, and a plaza with one dot for everyone asked: 600 of them answer */
 function lumax({ finishes }: LandmarkTools): Landmark {
   const kit = plot('#dbe2ec');
   kit.box(6.6, 0.04, 4.7, '#f6f8fb', 0.6, 0.1, 1.9);
@@ -185,16 +187,16 @@ function lumax({ finishes }: LandmarkTools): Landmark {
   const model = kit.build(finishes);
 
   const dots = new InstancedMesh(
-    new CircleGeometry(0.075, 8).rotateX(-Math.PI / 2),
+    new CircleGeometry(0.064, 8).rotateX(-Math.PI / 2),
     new MeshBasicMaterial(),
-    EMPLOYEES,
+    ASKED,
   );
-  // spread the answers over the plaza: 7 shares no factor with 600
+  // spread the answers over the plaza: 7 shares no factor with 858
   const place = new Matrix4();
-  for (let i = 0; i < EMPLOYEES; i++) {
-    const cell = (i * 7) % EMPLOYEES;
-    const [column, row] = [cell % 30, Math.floor(cell / 30)];
-    place.makeTranslation(-2.45 + column * 0.21, 0.16, -0.1 + row * 0.21);
+  for (let i = 0; i < ASKED; i++) {
+    const cell = (i * 7) % ASKED;
+    const [column, row] = [cell % ACROSS, Math.floor(cell / ACROSS)];
+    place.makeTranslation(-2.45 + column * 0.19, 0.16, -0.1 + row * 0.16);
     dots.setMatrixAt(i, place);
   }
   const quiet = new Color('#b4bfce');
@@ -209,7 +211,7 @@ function lumax({ finishes }: LandmarkTools): Landmark {
       const next = Math.round(here * ANSWERED);
       if (next === lit) return;
       lit = next;
-      for (let i = 0; i < EMPLOYEES; i++) {
+      for (let i = 0; i < ASKED; i++) {
         dots.setColorAt(i, i < lit ? answered[i % 7 ? 0 : 1] : quiet);
       }
       if (dots.instanceColor) dots.instanceColor.needsUpdate = true;

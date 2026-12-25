@@ -1002,7 +1002,7 @@ body[data-tod="night"] .daylight{opacity:1;background:rgba(20,25,80,.6)}
   <div class="wrap">
     <span class="dymo red">03 · The analysis</span>
     <h2 class="title reveal">Five exhibits.</h2>
-    <p class="sub reveal">I cut my work down to the five that best show how I think. Each started with a question, and the headline on every card is that question, the way a consulting slide leads with its point. Each card has a rough sketch; the full case is one click away.<span class="m-hr"> For the HR work itself (a 600+ employee survey and ~100 exit interviews at Lumax), see the case log below.</span></p>
+    <p class="sub reveal">I cut my work down to the five that best show how I think. Each started with a question, and the headline on every card is that question, the way a consulting slide leads with its point. Each card has a rough sketch; the full case is one click away.<span class="m-hr"> For the HR work itself (a survey 600+ employees answered and ~100 exit interviews at Lumax), see the case log below.</span></p>
     <div class="filters" id="exFilters"></div>
     <div class="exhibits" id="exhibits"></div>
   </div>
@@ -1103,7 +1103,7 @@ body[data-tod="night"] .daylight{opacity:1;background:rgba(20,25,80,.6)}
         <div class="reveal">
           <span class="num">1.</span>
           <h3>Understands people</h3>
-          <p>Trained in psychology. Ran a 600+ employee survey at Lumax (about 70% responded) that moved HR to half-yearly reviews, and analysed ~100 exit interviews for why people leave.</p>
+          <p>Trained in psychology. Ran a survey at Lumax that 600+ employees answered (about 70% of those asked), which moved HR to half-yearly reviews, and analysed ~100 exit interviews for why people leave.</p>
         </div>
         <div class="reveal">
           <span class="num">2.</span>
@@ -1137,7 +1137,7 @@ body[data-tod="night"] .daylight{opacity:1;background:rgba(20,25,80,.6)}
         <thead><tr><th>Risk</th><th>Mitigation</th></tr></thead>
         <tbody>
           <tr><td>Asks a lot of questions.</td><td>That's the method: better questions first, then action. Every exhibit above started this way.</td></tr>
-          <tr><td>Early in career.</td><td><span class="m-hr">Has already run a 600+ employee survey that changed an HR policy, handled ~10 welfare cases a day, and supervised volunteers.</span><span class="m-fo">Has already shipped a product, won a startup competition, and built a sales network from cold outreach.</span></td></tr>
+          <tr><td>Early in career.</td><td><span class="m-hr">Has already run a survey that 600+ employees answered and that changed an HR policy, handled ~10 welfare cases a day, and supervised volunteers.</span><span class="m-fo">Has already shipped a product, won a startup competition, and built a sales network from cold outreach.</span></td></tr>
           <tr><td>Will challenge conventional thinking.</td><td>Only when the evidence supports it. See Exhibit <span data-exn="startup-success-myth-vs-reality">04</span> for proof.</td></tr>
         </tbody>
       </table>
@@ -1285,7 +1285,7 @@ const EXHIBITS = [
    d:'A product-led, experience-led and community-led strategy to grow off-season revenue for a hostel chain.',
    stat:['3','levers, zero discounts'], tags:['Growth strategy','Pricing','Segmentation','Campaign planning','Competitive analysis']},
   {slug:'startup-success-myth-vs-reality', br:'think', cat:'Data & Analytics', title:'Startup Success: Myth vs Reality',
-   q:'Followers, traffic or recurring income: which actually predicts revenue?',
+   q:'Followers, traffic or recurring income: which actually moves with revenue?',
    d:'An analytics study testing which commonly cited startup metrics move with revenue.',
    stat:['1,000','startups analysed'], tags:['Data analysis','Correlation analysis','Data visualisation','Storytelling']},
   {slug:'creator-cfo', br:'think', cat:'Business Model', title:'Creator CFO',
@@ -1305,8 +1305,8 @@ const LOG = [
    n:'Led the product for a six-person team and designed and built the prototype. See Exhibit <span data-exn="connecting-threads">02</span>.'},
   {id:'fusion', d:"May '25 – Jun '26", t:'Business Operations & Sales', o:'Fusion Floors, Gurugram', type:'Experience', fig:'30+ brokers · 20–25 visits a week',
    n:'Built a 30+ broker network from scratch through direct outreach for builder floors priced at ₹3.8–4.1 Cr, and ran procurement across 5–6 vendors and daily site coordination.'},
-  {id:'lumax', d:"May – Jun '24", t:'HR Intern', o:'Lumax, Gurugram', type:'Experience', fig:'600+ surveyed · HR moved to half-yearly reviews',
-   n:'Designed and ran a performance-management survey for 600+ employees at a ~70% response rate. Employees wanted regular updates over annual reviews, and HR moved to half-yearly reviews. Also analysed ~100 exit interviews for attrition drivers.'},
+  {id:'lumax', d:"May – Jun '24", t:'HR Intern', o:'Lumax, Gurugram', type:'Experience', fig:'600+ responded · HR moved to half-yearly reviews',
+   n:'Designed and ran a performance-management survey that 600+ employees answered, a ~70% response rate. They wanted regular updates over annual reviews, and HR moved to half-yearly reviews. Also analysed ~100 exit interviews for attrition drivers.'},
   {id:'agrasar', d:"May – Jun '23", t:'Project Manager Intern', o:'Agrasar Foundation, Gurugram', type:'Experience', fig:'~10 beneficiaries a day',
    n:'Tracked beneficiary records and service requests, supported access to documentation, banking and welfare schemes, and coordinated case resolution.'},
   {id:'ataraxia', d:"May '24 – Mar '25", t:'FIFA Game Head', o:'Ataraxia E-Sports Club, Bengaluru', type:'Leadership', fig:'300+ players · 3 tournaments',
@@ -1670,7 +1670,7 @@ const SKETCH = {
      <path d="M36 152 V112 L68 92 L100 112 V152 Z"/><rect x="60" y="126" width="16" height="26"/>
      <path d="M108 118 L168 56"/><path d="M108 124 L168 104"/><path d="M108 130 L168 150"/><line class="r" x1="214" y1="22" x2="294" y2="30"/>`,
     lbl(174, 60, 'product-led') + lbl(174, 108, 'experience-led') + lbl(174, 156, 'community-led') + lbl(222, 30, '% discounts', 'x')),
-  'startup-success-myth-vs-reality': () => sk('Sketch: three scatter plots asking which metric predicts revenue',
+  'startup-success-myth-vs-reality': () => sk('Sketch: three scatter plots asking which metric moves with revenue',
     scatter(20, 7) + scatter(120, 13) + scatter(220, 29),
     lbl(22, 152, 'followers') + lbl(126, 152, 'traffic') + lbl(222, 152, 'recurring') + lbl(112, 28, 'which one?', 'r')),
   'caseforge': () => sk('Sketch: a stopwatch over four timed case phases, ending in a score',
@@ -2195,7 +2195,7 @@ const football = (() => {
     'Ran three inter-college FIFA tournaments for 300+ players.',
     'Presented sleep and smartphone-addiction research (150+ participants) at an international conference.',
     'Won a 24-hour startup weekend with my team, in a field of 10 teams.',
-    'Ran a 600+ employee survey that moved HR to half-yearly reviews.',
+    'Ran a survey that 600+ employees answered, and HR moved to half-yearly reviews.',
     'Placed 2nd at zonals in school football.'
   ].sort(() => Math.random() - .5);
   let sips = 0, total = 0, timer = 0;
@@ -2573,9 +2573,9 @@ const PROJECTS = {
   },
   'startup-success-myth-vs-reality': {
     year:'2026', team:'Team project',
-    lead:`An analytics study of 1,000 startups testing which metrics predict revenue: followers, traffic or recurring income.`,
+    lead:`An analytics study of 1,000 startups testing which metrics move with revenue: followers, traffic or recurring income.`,
     overview:`A presentation built for the AI in Business course at Masters' Union. Instead of studying one successful company, it searches for patterns across 1,000 startups using eight data points each: followers, visitors, MRR, pricing, subscriptions, category, country and revenue.`,
-    problem:`Everyone carries an intuition about what makes a startup work: a big audience, lots of traffic, a hot category. Those intuitions are rarely tested, and founders optimise for the metric that is easiest to grow rather than the one that predicts revenue.`,
+    problem:`Everyone carries an intuition about what makes a startup work: a big audience, lots of traffic, a hot category. Those intuitions are rarely tested, and founders optimise for the metric that is easiest to grow rather than the one that moves with revenue.`,
     approach:`We treated each popular assumption as a hypothesis and tested it against the dataset, then built the deck so the audience meets the myth before they meet the data. The story moves from what people believe, to what the correlations show, to what an investor should do with that.`,
     work:[`Framed three testable myths: followers drive revenue, visitors drive revenue, category decides outcomes.`,
           `Ran correlation analysis across the dataset for each variable against revenue.`,

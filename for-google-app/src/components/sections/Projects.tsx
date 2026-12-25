@@ -1,3 +1,4 @@
+import { CasePart } from '@/components/ui/CasePart';
 import { ProjectObject } from '@/components/ui/ProjectObject';
 import { RichText } from '@/components/ui/RichText';
 import { SiteLink } from '@/components/ui/SiteLink';
@@ -16,6 +17,7 @@ export function Projects() {
             <p className="mt-2 text-pretty">
               <RichText html={p.d} />
             </p>
+            <CasePart id={p.id} className="mt-3" />
             <SiteLink href={p.href} className="mt-2 inline-block text-link">
               Open the case →<span className="sr-only"> {p.name}</span>
             </SiteLink>

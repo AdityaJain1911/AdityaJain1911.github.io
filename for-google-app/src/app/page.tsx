@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { MODELS } from '@/components/maps/models';
+import { SmoothScrollProvider } from '@/components/providers/SmoothScrollProvider';
 import { CarWashTransform } from '@/components/sections/CarWashTransform';
 import { CareerDriveMaps } from '@/components/sections/CareerDriveMaps';
 import { DoodleHero } from '@/components/sections/DoodleHero';
@@ -27,7 +28,7 @@ export default function Page() {
   );
 
   return (
-    <>
+    <SmoothScrollProvider>
       <main>
         <DoodleHero />
         <CareerDriveMaps models={models} />
@@ -43,6 +44,6 @@ export default function Page() {
       <SiteFooter />
       <RecruiterDock />
       <TakeoverScreen />
-    </>
+    </SmoothScrollProvider>
   );
 }

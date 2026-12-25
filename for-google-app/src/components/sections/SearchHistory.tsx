@@ -6,6 +6,7 @@ import type { Variants } from 'framer-motion';
 import { ClearData } from '@/components/history/ClearData';
 import { HistorySearch } from '@/components/history/HistorySearch';
 import { Accordion } from '@/components/ui/Accordion';
+import { CasePart } from '@/components/ui/CasePart';
 import { ProjectObject, isProject } from '@/components/ui/ProjectObject';
 import { RichText } from '@/components/ui/RichText';
 import { SiteLink } from '@/components/ui/SiteLink';
@@ -226,7 +227,11 @@ function Entry({ item, words }: { item: HistoryItem; words: readonly string[] })
             className={`[&_a]:text-link [&_b]:text-fg ${item.top ? '[&>b]:block' : ''}`}
           />
         </p>
-        <SiteLink href={item.href} className="mt-1 inline-block text-sm text-link">
+        {isProject(item.u) && <CasePart id={item.u} className="mt-2" />}
+        <SiteLink
+          href={item.href}
+          className="mt-1 inline-flex min-h-6 items-center text-sm text-link"
+        >
           {item.l} →<span className="sr-only"> {item.q}</span>
         </SiteLink>
       </div>

@@ -14,7 +14,7 @@ export interface Card extends Rect {
   id: CardId;
 }
 
-const { surveyed, responded, exits, reviews, product } = WASH.figures;
+const { responded, rate, exits, reviews, product } = WASH.figures;
 
 /** Which outcome gets the larger place depends on the pitch */
 const ORDER: Readonly<Record<Role, readonly CardId[]>> = {
@@ -93,8 +93,9 @@ function shuffled(count: number, seed: number) {
   return list;
 }
 
-const PEOPLE = 600;
-const ANSWERED = 0.7;
+/** 600 answers were about 70% of the people asked */
+const PEOPLE = 858;
+const ANSWERED = 600;
 const SURVEY_ORDER = shuffled(PEOPLE, 3);
 const FORMS = 100;
 const scatterForm = random(7);
@@ -108,21 +109,21 @@ function dots(ctx: Ctx, color: string, size: number, points: readonly (readonly 
 }
 
 const DRAW: Readonly<Record<CardId, DrawCard>> = {
-  // one dot per employee; about 70% light up
+  // one dot for everyone asked; the 600 who answered light up
   survey(ctx, area, t, colors, family) {
-    const { small, rest } = heading(ctx, area, surveyed, colors, family);
+    const { small, rest } = heading(ctx, area, responded, colors, family);
     const field = { ...rest, h: rest.h - small * 1.9 };
     if (field.h < 12) return;
     const cols = Math.ceil(Math.sqrt((PEOPLE * field.w) / field.h));
     const pitch = Math.min(field.w / cols, field.h / Math.ceil(PEOPLE / cols));
     const at = (i: number) =>
       [field.x + (i % cols) * pitch, field.y + Math.floor(i / cols) * pitch] as const;
-    const lit = Math.round(PEOPLE * ANSWERED * t);
+    const lit = Math.round(ANSWERED * t);
     dots(ctx, colors.idle, pitch * 0.62, SURVEY_ORDER.slice(lit).map(at));
     dots(ctx, GOOGLE.blue, pitch * 0.62, SURVEY_ORDER.slice(0, lit).map(at));
     text(
       ctx,
-      responded.join(' '),
+      rate.join(' '),
       area.x,
       area.y + area.h - small * 0.2,
       `600 ${small}px ${family}`,

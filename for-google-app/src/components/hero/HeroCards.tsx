@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { CasePart } from '@/components/ui/CasePart';
 import { Dialog } from '@/components/ui/Dialog';
 import { RichText } from '@/components/ui/RichText';
 import { RoleToggle } from '@/components/ui/RoleToggle';
@@ -122,6 +123,7 @@ function CaseCard({ card, onOpen, onClose, onMap }: CaseCardProps) {
         <p className="mt-3 text-pretty">
           <RichText html={item.did} className="[&_a]:text-link" />
         </p>
+        {proj && <CasePart id={proj} className="mt-4" />}
         {item.stats && (
           <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
             {item.stats.map(([value, label]) => (

@@ -178,10 +178,13 @@ const dots = (cells: readonly (readonly [x: number, y: number])[], r = 0.33) =>
 const grid = (count: number, columns: number) =>
   Array.from({ length: count }, (_, i) => [i % columns, Math.floor(i / columns)] as const);
 
-/** About 70% of the dots are lit */
-function Answers({ count, columns }: { count: number; columns: number }) {
+/** One dot for everyone asked. The ones who answered are lit, scattered over the field. */
+function Answers({ count, columns, answered }: AnswersProps) {
   const cells = grid(count, columns);
-  const lit = (_: unknown, i: number) => (Math.sin(i * 12.9898) * 43758.5453 + 99999) % 1 < 0.7;
+  const noise = (i: number) => (Math.sin(i * 12.9898) * 43758.5453 + 99999) % 1;
+  const order = cells.map((_, i) => i).sort((a, b) => noise(a) - noise(b));
+  const chosen = new Set(order.slice(0, answered));
+  const lit = (_: unknown, i: number) => chosen.has(i);
   return (
     <svg
       viewBox={`0 0 ${columns} ${count / columns}`}
@@ -192,6 +195,12 @@ function Answers({ count, columns }: { count: number; columns: number }) {
       <path d={dots(cells.filter((cell, i) => !lit(cell, i)))} fill={GREY} />
     </svg>
   );
+}
+
+interface AnswersProps {
+  count: number;
+  columns: number;
+  answered: number;
 }
 
 /** The exit forms, in four groups */
@@ -265,16 +274,17 @@ const { figures, board } = WASH;
 const RESULTS: readonly ResultText[] = [
   {
     id: 'survey',
-    stat: figures.surveyed,
+    stat: figures.responded,
     wide: (
       <div className="flex h-full flex-col gap-4">
         <div className="min-h-0 flex-1">
-          <Answers count={600} columns={50} />
+          {/* 600 answers were about 70% of the people asked */}
+          <Answers count={858} columns={66} answered={600} />
         </div>
-        <p className="font-bold text-[#1967d2]">{figures.responded.join(' ')}</p>
+        <p className="font-bold text-[#1967d2]">{figures.rate.join(' ')}</p>
       </div>
     ),
-    tall: <Answers count={200} columns={20} />,
+    tall: <Answers count={200} columns={20} answered={140} />,
   },
   {
     id: 'exits',
