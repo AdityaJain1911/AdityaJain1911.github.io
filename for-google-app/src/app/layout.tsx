@@ -37,10 +37,10 @@ export const metadata: Metadata = {
     url: URL,
     images: [
       {
-        url: `${URL}og-hr.png`,
+        url: `${URL}preview-hr.jpg`,
         width: 1200,
         height: 630,
-        alt: "Aditya Jain's name in coloured beads, with the line: should Google hire Aditya Jain?",
+        alt: "Aditya's name in coloured beads above a search bar asking should Google hire Aditya Jain, with six small 3D objects around it, one for each project",
       },
     ],
   },
