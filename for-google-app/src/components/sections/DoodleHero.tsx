@@ -155,9 +155,11 @@ export function DoodleHero() {
     openLetter(pool[Math.floor(Math.random() * pool.length)]);
   };
 
-  const jumpToPane = useCallback((index: number) => {
+  const jumpToPane = useCallback((index: number, seconds?: number, stroll?: boolean) => {
     const st = scroll.current;
-    if (st) scrollToTarget(st.start + ((st.end - st.start) * timeOfPane(index)) / HERO_SCREENS);
+    if (!st) return;
+    const top = st.start + ((st.end - st.start) * timeOfPane(index)) / HERO_SCREENS;
+    scrollToTarget(top, seconds, stroll);
   }, []);
 
   // a pane is a shortcut: the front one opens its case, any other comes round to the front
@@ -265,7 +267,7 @@ export function DoodleHero() {
 
           <div
             data-ui
-            className="pointer-events-none relative flex flex-1 flex-col items-center justify-center px-5 pb-[4svh] text-center *:pointer-events-auto"
+            className="pointer-events-none relative flex flex-1 flex-col items-center justify-center px-5 pb-[4svh] text-center *:pointer-events-auto short:pb-0"
           >
             <h1 id="doodle-title" className="sr-only">
               {HERO.title}
@@ -278,7 +280,7 @@ export function DoodleHero() {
               ref={word}
               role="group"
               aria-label="Aditya. Each letter opens a piece of his work."
-              className="mt-[1svh] flex text-[clamp(4.5rem,min(27vw,30svh),14rem)] leading-[1.2] font-bold select-none"
+              className="mt-[1svh] flex text-[clamp(4.5rem,min(27vw,30svh),14rem)] max-md:tiny:text-[clamp(4.5rem,23vw,14rem)] md:[@media(max-height:719px)]:text-[clamp(4.5rem,25svh,14rem)] leading-[1.2] font-bold select-none"
             >
               {LETTERS.map((letter, i) => (
                 <button
@@ -315,7 +317,7 @@ export function DoodleHero() {
             </div>
 
             {!flat && (
-              <p className="mt-2 text-xs text-muted sm:mt-3 sm:text-sm">
+              <p className="mt-2 text-xs text-muted sm:mt-3 sm:text-sm short:hidden">
                 <i>Fig. 1:</i> “{WORD}”, set in {beads.toLocaleString('en-IN')} beads.
               </p>
             )}
@@ -372,6 +374,29 @@ export function DoodleHero() {
             </div>
           </div>
 
+          {/* a row of its own, so it never covers anything; with no room for one, just the arrow in
+              the corner. It leaves with the first scroll. */}
+          <div
+            data-ui
+            className="pointer-events-none flex shrink-0 justify-center pb-4 sm:pb-5 tiny:absolute tiny:right-3 tiny:bottom-1 tiny:pb-0"
+          >
+            <button
+              type="button"
+              // slow enough to watch the name wind into the spiral
+              onClick={() => (flat ? scrollToTarget('#dive') : jumpToPane(0, 3.6, true))}
+              className="pointer-events-auto inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-line bg-bg py-2 pr-4 pl-5 text-sm font-semibold hover:bg-surface tiny:px-3"
+            >
+              <span className="tiny:sr-only">Scroll to see his work</span>
+              <svg
+                aria-hidden
+                viewBox="0 0 24 24"
+                className="scroll-hint size-5 fill-none stroke-link stroke-[2.5]"
+              >
+                <path d="M12 5v14m-6-6 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          </div>
+
           {!flat && (
             <>
               <div
@@ -385,7 +410,7 @@ export function DoodleHero() {
                   Two builds, three team cases and one 24-hour win.
                 </p>
               </div>
-              <PaneCaptions active={scene.pane} onJump={jumpToPane} />
+              <PaneCaptions active={scene.pane} onJump={(index) => jumpToPane(index)} />
               <MapsPortal melt={!drive} />
             </>
           )}

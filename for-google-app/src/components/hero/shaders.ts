@@ -9,6 +9,15 @@ float h21(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p + 45.32); re
 float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3. - 2.*f); return mix(mix(h21(i), h21(i + vec2(1,0)), f.x), mix(h21(i + vec2(0,1)), h21(i + vec2(1,1)), f.x), f.y); }
 float fbm(vec2 p){ float a = .5, s = 0.; for(int i = 0; i < 4; i++){ s += a*vn(p); p = p*2.03 + 17.1; a *= .5; } return s; }`;
 
+/** What the studio looks like in a direction (blender/glass.py packs it) */
+export const STUDIO_GLSL = /* glsl */ `
+uniform sampler2D uStudio;
+vec3 studio(vec3 d, float lod){
+  vec2 uv = vec2(.5 - atan(d.x, d.z)/6.28319, .5 + asin(clamp(d.y, -1., 1.))/3.14159);
+  vec3 c = textureLod(uStudio, uv, lod).rgb;
+  return c*c*c*12.;
+}`;
+
 /** Covers the screen whatever the camera does. */
 export const screenVertex = /* glsl */ `
 varying vec2 vUv;
@@ -71,89 +80,40 @@ void main(){
 }`;
 
 export const beadVertex = /* glsl */ `
-varying vec3 vN, vC;
+varying vec3 vN, vC, vP;
 varying float vF;
 uniform float uDark;
 void main(){
   vC = instanceColor;
   vec4 mv = modelViewMatrix*instanceMatrix*vec4(position, 1.);
   vN = normalize(normalMatrix*normal);
+  vP = mv.xyz;
   // by day the fog starts behind the wordmark: any nearer and it washes the letters out
   vF = clamp((-mv.z - mix(11.5, 6., uDark))/9., 0., 1.);
   gl_Position = projectionMatrix*mv;
 }`;
 
+/** Glass marbles: light from the upper left gathers at the lower right, and the studio shines
+    on the surface. */
 export const beadFragment = /* glsl */ `
-varying vec3 vN, vC;
+varying vec3 vN, vC, vP;
 varying float vF;
 uniform float uDark, uEmit;
 uniform vec3 uBase;
+${STUDIO_GLSL}
 void main(){
-  vec3 n = normalize(vN);
+  vec3 n = normalize(vN), v = normalize(vP);
   float dif = max(0., dot(n, normalize(vec3(-.45,.7,.6))));
+  // the light that went through and comes out at the far side
+  float through = pow(max(0., dot(n, normalize(vec3(.42,-.62,.5)))), 3.);
   float sp = pow(max(0., dot(n, normalize(vec3(-.3,.55,.8)))), 34.);
+  float fresnel = .04 + .5*pow(1. - max(-dot(n, v), 0.), 5.);
+  vec3 shine = min(studio(reflect(v, n), 2.)*fresnel, .6);
   float rim = pow(1. - max(n.z, 0.), 2.6);
   // by day: the true colour face on, with a deeper edge for shape. In the dark: deep shade and a lit rim.
-  vec3 day = vC*(.7 + .36*dif) + sp*.3 - rim*vC*.2;
-  vec3 night = vC*(.36 + .92*dif) + sp*.8 + rim*mix(vC, vec3(.75,.88,1.), .55)*.75;
+  vec3 day = vC*(.69 + .34*dif + .14*through) + sp*.32 + shine*.3 - rim*vC*.2;
+  vec3 night = vC*(.3 + .88*dif + .42*through) + sp*.7 + shine*.6 + rim*mix(vC, vec3(.75,.88,1.), .3)*.5;
   vec3 c = mix(day, night, uDark) + vC*uEmit;
   c = mix(c, mix(uBase, vec3(.03,.045,.1), uDark), vF*.78);
   gl_FragColor = vec4(c, 1.);
-}`;
-
-export const glassVertex = /* glsl */ `
-varying vec2 vUv;
-void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.); }`;
-
-/** Frosted glass: a blurred copy of the scene behind it, bent at the rim, with slow currents
-    of the pane's own colours. The writing smears into colour while the spiral moves. */
-export const glassFragment = /* glsl */ `
-varying vec2 vUv;
-uniform sampler2D uRT, uTex;
-uniform vec2 uRes;
-uniform vec3 uA, uB;
-uniform float uT, uV, uF, uO, uSeed, uHov;
-${NOISE}
-float box(vec2 p, vec2 b, float r){ vec2 q = abs(p) - b + r; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r; }
-void main(){
-  vec2 b = vec2(${(PANE_W / 2).toFixed(3)}, ${(PANE_H / 2).toFixed(3)}), p = (vUv - .5)*2.*b;
-  float d = box(p, b, .2), a = clamp(.5 - d/fwidth(d), 0., 1.);
-  if(a <= 0.) discard;
-  vec2 e = vec2(.01, 0.);
-  vec2 n = vec2(box(p + e.xy, b, .2) - box(p - e.xy, b, .2), box(p + e.yx, b, .2) - box(p - e.yx, b, .2))/.02;
-  float edge = smoothstep(-.17, 0., d), lip = smoothstep(-.035, -.008, d);
-  bool back = !gl_FrontFacing;
-  if(back) n.x = -n.x;
-  vec2 f = p*.55 + uSeed;
-  vec2 w = vec2(fbm(f + uT*.05), fbm(f + 5.2 - uT*.04));
-  float k = fbm(f*1.3 + w*2.2 + uT*.03);
-  vec2 s = gl_FragCoord.xy/uRes - n*edge*edge*.075 + (w - .5)*.022;
-  vec3 g = vec3(0.);
-  float lod = mix(3.6, 1.2, edge);
-  for(int i = 0; i < 6; i++){
-    float t = float(i)*2.39996 + h21(gl_FragCoord.xy)*.6;
-    vec2 o = vec2(cos(t), sin(t))*sqrt(float(i) + .5)*.0062;
-    o.x *= uRes.y/uRes.x;
-    g += textureLod(uRT, s + o, lod).rgb;
-  }
-  g /= 6.;
-  float cur = smoothstep(.3, .78, k);
-  vec3 c = g*1.2 + mix(uA*.62, uB, cur)*(.2 + .72*cur);
-  c = mix(c, uA*.4, .3);
-  c *= .92 - .16*smoothstep(.2, -1., p.y);
-  if(!back){
-    float v = clamp(uV, -1., 1.)*.05 + (1. - uF)*.012;
-    vec3 tx = vec3(0.);
-    for(int i = 0; i < 7; i++){
-      float t = (float(i) - 3.)/3.;
-      float q = texture2D(uTex, vUv + vec2(t*v, 0.)).a;
-      tx += q*vec3(smoothstep(1.1, -.6, t), 1. - abs(t)*.55, smoothstep(-1.1, .6, t));
-    }
-    tx /= vec3(3.95, 5.2, 3.95);
-    c = mix(c, vec3(1.), clamp(tx, 0., 1.)*mix(.55, 1., uF));
-  }
-  float lit = pow(max(0., dot(normalize(n + 1e-4), normalize(vec2(-.5, .85)))), 2.);
-  c += edge*edge*uB*.24 + lip*(.16 + .7*lit)*mix(uB, vec3(1.), .55) + uHov*.05;
-  c = mix(vec3(.03,.045,.1), c, mix(.72, 1., uF));
-  gl_FragColor = vec4(c, a*uO);
 }`;

@@ -1,6 +1,18 @@
 @import 'tailwindcss';
 
 @custom-variant dark (&:where(.dark, .dark *));
+/* The first screen has a lot on it: on a short one the small print makes room for the scroll
+   button, and on a tiny one the button shrinks to its arrow. */
+@custom-variant short {
+  @media (max-height: 719px), (min-width: 768px) and (max-height: 799px) {
+    @slot;
+  }
+}
+@custom-variant tiny {
+  @media (max-height: 639px) {
+    @slot;
+  }
+}
 
 /* Registered as colours so the browser can interpolate them. Flipping .dark on <html>
    then fades every colour on the page together, with no transition on each element. */
@@ -91,6 +103,25 @@
       --muted 0.45s ease,
       --line 0.45s ease,
       --link 0.45s ease;
+  }
+}
+
+/* two small dips, then a rest */
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-hint {
+    animation: scroll-hint 3.2s ease-in-out 1.5s infinite;
+  }
+}
+@keyframes scroll-hint {
+  0%,
+  20%,
+  40%,
+  100% {
+    transform: translateY(-1px);
+  }
+  10%,
+  30% {
+    transform: translateY(5px);
   }
 }
 

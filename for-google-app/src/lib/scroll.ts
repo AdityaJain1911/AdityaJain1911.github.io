@@ -24,10 +24,17 @@ export const TRAVEL: ScrollToOptions = {
   onComplete: () => (travelling = false),
 };
 
+/** Starts and stops gently, with an even pace between, for a trip worth watching */
+const strolling = (t: number) => (1 - Math.cos(Math.PI * t)) / 2;
+
 /** Scrolls to a selector or a page offset in px. */
-export function scrollToTarget(target: string | number, seconds = 1.4) {
+export function scrollToTarget(target: string | number, seconds = 1.4, stroll = false) {
   if (lenis) {
-    lenis.scrollTo(target, { ...TRAVEL, duration: seconds });
+    lenis.scrollTo(target, {
+      ...TRAVEL,
+      duration: seconds,
+      ...(stroll && { easing: strolling }),
+    });
   } else if (typeof target === 'number') {
     window.scrollTo({ top: target });
   } else {

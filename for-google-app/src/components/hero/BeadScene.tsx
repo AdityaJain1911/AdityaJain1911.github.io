@@ -7,7 +7,6 @@ import {
   AdditiveBlending,
   CustomBlending,
   OneFactor,
-  DoubleSide,
   LinearFilter,
   LinearMipmapLinearFilter,
   PerspectiveCamera,
@@ -24,6 +23,7 @@ import { PROJECTS, PROJECT_PANES } from '@/data/portfolioData';
 import { gsap } from '@/lib/gsap';
 import { BeadField } from './beadField';
 import type { View } from './beadField';
+import { createSlabGeometry, slabMaterial, studioTexture } from './glassSlab';
 import { PANE_COUNT, RADIUS, RISE, STEP, clamp, heroState, mix, rgb, smooth } from './heroState';
 import { paneFace } from './paneFaces';
 import * as glsl from './shaders';
@@ -34,7 +34,7 @@ const NIGHT = rgb('#202124');
 const vec = (hex: string) => new Vector3(...rgb(hex));
 
 /** Colours and textures shared by every material in the scene. */
-function createShared() {
+function createShared(studio: Texture) {
   return {
     uT: { value: 0 },
     uC: { value: -1 },
@@ -47,6 +47,7 @@ function createShared() {
     uTint2: { value: vec(PROJECT_PANES.caseforge.c2) },
     uRes: { value: new Vector2(1, 1) },
     uRT: { value: null as Texture | null },
+    uStudio: { value: studio },
   };
 }
 
@@ -55,21 +56,10 @@ const TINTS_LIGHT = PROJECTS.map((p) => vec(PROJECT_PANES[p.id].c2));
 const ROAD = vec('#1A73E8');
 const ROAD_LIGHT = vec('#8AB4F8');
 
-/** The panes curve gently, as if cut from a glass cylinder. */
-function createPaneGeometry() {
-  const geometry = new PlaneGeometry(glsl.PANE_W, glsl.PANE_H, 28, 1);
-  const position = geometry.attributes.position;
-  const bend = 5.2;
-  for (let i = 0; i < position.count; i++) {
-    const a = position.getX(i) / bend;
-    position.setXYZ(i, Math.sin(a) * bend, position.getY(i), Math.cos(a) * bend - bend);
-  }
-  return geometry;
-}
-
 /** Everything built by hand, in one place so it is also freed in one place. */
 class HeroStage {
-  readonly shared = createShared();
+  readonly studio = studioTexture();
+  readonly shared = createShared(this.studio);
   readonly field: BeadField;
   readonly target = new WebGLRenderTarget(4, 4, {
     generateMipmaps: true,
@@ -79,7 +69,7 @@ class HeroStage {
   readonly glassScene = new Scene();
   readonly postScene = new Scene();
   readonly screen = new PlaneGeometry(2, 2);
-  readonly pane = createPaneGeometry();
+  readonly pane = createSlabGeometry();
   readonly sphere: SphereGeometry;
   readonly backdrop: ShaderMaterial;
   readonly halo: ShaderMaterial;
@@ -130,25 +120,16 @@ class HeroStage {
       vertexShader: glsl.beadVertex,
       fragmentShader: glsl.beadFragment,
     });
-    this.panes = PROJECTS.map(
-      (p, i) =>
-        new ShaderMaterial({
-          side: DoubleSide,
-          transparent: true,
-          depthWrite: false,
-          vertexShader: glsl.glassVertex,
-          fragmentShader: glsl.glassFragment,
-          uniforms: {
-            ...uniforms,
-            uTex: { value: paneFace(p, family, anisotropy) },
-            uA: { value: TINTS[i] },
-            uB: { value: TINTS_LIGHT[i] },
-            uF: { value: 0 },
-            uO: { value: 1 },
-            uSeed: { value: i * 3.7 },
-            uHov: { value: 0 },
-          },
-        }),
+    this.panes = PROJECTS.map((p, i) =>
+      slabMaterial({
+        ...uniforms,
+        uTex: { value: paneFace(p, family, anisotropy) },
+        uA: { value: TINTS[i] },
+        uB: { value: TINTS_LIGHT[i] },
+        uF: { value: 0 },
+        uO: { value: 1 },
+        uHov: { value: 0 },
+      }),
     );
   }
 
@@ -276,6 +257,7 @@ class HeroStage {
     });
     [this.backdrop, this.halo, this.haze, this.beads].forEach((m) => m.dispose());
     [this.screen, this.pane, this.sphere].forEach((g) => g.dispose());
+    this.studio.dispose();
     this.target.dispose();
   }
 }
